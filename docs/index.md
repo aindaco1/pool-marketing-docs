@@ -8,7 +8,7 @@ description: Frequently asked questions and a recommended reading path for The P
 
 ## Last Updated
 
-November 19, 2026
+December 5, 2026
 
 This page is the **fastest way to get oriented** before you dive into the full docs.
 
@@ -55,6 +55,10 @@ See [Tax Calculator](/docs/operations/tax-calculator/), [Shipping](/docs/operati
 No. **Save** stores a shared working copy; **Preview** lets authorized reviewers inspect it; **Publish** releases it to the public site. The dashboard follows deployment of the saved revision before reporting Live. Browser-local drafts are separate recovery copies. Conflicting edits remain available for comparison instead of overwriting a newer working copy.
 
 Read [Saving and Publishing](/docs/operations/admin-dashboard/#saving-and-publishing) and [Draft Recovery](/docs/operations/admin-dashboard/#recover-a-missing-browser-draft).
+
+### Who can see my campaign draft on GitHub?
+
+If your campaign uses a public GitHub repository, anyone can read a draft you save there and see campaign media you upload, even before you choose **Publish**. Email addresses you add as campaign report recipients can also appear in the repository. Use a project address you are comfortable sharing. Removing an item from the site or editing it later can leave the earlier version visible in GitHub’s history.
 
 ### Do campaign reports include Stripe fees?
 

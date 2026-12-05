@@ -9,7 +9,7 @@ lang: es
 
 ## Última actualización
 
-19 de noviembre de 2026
+5 de diciembre de 2026
 
 Esta página es la **forma más rápida de orientarse** antes de sumergirse en los documentos completos.
 
@@ -56,6 +56,10 @@ Consulta [Calculadora de impuestos](/es/docs/operations/tax-calculator/), [Enví
 No. **Guardar** almacena una copia de trabajo compartida; **Vista previa** permite que los revisores autorizados la examinen; **Publicar** la incorpora al sitio público. El panel sigue el despliegue de la revisión guardada antes de indicar que está en línea. Los borradores locales del navegador son copias de recuperación separadas. Los cambios en conflicto se conservan para compararlos, en lugar de sobrescribir una copia de trabajo más reciente.
 
 Lea [Guardar y publicar](/es/docs/operations/admin-dashboard/#guardar-y-publicar) y [Recuperación de borrador](/es/docs/operations/admin-dashboard/#recuperar-un-borrador-perdido-del-navegador).
+
+### ¿Quién puede ver el borrador de mi campaña en GitHub?
+
+Si tu campaña usa un repositorio público de GitHub, cualquiera puede leer los borradores que guardes allí y ver los archivos que subas para la campaña, incluso antes de pulsar **Publicar**. Las direcciones de correo que añadas para recibir informes de la campaña también pueden aparecer en el repositorio. Usa una dirección del proyecto que puedas compartir públicamente. Si retiras algo del sitio o lo editas después, la versión anterior puede seguir visible en el historial de GitHub.
 
 ### ¿Los reportes de campaña incluyen las comisiones de Stripe?
 
