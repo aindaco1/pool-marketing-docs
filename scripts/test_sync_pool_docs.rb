@@ -68,6 +68,16 @@ class PoolDocsSyncTest < Minitest::Test
     assert_equal content, rewrite_copy(content, "README.md")
   end
 
+  def test_public_reference_omits_unreleased_notes_and_production_follow_up
+    releases = "## 1.3.0\n\n### Dashboard\n\nReleased change.\n"
+    changelog = "# Changelog\n\n## Unreleased\n\n### Added\n\nPending change.\n\n" + releases
+    assert_equal "# Changelog\n\n" + releases, rewrite_copy(changelog, "CHANGELOG.md")
+
+    plans = "## Prospective Product Work\n\n- [ ] A product change.\n"
+    roadmap = "# Roadmap\n\n## Production performance follow-up\n\n- [ ] Recheck the audit.\n\n" + plans
+    assert_equal "# Roadmap\n\n" + plans, rewrite_copy(roadmap, "docs/ROADMAP.md")
+  end
+
   def test_source_map_links_follow_the_imported_commit
     with_fixture do |root, pool|
       pool_git = ["git", "-C", pool.to_s]

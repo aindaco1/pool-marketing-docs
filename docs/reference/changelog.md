@@ -11,8 +11,6 @@ render_with_liquid: false
 
 December 6, 2026
 
-## Unreleased
-
 ## 1.3.0 — 2026-12-05
 
 ### Dashboard update after the original tag

@@ -12,8 +12,6 @@ lang: es
 
 6 de diciembre de 2026
 
-## Inédito
-
 ## 1.3.0 — 2026-12-05
 
 ### Actualización del panel posterior a la etiqueta original

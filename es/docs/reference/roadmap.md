@@ -12,10 +12,6 @@ lang: es
 
 6 de diciembre de 2026
 
-## Seguimiento del rendimiento en producción
-
-- [ ] Repetir la auditoría de producción de siete días cuando la última muestra lenta anterior a la corrección salga del intervalo el 11 de diciembre a las 17:00 MST. Verificar que Resumen y Configuración tengan muestras recientes y que el peor percentil 95 diario de cada uno sea de 750 ms o menos. [Decisión sobre la versión v1.3.0](https://github.com/aindaco1/pool/blob/main/docs/release-evidence/v1.3.0.md#seven-day-production-gate)
-
 ## Trabajo de producto propuesto
 
 ### Cobertura fiscal e informes

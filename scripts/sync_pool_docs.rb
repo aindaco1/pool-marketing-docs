@@ -282,7 +282,10 @@ def rewrite_copy(content, current_src)
       "[GitHub repository](https://github.com/aindaco1/pool)"
     )
   when "CHANGELOG.md"
+    rewritten.sub!(/^## Unreleased[ \t]*$.*?(?=^## |\z)/m, "")
     rewritten.gsub!(/^- Updated release metadata to `[^`]+`\.\n/, "")
+  when "docs/ROADMAP.md"
+    rewritten.sub!(/^## Production performance follow-up[ \t]*$.*?(?=^## |\z)/m, "")
   when "docs/CUSTOMIZATION.md", "docs/SEO.md"
     rewritten.gsub!('  default_social_image_alt: "Dust Wave on The Pool"', '  default_social_image_alt: "Social card for your deployment"')
   when "docs/PULL_REQUEST_TEMPLATE.md"

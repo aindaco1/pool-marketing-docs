@@ -11,10 +11,6 @@ render_with_liquid: false
 
 December 6, 2026
 
-## Production performance follow-up
-
-- [ ] Recheck the seven-day production audit after the last pre-fix slow sample leaves the window on December 11 at 5 p.m. MST. Verify that both dashboard summary and Settings have fresh samples and a worst daily p95 at or below 750 ms. [v1.3.0 release decision](https://github.com/aindaco1/pool/blob/main/docs/release-evidence/v1.3.0.md#seven-day-production-gate)
-
 ## Prospective Product Work
 
 ### Tax Coverage and Reporting
