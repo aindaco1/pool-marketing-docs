@@ -9,16 +9,18 @@ lang: es
 
 ## Última actualización
 
-19 de noviembre de 2026
+6 de diciembre de 2026
 
 Esta sección cubre el panel de administración, el trabajador de aporte, las opciones de tiempo de ejecución local, los controles de calidad y las reglas operativas que protegen el comportamiento de pago y cumplimiento.
 
 ## Tiempo de ejecución local y servicios
 
 - [Panel de administración](/es/docs/operations/admin-dashboard/) para guardar campañas, vistas previas protegidas, progreso del despliegue, recuperación de borradores en conflicto, resúmenes y exportaciones de comisiones de Stripe, carga de medios y gestión de usuarios.
+- [Controles de las tablas del panel](/es/docs/operations/admin-dashboard/#encabezados-de-tabla-y-recuentos-de-filas) para consultar los límites de filas guardados, cargar más coincidencias y saber qué incluye cada exportación CSV.
 - [Pledge Worker](/es/docs/operations/worker/) para el punto de entrada de desarrollo Worker y enlaces a sus guías propias.
 - [Procesador de pagos](/es/docs/operations/payment-processor/) para configuración de Stripe, pago canónico, recuperación de confirmación, webhooks, liquidación y conciliación.
 - [Sistema de correo electrónico](/es/docs/operations/email-system/) para configuración del remitente, comportamiento del correo electrónico transaccional y de campaña, suscripciones a informes, programación, entrega y reintentos.
+- [Recuperación de notificaciones de pago interrumpidas](/es/docs/operations/email-system/#recuperación-de-notificaciones-de-pago-interrumpidas) para contrastar una confirmación o un aviso de hito ausente con el aporte, la bandeja de salida y los registros del proveedor.
 - [Podman Local Dev](/es/docs/operations/podman-local-dev/) para la pila local en contenedores, la matriz de soporte y el flujo de solución de problemas.
 
 - [Implementación](/es/docs/operations/deployment/) para configuración de producción, credenciales, versiones de páginas y Worker, y comprobaciones posteriores a la implementación.

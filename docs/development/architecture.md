@@ -9,7 +9,7 @@ render_with_liquid: false
 
 ## Last Updated
 
-November 19, 2026
+December 6, 2026
 
 This guide is for contributors tracing how The Pool's site, Worker, providers,
 and repository state fit together. Endpoint contracts live in
@@ -35,8 +35,7 @@ of creating a second content catalog in KV. Save writes a working copy; Publish 
 
 ### Shared Foundations
 
-Immutable gitlinks pin Dust Wave Platform 0.51.1 (`d0b9e9595e2f57cbff26219db2bf78c26235d2f9`)
-and Dust Wave Jekyll Template. Admin Shell 0.15.1 supplies the shared block composer. Site Shell 0.6.1 supplies checkout utilities,
+Run `git ls-tree HEAD shared/dust-wave-platform shared/dust-wave-jekyll-template` in the Pool checkout to see both pinned revisions. Admin Shell 0.20.2 supplies the shared block composer. Site Shell 0.6.1 supplies checkout utilities,
 Tax Core 0.4.1 supplies postal/local-rate references, and Design Core 0.3.1
 supplies mobile input sizing.
 Platform supplies characterized Worker, admin, browser, design, build, release,

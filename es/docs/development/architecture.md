@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-19 de noviembre de 2026
+6 de diciembre de 2026
 
 Esta guía está destinada a los contribuyentes que rastrean cómo encajan el sitio de The Pool, Worker, los proveedores y el estado del repositorio. Los contratos de punto final se encuentran en [Worker API](/es/docs/reference/worker-api/); Las operaciones del proveedor se encuentran en los runbooks vinculados.
 
@@ -31,7 +31,7 @@ El navegador propone el estado. Worker resuelve la campaña/catálogo actual, va
 
 ### Fundamentos compartidos
 
-Los gitlinks inmutables fijan Dust Wave Platform 0.51.1 (`d0b9e9595e2f57cbff26219db2bf78c26235d2f9`) y Dust Wave Jekyll Template. Admin Shell 0.15.1 aporta el editor de bloques compartido. Site Shell 0.6.1 aporta utilidades de pago; Tax Core 0.4.1, referencias postales y de tasas locales; y Design Core 0.3.1, tamaños de campos para dispositivos móviles. Platform aporta componentes con pruebas de caracterización para el Worker, la administración, el navegador, el diseño, la compilación, las versiones, los envíos, los impuestos, el inventario, los medios, las pruebas y los videos locales de producto. Jekyll Template aporta archivos de actualización vinculados a un manifiesto; sus copias de ejecución siguen versionadas en Pool. Ninguna dependencia sigue una rama cambiante durante la compilación.
+Ejecuta `git ls-tree HEAD shared/dust-wave-platform shared/dust-wave-jekyll-template` en la copia local de Pool para ver las dos revisiones fijadas. Admin Shell 0.20.2 proporciona el editor de bloques compartido, Site Shell 0.6.1 las utilidades de pago, Tax Core 0.4.1 las referencias postales y de tasas locales, y Design Core 0.3.1 las dimensiones de los campos en móviles. Platform aporta componentes para el Worker, la administración, el navegador, el diseño, la compilación, los lanzamientos, los envíos, los impuestos, el inventario, los medios, las pruebas y los vídeos de producto locales. El manifiesto de Jekyll Template indica qué archivos actualizar. Pool mantiene en su repositorio las copias que usa en ejecución. La compilación utiliza las revisiones fijadas de ambas dependencias.
 
 The Pool posee modelos de campaña y aporte, rutas, políticas de almacenamiento, contenido, localización, credenciales, decisiones de proveedores, implementación y reversión. La plantilla Jekyll está excluida de la compilación pública y Worker nunca la importa. Consulte [Testing](/es/docs/operations/testing/) para ver las comprobaciones de deriva de plantilla y pin.
 

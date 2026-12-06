@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-19 de noviembre de 2026
+6 de diciembre de 2026
 
 **The Pool** es una plataforma de crowdfunding de código abierto para cine independiente y proyectos creativos. Ofrece a equipos pequeños un espacio enfocado para recaudar fondos, ofrecer recompensas, comunicarse con quienes los apoyan y gestionar la preparación y entrega sin exigir que cada patrocinador cree una cuenta.
 
@@ -37,6 +37,8 @@ Los correos de diario, hitos y anuncios de campaña también incluyen una opció
 ## A dónde va el dinero
 
 Los niveles de recompensa, el apoyo directo a la campaña, los montos personalizados para la campaña y sus complementos cuentan para la meta. El envío, los impuestos, los complementos de plataforma y la propina opcional para la plataforma no cuentan.
+
+Algunas campañas muestran todas sus metas ampliadas desde el principio. Otras revelan la siguiente cada vez que los aportes alcanzan un nuevo hito de financiación. Una meta ampliada se marca como alcanzada cuando el total de los aportes llega al monto fijado para esa meta. Ese estado puede cambiar si se reducen o se cancelan aportes.
 
 The Pool no descuenta una comisión de plataforma de los fondos de la campaña. Durante el proceso de pago, cada patrocinador puede elegir una propina opcional para ayudar a operar el servicio. Aun así, pueden aplicarse las comisiones de procesamiento de Stripe y otros gastos de la campaña.
 

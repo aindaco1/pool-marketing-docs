@@ -9,7 +9,7 @@ render_with_liquid: false
 
 ## Last Updated
 
-November 19, 2026
+December 6, 2026
 
 This guide covers the automated test suites, local test infrastructure, and manual verification paths. Weekly synthetic recovery, protected preview drills, and post-restore verification are documented in [BACKUP_RESTORE.md](/docs/operations/backup-restore/).
 
@@ -617,6 +617,10 @@ describe('myFunction', () => {
 ## E2E Tests (Playwright)
 
 Browser-based tests for full user flows in `tests/e2e/`.
+
+The cart tests use two local campaign pages rendered from `tests/fixtures/cart-campaign.html`
+when `show_test_campaigns` is enabled. Their tiers stay open independently of the
+calendar. Production builds exclude both pages.
 
 ### Coverage
 

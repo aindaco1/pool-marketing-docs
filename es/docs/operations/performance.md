@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-28 de octubre de 2026
+6 de diciembre de 2026
 
 The Pool es una plataforma de crowdfunding estática con un Cloudflare Worker para mutaciones, lecturas en vivo y operaciones administrativas. El trabajo de rendimiento conserva esa forma: las páginas públicas son rápidas a partir de HTML estático, el código de aplicación pesado se carga solo cuando un usuario lo necesita y el trabajo especulativo se mantiene lo suficientemente conservador como para nunca hacer que los flujos de pago, administración o soporte sean menos confiables.
 
@@ -133,6 +133,12 @@ Los archivos de carros pesados ​​no forman parte de una primera carga públi
 Al cambiar el carrito o la carga del carrito, verifique con las herramientas de red del navegador que una vista anónima de la página de la campaña no descargue con entusiasmo la pila completa del carrito.
 
 ## Presupuesto de lectura del administrador
+
+Resumen y Configuración obtienen la sesión actual y el directorio de administradores en una sola lectura por lotes de KV. Resumen lee los totales de las campañas permitidas en lotes de hasta 100 claves. El navegador omite el tipo de contenido JSON en las solicitudes sin cuerpo para evitar una solicitud CORS preliminar en estas lecturas con credenciales.
+
+Para el editor de campañas, Configuración consulta en paralelo los directorios de GitHub de campañas publicadas y borradores. La compilación privada del Worker incluye hasta 512 KiB de Markdown de campañas indexado por el SHA del blob de Git. El Worker solo usa el contenido incluido si el listado actual contiene el archivo solicitado y coincide su SHA. Para archivos nuevos o modificados, consulta GitHub. La edición local lee el árbol de trabajo. Guardar y publicar siguen comprobando las revisiones actuales. El sitio público excluye los directorios del Worker y de borradores.
+
+Para diagnosticar una carga con autenticación, revisa el encabezado **Server-Timing** de las dos solicitudes GET correctas. Ambas indican en milisegundos la duración de la autorización y las lecturas del catálogo. Resumen también informa del tiempo de lectura de las estadísticas. Configuración detalla el tiempo de obtención de las copias de trabajo y de composición de las secciones. La duración que registra el navegador incluye la conexión y la transferencia. La auditoría de siete días sigue usando el histograma de muestras del Worker.
 
 El panel de administración mantiene la navegación normal como de solo lectura y limitada. Los informes, los patrocinadores, la atribución de análisis, el estado de las compras abandonadas, los ensayos de Blast y las vistas de campañas similares utilizan proyecciones de `campaign-pledges:<slug>` existentes o estados agregados pequeños en lugar de escaneos de espacios de nombres de KV. El selector de biblioteca multimedia carga los directorios GitHub y no crea el estado KV.
 

@@ -9,7 +9,7 @@ render_with_liquid: false
 
 ## Last Updated
 
-November 19, 2026
+December 6, 2026
 
 This is the endpoint reference for contributors and operators integrating with
 the Pool Worker. It consolidates the route examples previously spread across
@@ -411,6 +411,10 @@ Send milestone notification to all campaign supporters. Requires `x-admin-key` h
   "dryRun": true
 }
 ```
+
+### POST /admin/milestone-check/:slug
+
+Requires broadcast authorization. Use `?dryRun=true` to inspect thresholds and existing markers. With the production outbox enabled, a live check schedules resumable recipient work from canonical pledges. A successful scheduling response is separate from provider delivery. See the [email operations guide](/docs/operations/email-system/#recovering-interrupted-checkout-notifications).
 
 ### POST /admin/report/campaign-runner
 Preview or manually send a campaign-runner report for one campaign. Requires `x-admin-key` header.

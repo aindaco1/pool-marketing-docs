@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-27 de septiembre de 2026
+6 de diciembre de 2026
 
 Esta es la guía operativa para personas y agentes de codificación que trabajan en **The Pool**. Úselo para realizar cambios seguros sin desincronizar el sitio estático, Cloudflare Worker, las matemáticas de pago, la administración privada o el comportamiento localizado.
 
@@ -49,7 +49,7 @@ Si un cambio afecta el precio, la disponibilidad, el progreso de la campaña, el
 ## fuentes de verdad
 
 - [`_config.yml`](https://github.com/aindaco1/pool/blob/main/_config.yml): configuración canónica de plataforma orientada hacia la horquilla
-- [`_config.local.yml`](https://github.com/aindaco1/pool/blob/main/_config.local.yml): solo anulaciones locales de la máquina
+- `_config.local.yml` contiene los ajustes exclusivos de esta máquina.
 - [`_campaigns/`](https://github.com/aindaco1/pool/tree/main/_campaigns): contenido de campaña publicado, niveles, objetivos, datos del diario y complementos de campaña
 - `_campaign_drafts/`: Copias de trabajo guardadas respaldadas por Git, excluidas de compilaciones públicas y de pago; utilizar el mismo modelo de creación y conservar los datos de recuperación del navegador
 - [`_data/i18n/`](https://github.com/aindaco1/pool/tree/main/_data/i18n): interfaz de usuario localizada compartida, tiempo de ejecución y copia por correo electrónico

@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-28 de octubre de 2026
+6 de diciembre de 2026
 
 Utilice esta referencia cuando cambie el Markdown de la campaña, la validación del esquema o el editor de la campaña. La creación de rutina pertenece al [dashboard](/es/docs/operations/admin-dashboard/); los creadores pueden utilizar la [lista de verificación de lanzamiento](https://github.com/aindaco1/pool/blob/main/creator-campaign-checklist.md). Conserve los ID de campaña, nivel, producto, variante, diario y decisión existentes. La fuente del repositorio y la validación de Worker siguen siendo autorizadas.
 
@@ -148,6 +148,10 @@ Reglas de comportamiento/seguridad de contenido largo:
 - `carousel`: desplazamiento horizontal con ajuste, relación de aspecto 16:9
 
 ### Metas extendidas
+
+En la página de la campaña, el nombre, el importe exacto y la descripción completa de cada meta ampliada pública aparecen al alcanzar el umbral público anterior. La primera aparece al alcanzar la meta base de financiación. Configura `stretch_hidden: false` para mostrar todas las metas públicas desde el principio. Las entradas con `status: hidden` se omiten. Una meta visible se marca como alcanzada cuando el importe actual de los aportes llega a su propio umbral. Tanto la visibilidad como la marca se actualizan si los aportes aumentan o disminuyen.
+
+Cada línea no vacía de la descripción se muestra como un párrafo. Usa un bloque literal de YAML (`description: |`) para conservar los saltos de línea. Cuando la campaña tiene metas públicas, la sección de metas tiene el enlace estable `#stretch-goals` y el resumen de financiación tiene el enlace `#campaign-funding`.
 
 ```yaml
 stretch_goals:

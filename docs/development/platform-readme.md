@@ -9,11 +9,11 @@ render_with_liquid: false
 
 ## Last Updated
 
-November 19, 2026
+December 6, 2026
 
 **Open-source crowdfunding platform starter**
 
-The current release is **v1.2.26**. See the [Changelog](/docs/reference/changelog/) for release
+The current release is **v1.3.0**. See the [Changelog](/docs/reference/changelog/) for release
 history and [release evidence](https://github.com/aindaco1/pool/tree/main/docs/release-evidence) for validation records.
 Prospective work belongs in the [Roadmap](/docs/reference/roadmap/).
 
@@ -69,7 +69,7 @@ platform support, containers, and troubleshooting.
 fallback, development patterns, and the contribution workflow.
 
 Canonical fork settings live in [_config.yml](https://github.com/aindaco1/pool/blob/main/_config.yml).
-[_config.local.yml](https://github.com/aindaco1/pool/blob/main/_config.local.yml) contains machine-local overrides;
+`_config.local.yml` contains machine-local overrides;
 Worker credentials belong in ignored `worker/.dev.vars` locally and in
 Cloudflare Worker secrets when deployed. Follow
 [Customization](/docs/development/customization-guide/) and the provider runbooks linked there.

@@ -8,9 +8,20 @@ has_children: true
 
 ## Last Updated
 
-November 19, 2026
+December 6, 2026
 
-Contribution flow, architecture notes, implementation gotchas, and fork-facing extension points live here.
+## Get the release source
+
+To build the dashboard described in this edition, clone Pool and initialize its two shared dependencies at the recorded revisions.
+
+```bash
+git clone --no-checkout https://github.com/aindaco1/pool.git
+cd pool
+git switch --detach abc26e69fab72a93c53c5ef4fb4960d3184c2bab
+git submodule update --init --recursive
+```
+
+For the original tagged source, use `v1.3.0` in the `git switch` command. Then follow [Development Setup](/docs/development/contributing/#development-setup) to install dependencies and start the local site and Worker.
 
 ## Recommended Path
 
@@ -47,6 +58,8 @@ This section is the right home base when you are opening your first PR, mapping 
 
 | Task | Owning guide |
 | --- | --- |
+| Set the order, visibility, and descriptions of stretch goals | [Campaign Content Model](/docs/development/content-model/#stretch-goals) |
+| Change the public or dashboard stylesheets | [Contributing guide to stylesheet ownership](/docs/development/contributing/#stylesheet-ownership) |
 | Save a campaign, share a protected preview, or publish changes | [Dashboard: Saving and Publishing](/docs/operations/admin-dashboard/#saving-and-publishing) |
 | Recover browser-local campaign edits | [Dashboard: Draft Recovery](/docs/operations/admin-dashboard/#recover-a-missing-browser-draft) |
 | Run or recover automatic image optimization | [Performance: Media Optimization](/docs/operations/performance/#media-optimization) |

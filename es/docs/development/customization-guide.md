@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-19 de noviembre de 2026
+6 de diciembre de 2026
 
 Esta guía cubre la superficie de personalización sin código admitida para bifurcaciones de The Pool.
 
@@ -814,7 +814,7 @@ Estos valores de configuración del sitio también se reflejan en los valores de
 - `design.color_text_muted` -> `EMAIL_COLOR_MUTED`
 - `design.color_surface_subtle` -> `EMAIL_COLOR_SURFACE`
 - `design.color_border` -> `EMAIL_COLOR_BORDER`
-- `design.color_primary` -> `EMAIL_COLOR_PRIMARY`
+- `design.color_primary` → `EMAIL_COLOR_PRIMARY`. Para un fondo hexadecimal de tres o seis dígitos, los botones principales del correo eligen el primer color de texto que alcance un contraste de 4,5:1, en este orden: blanco, casi negro y negro.
 - `design.radius_lg` -> `EMAIL_BUTTON_RADIUS`
 - `pricing.sales_tax_rate` -> `SALES_TAX_RATE`
 - `tax.provider` -> `TAX_PROVIDER`

@@ -9,7 +9,7 @@ render_with_liquid: false
 
 ## Last Updated
 
-October 28, 2026
+December 6, 2026
 
 The Pool uses Stripe as its payment processor, with the Cloudflare Worker as the canonical checkout, pledge, webhook, and settlement boundary. The public site can collect cart intent, but the Worker rebuilds the money shape, creates Stripe sessions, persists pledges, and later charges saved payment methods only when an all-or-nothing campaign succeeds.
 
@@ -276,9 +276,11 @@ This makes duplicate webhooks safe and transient failures retryable.
 
 Browser completion and webhook completion use the same customer-creation and
 payment-method attachment idempotency keys. When a saved payment method already
-belongs to a Stripe customer, that attachment is reused. If Stripe cannot confirm
-the customer attachment, completion fails retryably before pledge persistence;
-it never saves an active pledge with a missing payment identity.
+belongs to a Stripe customer, Pool reuses that attachment. If Stripe reports
+`idempotency_key_in_use` and the immediate lookup finds no attached customer,
+Pool waits one second and reads the payment method once more. If it still
+cannot verify the attachment, Pool leaves the pledge unsaved and returns an
+error so completion can retry.
 
 
 The custom checkout sidecar also has a guarded recovery path:

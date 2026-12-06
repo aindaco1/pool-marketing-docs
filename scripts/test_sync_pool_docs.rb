@@ -68,6 +68,27 @@ class PoolDocsSyncTest < Minitest::Test
     assert_equal content, rewrite_copy(content, "README.md")
   end
 
+  def test_source_map_links_follow_the_imported_commit
+    with_fixture do |root, pool|
+      pool_git = ["git", "-C", pool.to_s]
+      assert system(*pool_git, "init", "--quiet")
+      assert system(*pool_git, "add", ".")
+      assert system(*pool_git, "-c", "user.name=Test", "-c", "user.email=test@example.com",
+                    "-c", "commit.gpgSign=false", "commit", "--quiet", "-m", "Fixture")
+      revision = Open3.capture2(*pool_git, "rev-parse", "HEAD").first.strip
+      _out, err, status = run_sync(root, pool)
+      assert status.success?, err
+      map = root.join(SOURCE_MAP_DEST).read
+      assert_includes map, "/blob/#{revision}/docs/ARCHITECTURE.md"
+      assert_includes map, "/tree/#{revision}/docs/release-evidence/"
+    end
+  end
+
+  def test_local_configuration_stays_plain_text_in_a_clean_checkout
+    links = "[_config.local.yml](_config.local.yml) and [`_config.local.yml`](./_config.local.yml)"
+    assert_equal "`_config.local.yml` and `_config.local.yml`", rewrite_copy(links, "README.md")
+  end
+
   def test_missing_source_fails_before_any_writes
     with_fixture do |root, pool|
       pool.join("docs/WORKER_API.md").delete

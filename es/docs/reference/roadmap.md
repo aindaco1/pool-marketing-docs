@@ -10,7 +10,11 @@ lang: es
 
 ## Última actualización
 
-19 de noviembre de 2026
+6 de diciembre de 2026
+
+## Seguimiento del rendimiento en producción
+
+- [ ] Repetir la auditoría de producción de siete días cuando la última muestra lenta anterior a la corrección salga del intervalo el 11 de diciembre a las 17:00 MST. Verificar que Resumen y Configuración tengan muestras recientes y que el peor percentil 95 diario de cada uno sea de 750 ms o menos. [Decisión sobre la versión v1.3.0](https://github.com/aindaco1/pool/blob/main/docs/release-evidence/v1.3.0.md#seven-day-production-gate)
 
 ## Trabajo de producto propuesto
 
@@ -26,7 +30,7 @@ Amplía los datos y adaptadores de impuestos compartidos de Platform descritos e
 
 - [ ] Unifica las explicaciones de datos faltantes, fallos del proveedor y alternativas en el proceso de pago, Gestionar aporte y los diagnósticos para operadores. Reutiliza los errores tipificados existentes, los metadatos de estimación y los plazos que cubren los cuerpos de respuesta; define por separado cualquier nueva política de caché o reintentos.
 
-- [ ] Añade exportaciones de obligaciones fiscales agrupadas por jurisdicción, fuente, tasa, pertenencia a campaña o plataforma y diferencias por modificaciones o reembolsos guardados. Las exportaciones actuales de aportes cubren las comisiones de Stripe, no esta contabilidad por jurisdicción. Define la minimización y retención de datos de destino; no recalcules aportes antiguos con tasas actuales.
+- [ ] Añadir exportaciones de obligaciones fiscales agrupadas por jurisdicción registrada, fuente, tasa y parte correspondiente a la campaña o a la plataforma, con las diferencias por modificaciones o reembolsos. Usar los datos fiscales guardados con cada aporte. Especificar qué datos mínimos de destino conservar y durante cuánto tiempo. Conciliar los totales de modificaciones y reembolsos. Las [exportaciones de comisiones existentes](/es/docs/operations/admin-dashboard/#informes) y los desgloses por canal responden a otras necesidades de información.
 
 La ampliación internacional de IVA/GST, los certificados de exención, los identificadores fiscales, la inversión del sujeto pasivo, los precios con impuestos incluidos y la facturación dependen de un alcance comercial definido por el operador y de las obligaciones aplicables.
 
@@ -48,7 +52,7 @@ Estas propuestas necesitan un caso de uso concreto de campaña u operador antes 
 
 - [ ] Añade una interfaz de terminal si la incorporación necesita más orientación que [la CLI de configuración existente](https://github.com/aindaco1/pool/blob/main/scripts/setup-deploy.mjs). Reutiliza sus modos local y de producción, comprobaciones de preparación, simulaciones y operaciones de proveedores. Conserva el uso no interactivo, oculta secretos y muestra cambios previstos, progreso, reintentos y comandos alternativos sin crear otro ejecutor de pruebas.
 
-- [ ] Diseña enlaces de gestión de aportes de menor duración junto con su reemisión y recuperación. Evalúa un intercambio de un solo uso que retire el token del patrocinador de la URL sin perder el alcance por pedido. No dupliques los flujos de sesión administrativa o vista previa protegida.
+- [ ] Diseñar enlaces de gestión de aportes de menor duración junto con su reemisión y recuperación por el propio patrocinador. Evaluar un intercambio de un solo uso que retire el token de la URL y conserve el alcance limitado al pedido. Incluir en las pruebas de aceptación los aportes duplicados, cancelados y conservados. Los pedidos que cumplen los requisitos ya admiten la [recuperación de confirmaciones por un operador](/es/docs/operations/email-system/#recuperación-de-notificaciones-de-pago-interrumpidas).
 
 - [ ] Añade traducciones mantenidas del contenido de creadores cuando una campaña las necesite. Incorpora otro idioma de interfaz solo con una persona responsable, revisión competente y evidencia de versión específica del idioma; la interfaz en inglés y español ya dispone de su propio mantenimiento.
 

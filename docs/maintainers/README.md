@@ -26,7 +26,12 @@ Both generators default to the sibling `../pool` checkout. An explicit
 `POOL_SOURCE` overrides it; use the same checkout for both languages. Inspect
 its status and revision before importing. The Source Map records its HEAD;
 commit or otherwise review any source edits before treating that revision as
-reproducible provenance.
+reproducible provenance. For a release refresh, check the [published release
+notes](https://github.com/aindaco1/pool/releases/latest) for any changes they
+explicitly include after the tag. Use a clean checkout of the selected revision
+with its recorded submodules initialized. The [Reference index](../reference/index.md)
+documents which revision this edition covers. The [Source Map](../reference/source-map.md)
+links to the exact commit and its source files.
 
 ```bash
 export POOL_SOURCE=/path/to/pool

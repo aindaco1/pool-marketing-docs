@@ -10,11 +10,11 @@ lang: es
 
 ## Última actualización
 
-19 de noviembre de 2026
+6 de diciembre de 2026
 
 **Base de plataforma de crowdfunding de código abierto**
 
-La versión actual es **v1.2.26**. Consulta el [registro de cambios](/es/docs/reference/changelog/) para el historial de versiones y la [evidencia de versiones](https://github.com/aindaco1/pool/tree/main/docs/release-evidence/) para los registros de validación. El trabajo futuro corresponde a la [hoja de ruta](/es/docs/reference/roadmap/).
+La versión actual es **v1.3.0**. Consulta el [historial de cambios](/es/docs/reference/changelog/) para ver las versiones anteriores y los [registros de verificación](https://github.com/aindaco1/pool/tree/main/docs/release-evidence) para conocer las comprobaciones de cada versión. Los planes de desarrollo se recogen en la [hoja de ruta](/es/docs/reference/roadmap/).
 
 The Pool combina un sitio estático Jekyll, un carrito de navegador propio y un Cloudflare Worker para un crowdfunding creativo de todo o nada. Los patrocinadores guardan una tarjeta mediante un paso de pago Stripe en el sitio. Las campañas financiadas cobran después de su fecha límite; Las campañas fallidas no cobran. Un pago puede incluir varias campañas, cada una de las cuales persiste y se liquida como un aporte de campaña independiente.
 
@@ -56,7 +56,7 @@ npm run podman:doctor
 
 El sitio se ejecuta en `http://127.0.0.1:4000`; el Worker se ejecuta en `http://127.0.0.1:8787`. [Configuración de Podman](/es/docs/operations/podman-local-dev/) cubre requisitos previos, soporte de plataforma, contenedores y solución de problemas. [Contributing](/es/docs/development/contributing/) cubre la instalación de dependencias, el respaldo del host, los patrones de desarrollo y el flujo de trabajo de contribución.
 
-La configuración de bifurcación canónica se encuentra en [_config.yml](https://github.com/aindaco1/pool/blob/main/_config.yml). [_config.local.yml](https://github.com/aindaco1/pool/blob/main/_config.local.yml) contiene anulaciones locales de la máquina; Las credenciales Worker pertenecen a `worker/.dev.vars` ignoradas localmente y a los secretos Cloudflare Worker cuando se implementan. Siga [Customization](/es/docs/development/customization-guide/) y los runbooks del proveedor vinculados allí.
+La configuración principal del proyecto derivado está en [_config.yml](https://github.com/aindaco1/pool/blob/main/_config.yml). `_config.local.yml` contiene los ajustes de cada máquina. Guarda las credenciales del Worker en el archivo local ignorado `worker/.dev.vars` y usa los secretos de Cloudflare Workers en el despliegue. Consulta la [Guía de personalización](/es/docs/development/customization-guide/) y las guías de proveedores enlazadas allí.
 
 ## Verificación e implementación
 

@@ -9,7 +9,7 @@ render_with_liquid: false
 
 ## Last Updated
 
-October 28, 2026
+December 6, 2026
 
 The Pool is a static-first crowdfunding platform with a Cloudflare Worker for mutations, live reads, and admin operations. Performance work preserves that shape: public pages are fast from static HTML, heavy application code loads only when a user needs it, and speculative work stays conservative enough that it never makes checkout, admin, or supporter flows less reliable.
 
@@ -132,6 +132,12 @@ The heavy cart files are not part of an ordinary public first load unless one of
 When changing cart or checkout loading, verify with browser network tools that an anonymous campaign page view does not eagerly download the full cart stack.
 
 ## Admin Read Budget
+
+Summary and Settings resolve the current session and admin directory in one KV bulk read. Summary reads the permitted campaign totals in batches of up to 100 keys. The browser omits the JSON content type on bodyless requests so these credentialed reads can avoid a CORS preflight.
+
+For the campaign editor, Settings lists the live and draft GitHub directories in parallel. The private Worker build includes up to 512 KiB of campaign Markdown indexed by Git blob SHA. A current listing must identify the requested file and match that SHA before the Worker uses its bundled content. New or changed files fall back to GitHub. Local authoring reads the working tree, and save and publish continue to check current source revisions. The public site excludes the Worker and draft directories.
+
+To diagnose an authenticated load, inspect the **Server-Timing** header on the two successful GET requests. Both report milliseconds for authorization and catalog reads. Summary also reports statistics, while Settings reports working-copy resolution and section assembly. The browser’s network duration includes connection and transfer time. The seven-day release audit still uses the sampled Worker histogram.
 
 The admin dashboard keeps normal browsing read-only and bounded. Reports, supporters, analytics attribution, abandoned-checkout health, Blast dry runs, and similar campaign views use existing `campaign-pledges:<slug>` projections or small aggregate state instead of KV namespace scans. Media-library picker loads read GitHub directories and do not create KV state.
 

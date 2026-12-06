@@ -9,7 +9,7 @@ lang: es
 
 ## Última actualización
 
-5 de diciembre de 2026
+6 de diciembre de 2026
 
 Esta página es la **forma más rápida de orientarse** antes de sumergirse en los documentos completos.
 
@@ -26,6 +26,10 @@ Para ver el marco público completo, lea [Acerca de The Pool](/es/docs/overview/
 Durante la campaña, los patrocinadores guardan un método de pago mediante Stripe. Las tarjetas **solo se cobran después de la fecha límite de una campaña que haya alcanzado su meta**. Si no alcanza la meta, la campaña termina sin recaudar fondos. Un proceso de pago que incluya varias campañas crea aportes separados, que se liquidan por separado.
 
 Esa explicación para los patrocinadores se encuentra en [Acerca de The Pool](/es/docs/overview/about-the-pool/), y los detalles de implementación se encuentran en [Arquitectura](/es/docs/development/architecture/).
+
+### ¿Cuándo puedo ver las metas ampliadas de una campaña?
+
+La persona que crea la campaña puede mostrar todas las metas ampliadas públicas desde el principio o revelarlas una a una. En el segundo caso, alcanzar la meta base de financiación revela la primera meta ampliada. Al alcanzarla, aparece la siguiente. Cada meta se marca como **alcanzada** cuando los aportes cubren su propio importe. Si se reducen o cancelan aportes, pueden cambiar tanto la marca como las metas visibles. [Configuración de las metas ampliadas](/es/docs/development/content-model/#metas-extendidas)
 
 ### ¿Los patrocinadores necesitan una cuenta?
 
@@ -67,9 +71,13 @@ Sí. Los correos diarios de aportes, las vistas previas de reportes y los CSV mu
 
 Consulta [Resumen diario de aportes](/es/docs/operations/admin-dashboard/#resumen-diario-de-aportes) para conocer las reglas de estimación, asignación y exportación.
 
+### ¿Qué filas se incluyen al descargar un CSV?
+
+Los CSV de los informes de aportes y de cumplimiento incluyen todas las filas que coinciden con los filtros, aunque la vista previa solo muestre 25. Las secciones de análisis y patrocinadores exportan las filas visibles. Selecciona **Todas** para exportar todas las coincidencias de esas tablas. [Controles de las tablas del panel](/es/docs/operations/admin-dashboard/#encabezados-de-tabla-y-recuentos-de-filas)
+
 ### ¿Cómo se protegen los aportes y el correo electrónico durante la recuperación?
 
-Los registros de aportes y la entrega de correo tienen ciclos de vida separados. Pool pone sus mensajes en cola sin revertir los aportes guardados cuando falla la entrega. Los reintentos automáticos se detienen 23 horas después del primer envío posible al proveedor; los resultados inciertos se conservan para conciliarlos. Los correos de diario enlazan a entradas individuales y las actualizaciones de campaña incluyen una opción para cancelar la suscripción.
+Si el proceso de pago se interrumpe después de guardar un aporte, el programador puede reanudar el envío del correo de confirmación y de los avisos de hitos que correspondan. Comprueba las cancelaciones y respeta las bajas de la campaña al enviar avisos de hitos. Los reintentos automáticos terminan 23 horas después del primer momento en que el proveedor pudo haber enviado el correo. El equipo puede comprobar los resultados dudosos antes de volver a enviarlo. [Recuperación del correo](/es/docs/operations/email-system/#recuperación-de-notificaciones-de-pago-interrumpidas)
 
 Las personas operadoras pueden configurar copias cifradas de producción cada cuatro horas, verificar el archivo remoto y seguir un proceso documentado de restauración y conciliación con Stripe. Las copias en otro dispositivo se comprueban contra la suma de verificación del archivo seleccionado. La eliminación por retención y la limpieza de vistas previas validan todo el conjunto revisado antes de borrar registros o copias. Una verificación de respaldo satisfactoria no demuestra que se haya probado una restauración. Consulta [Sistema de correo electrónico](/es/docs/operations/email-system/) y [Copias de seguridad, restauración y recuperación](/es/docs/operations/backup-restore/).
 

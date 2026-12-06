@@ -9,7 +9,7 @@ render_with_liquid: false
 
 ## Last Updated
 
-September 27, 2026
+December 6, 2026
 
 This is the operating guide for people and coding agents working on **The Pool**. Use it to make safe changes without drifting the static site, Cloudflare Worker, checkout math, private administration, or localized behavior out of sync.
 
@@ -48,7 +48,7 @@ If a change affects pricing, availability, campaign progress, pledge state, emai
 ## Sources of truth
 
 - [`_config.yml`](https://github.com/aindaco1/pool/blob/main/_config.yml): canonical fork-facing platform configuration
-- [`_config.local.yml`](https://github.com/aindaco1/pool/blob/main/_config.local.yml): machine-local overrides only
+- `_config.local.yml`: machine-local overrides only
 - [`_campaigns/`](https://github.com/aindaco1/pool/tree/main/_campaigns): published campaign content, tiers, goals, diary data, and campaign add-ons
 - `_campaign_drafts/`: Git-backed saved working copies, excluded from public builds and checkout; use the same authoring model and preserve browser recovery data
 - [`_data/i18n/`](https://github.com/aindaco1/pool/tree/main/_data/i18n): shared localized UI, runtime, and email copy

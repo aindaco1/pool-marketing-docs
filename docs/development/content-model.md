@@ -9,7 +9,7 @@ render_with_liquid: false
 
 ## Last Updated
 
-October 28, 2026
+December 6, 2026
 
 Use this reference when changing campaign Markdown, schema validation, or the
 campaign editor. Routine authoring belongs in the [dashboard](/docs/operations/admin-dashboard/);
@@ -166,6 +166,10 @@ Long-content safety/behavior rules:
 - `carousel`: Horizontal scroll with snap, 16:9 aspect ratio
 
 ### Stretch Goals
+
+On the campaign page, each public stretch goal reveals its name, exact threshold, and full description when the preceding public threshold is reached. The first follows the base funding goal. Set `stretch_hidden: false` to show all public goals from the start. Entries with `status: hidden` are omitted. A visible goal is marked reached when the current pledged amount meets its own threshold. Both states update when pledges rise or fall.
+
+Each nonempty description line renders as a paragraph. Use a YAML literal scalar (`description: |`) to retain line breaks. The public section has a stable `#stretch-goals` link and the funding summary has `#campaign-funding` when the campaign has public goals.
 
 ```yaml
 stretch_goals:

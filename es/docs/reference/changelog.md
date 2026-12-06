@@ -10,19 +10,41 @@ lang: es
 
 ## Última actualización
 
-19 de noviembre de 2026
+6 de diciembre de 2026
 
 ## Inédito
 
-- Adopta Platform 0.51.1: los plazos de las solicitudes a GitHub, proveedores de impuestos y USPS cubren los cuerpos de respuesta, y la limpieza de una instancia anterior del editor conserva la vinculación activa.
-- Usa el editor de bloques compartido para los controles y la composición, conservando el comportamiento de medios, recuperación de borradores, vista previa y publicación de Pool.
-- Detiene los reintentos automáticos de la cola de correo 23 horas después del primer envío posible al proveedor, incluidos los trabajos guardados por versiones anteriores del Worker. Conserva los resultados inciertos para conciliarlos.
-- Verifica las copias de seguridad en otro dispositivo contra la huella del archivo seleccionado. Valida los planes completos de retención y los destinos de limpieza de restauraciones de prueba antes de eliminar.
-- Conserva la evidencia de imágenes originales decodificadas, incluidos los tiempos y la orientación de WebP animado, durante la optimización. Las actualizaciones de Pages que solo publican medios omiten los envíos de diario.
-- Usa el resumen de campaña para las descripciones sociales cuando el primer bloque de texto renderizado tiene menos de 40 caracteres.
-- Monta las dependencias del Worker en las pruebas de navegador con Podman, vincula las imágenes a la versión fijada de Playwright y sirve una compilación fija de Jekyll en CI.
+## 1.3.0 — 2026-12-05
 
-- Incluye las comisiones de Stripe y el monto de la campaña después de comisiones en los resúmenes diarios por correo, sus vistas previas y las columnas CSV por aporte. Reutiliza Análisis, identifica las cifras reales o estimadas y cuenta las comisiones una sola vez en el historial.
+### Actualización del panel posterior a la etiqueta original
+
+El número de coincidencias y el selector **Filas** comparten encabezado en todo el panel, incluidas las vistas previas de los informes de aportes y de cumplimiento. Con 40 coincidencias, la vista inicial muestra **1–25 de 40 filas**. **Cargar más** añade otro grupo del tamaño elegido. Cuando se ven todas las coincidencias, el encabezado muestra **40 filas**. Cada tabla recuerda el tamaño seleccionado para la próxima visita.
+
+El archivo de código fuente original de v1.3.0 corresponde al commit `179449f`. Las notas revisadas de la versión también describen la actualización del panel. [Actualización del panel en el PR n.º 141](https://github.com/aindaco1/pool/pull/141)
+
+### Campañas y patrocinadores
+
+- La página de la campaña revela cada meta ampliada cuando los aportes alcanzan el umbral público anterior. El diseño compacto muestra el importe de la meta, si se ha alcanzado y su descripción completa. Las descripciones usan el mismo tamaño de letra que el cuerpo de la campaña y conservan los párrafos en escritorio, tableta y móvil.
+- El proceso de pago registra las notificaciones pendientes para poder recuperarlas. El programador puede completar una confirmación de aporte o un aviso de hito interrumpidos, evita destinatarios duplicados y respeta las cancelaciones y las exclusiones de correo. Los reintentos de la bandeja de salida terminan 23 horas después del primer momento en que el proveedor pudo haber enviado el correo. Los resultados dudosos se conservan para su conciliación.
+- Tras un conflicto de idempotencia, Pool vuelve a comprobar la asociación del método de pago guardado en Stripe. Si la verifica, el proceso de pago continúa y reutiliza la asociación existente.
+- Las vistas previas de campaña para redes sociales usan la sinopsis cuando el bloque de texto inicial tiene menos de 40 caracteres. Los títulos de página compuestos escapan los caracteres especiales una sola vez. Las comprobaciones de rastreo verifican el mapa del sitio canónico en robots.txt y contrastan los enlaces de idioma con el mapa publicado.
+
+### Panel e informes
+
+- Configuración comprueba las revisiones actuales de GitHub y reutiliza los archivos de campaña y los borradores incluidos en el Worker cuando coinciden. Descarga los archivos modificados cuando hacen falta. Resumen agrupa las lecturas de estadísticas de campaña. Ambas rutas leen juntas la sesión y el directorio de administradores. En la carga con sesión iniciada en Helium que se usó para aprobar la versión, Configuración tardó 358,9 ms y Resumen 641,6 ms.
+- El panel conserva los filtros de campaña al recargar la página y entre visitas, incluida la selección de todas las campañas. Cada tabla recuerda la selección de 25, 50, 100 o todas las filas. Los informes diarios de aportes y los de cumplimiento muestran los controles encima de la vista previa, incluso cuando está vacía, y guardan selecciones independientes. En Patrocinadores se pueden cargar todas las páginas que coincidan con los filtros con una sola acción.
+- Los controles de filas se alinean a la derecha en todo el panel. En Análisis, al elegir **Todas las campañas**, aparecen entre las tarjetas de resumen y la tabla de campañas. Los mensajes de carga se muestran con letra más pequeña debajo de los filtros. Al actualizar un informe o una lista extensa de patrocinadores se conserva la posición de los filtros en la pantalla.
+- Los resúmenes diarios de aportes, las vistas previas de informes y las exportaciones CSV muestran las comisiones de Stripe y el importe de la campaña tras descontarlas. Se distinguen las comisiones registradas de las estimadas. La comisión de cada aporte se cuenta una sola vez en todo su historial.
+- Análisis agrupa el número y el importe de los aportes por canal de campaña guardado (medio UTM) e incluye un grupo sin etiqueta. Los enlaces de marketing usan el generador compartido de códigos QR.
+- El panel usa el editor de bloques compartido para organizar y manejar los bloques. Pool sigue gestionando la selección de medios de la campaña, los borradores, las vistas previas y la publicación. Cuando una instancia del editor queda obsoleta, su limpieza conserva la conexión con la instancia activa.
+
+### Operación y mantenimiento
+
+- Las copias de seguridad cifradas de producción se ejecutan cada cuatro horas. La verificación compara las copias externas con la suma de comprobación del archivo seleccionado y limita el uso de memoria. Antes de eliminar archivos, las tareas de limpieza de restauración y de retención validan el plan completo.
+- La optimización de imágenes comprueba los datos de la imagen de origen decodificada, incluidos los tiempos de los fotogramas y la orientación de los WebP animados. Las actualizaciones del sitio que solo afectan a medios omiten la comprobación de envíos del diario.
+- Los límites de tiempo compartidos para las solicitudes a GitHub, al proveedor de impuestos y a USPS incluyen la lectura del cuerpo de la respuesta. Los botones del correo usan colores de texto legibles. La versión fija Dust Wave Platform 0.66.0 en `fc13627`.
+- Los estilos públicos y los del panel comparten una base Sass. Los estilos del panel se organizan por función. Las barras de votación de la comunidad reutilizan los anchos porcentuales del sitio. Los avisos dinámicos para lectores de pantalla comparten el estilo que oculta el texto visualmente.
+- La integración continua de las pruebas de navegador sirve una compilación fija de Jekyll e incluye las dependencias fijadas del Worker. La imagen de Playwright y la herramienta de cobertura corresponden a las versiones fijadas por el proyecto.
 
 ## 1.2.26 — 2026-10-28
 

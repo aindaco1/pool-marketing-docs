@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-28 de octubre de 2026
+6 de diciembre de 2026
 
 The Pool utiliza Stripe como procesador de pagos, con Cloudflare Worker como límite canónico de pago, aporte, webhook y liquidación. El sitio público puede recopilar la intención del carrito, pero Worker reconstruye la forma del dinero, crea sesiones Stripe, mantiene los aportes y luego cobra los métodos de pago guardados solo cuando una campaña de todo o nada tiene éxito.
 
@@ -267,7 +267,7 @@ Stripe envía `checkout.session.completed`. El Worker:
 
 Esto hace que los webhooks duplicados sean seguros y que los fallos transitorios se puedan volver a intentar.
 
-La finalización desde el navegador y desde el webhook utiliza las mismas claves de idempotencia para crear el cliente y vincular el método de pago. Si el método guardado ya pertenece a un cliente de Stripe, se reutiliza esa vinculación. Si Stripe no puede confirmarla, la finalización devuelve un error que permite reintentar antes de guardar el aporte; nunca se guarda un aporte activo sin una identidad de pago completa.
+La finalización en el navegador y en el webhook utilizan las mismas claves de idempotencia para crear el cliente y asociar el método de pago. Si un método guardado ya pertenece a un cliente de Stripe, Pool reutiliza la asociación. Si Stripe devuelve `idempotency_key_in_use` y la consulta inmediata no encuentra un cliente asociado, Pool espera un segundo y vuelve a consultar el método de pago una vez. Si todavía no puede verificar la asociación, deja el aporte sin guardar y devuelve un error para que se pueda reintentar la finalización.
 
 
 El sidecar de pago personalizado también tiene una ruta de recuperación protegida:

@@ -9,7 +9,7 @@ render_with_liquid: false
 
 ## Last Updated
 
-November 19, 2026
+December 6, 2026
 
 **The Pool** is an open-source crowdfunding platform for independent film and creative projects. It gives small teams a focused place to raise money, offer rewards, communicate with supporters, and manage fulfillment without requiring every supporter to create an account.
 
@@ -36,6 +36,8 @@ Campaign diary, milestone, and announcement emails also include a campaign unsub
 ## Where the money goes
 
 Reward tiers, direct campaign support, custom campaign amounts, and campaign add-ons count toward the campaign goal. Shipping, tax, platform add-ons, and the optional platform tip do not.
+
+Some campaigns show all their stretch goals from the start. Others reveal the next one as pledges reach each funding milestone. A stretch goal is marked reached when the current pledged total meets its own target. That status can change if pledges are reduced or canceled.
 
 The Pool does not deduct a platform commission from campaign funding. Supporters can choose an optional platform tip during checkout to help operate the service. Stripe processing fees and other campaign expenses may still apply.
 

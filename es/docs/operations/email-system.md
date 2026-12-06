@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-19 de noviembre de 2026
+6 de diciembre de 2026
 
 The Pool envía correo electrónico transaccional y de soporte de campaña a través de Resend desde Cloudflare Worker. Las plantillas se encuentran en `worker/src/email.js`, la copia localizada compartida se encuentra en `_data/i18n/*.yml` y la programación/selección de audiencia se encuentra principalmente en `worker/src/index.js`.
 
@@ -160,7 +160,7 @@ Incluye:
 - Enlace de la comunidad de patrocinadores cuando la campaña tiene decisiones.
 - copia localizada basada en `preferredLang` almacenado
 
-Para el pago de varias campañas en paquete, Worker mantiene los aportes relacionadas con la campaña y envía correos electrónicos de apoyo específicos de la campaña.
+En un pago que incluye varias campañas, el Worker guarda un aporte por campaña y envía al patrocinador el correo correspondiente a cada una. Si se retrasa una confirmación, compara los registros de la bandeja de salida del pedido con los del proveedor antes de intentar recuperarla. Consulta [Recuperación de notificaciones de pago interrumpidas](#recuperación-de-notificaciones-de-pago-interrumpidas).
 
 ### Aporte modificado
 
@@ -439,6 +439,14 @@ Si falta una copia localizada:
 - Ejecute `npm run test:i18n`.
 - Verifique `_data/i18n/{lang}.yml` para ver la clave que falta.
 - Confirme que Worker pueda recuperar `SITE_BASE/assets/i18n.json` o que tenga `I18N_CATALOG_JSON` en las pruebas.
+
+### Recuperación de notificaciones de pago interrumpidas
+
+Con la bandeja de salida de producción activada, el proceso de pago registra una notificación pendiente antes de guardar un nuevo aporte. Los aumentos de un aporte existente también generan un registro. El programador, que se ejecuta cada minuto, espera brevemente a que sean visibles los aportes guardados y después concilia las confirmaciones por ID de pedido. Las llamadas repetidas de finalización pueden devolver éxito incluso si la solicitud original se interrumpió. Si el proceso falla o se revierte y no hay un aporte correspondiente, no se envía ningún correo.
+
+Cuando hay notificaciones pendientes que cumplen los requisitos, el programador lee por lotes los registros oficiales de aportes, ya que el índice y los totales de la campaña pueden estar incompletos tras una interrupción. Fija la lista de destinatarios y los importes de cada hito alcanzado, pone en cola hasta diez destinatarios por envío en cada pasada y vuelve a comprobar las cancelaciones. Cada destinatario tiene un único identificador de salida por campaña e hito. En el momento de la entrega se comprueban las bajas de la campaña y las exclusiones globales. El envío se marca como completado tras procesar a todos los destinatarios. Los hitos superiores sustituyen los avisos pendientes de porcentajes inferiores. Una comprobación manual de hitos con la bandeja de salida activada programa el mismo trabajo.
+
+Para recuperar envíos anteriores, contrasta cada pedido con el aporte vigente, la tarea de confirmación de la bandeja de salida identificada por ese pedido, los registros de entrega y el historial del destinatario en Resend. Tras verificar que falta una confirmación, un operador puede programarla para el pedido concreto. También puede programar un aviso de meta para un patrocinador omitido en un envío ya marcado. En ambos casos se requiere un aporte activo pendiente de cobro. Recuperar un aviso de meta exige además que la campaña siga abierta y haya alcanzado su meta. La bandeja de salida y los registros de entrega sirven de comprobante. Se conserva el historial de aportes. Los aportes antiguos sin indicadores de correo requieren revisión individual. Las tareas guardadas usan las plantillas localizadas de confirmación y de hitos. Consulta el resultado final en Resend o en los registros de entrega.
 
 ## Documentos relacionados
 

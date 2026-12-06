@@ -9,9 +9,20 @@ lang: es
 
 ## Última actualización
 
-19 de noviembre de 2026
+6 de diciembre de 2026
 
-El flujo de contribución, las notas de arquitectura, los problemas de implementación y los puntos de extensión orientados hacia la bifurcación se encuentran aquí.
+## Obtener el código de la versión
+
+Para compilar el panel descrito en esta edición, clona Pool e inicializa las dos dependencias compartidas en las revisiones fijadas.
+
+```bash
+git clone --no-checkout https://github.com/aindaco1/pool.git
+cd pool
+git switch --detach abc26e69fab72a93c53c5ef4fb4960d3184c2bab
+git submodule update --init --recursive
+```
+
+Para obtener el código original de la versión etiquetada, usa `v1.3.0` en el comando `git switch`. Después, sigue la [guía de configuración del entorno de desarrollo](/es/docs/development/contributing/#configuración-de-desarrollo) para instalar las dependencias e iniciar el sitio y el Worker en tu equipo.
 
 ## Ruta recomendada
 
@@ -43,6 +54,8 @@ Esta sección es la base de operaciones adecuada cuando abre su primer PR, asign
 
 |Tarea|guía de propiedad|
 | --- | --- |
+|Configurar el orden, la visibilidad y las descripciones de las metas ampliadas|[Modelo de contenido de campaña](/es/docs/development/content-model/#metas-extendidas)|
+|Modificar las hojas de estilo del sitio público o del panel|[Guía de contribución sobre las hojas de estilo](/es/docs/development/contributing/#dónde-editar-las-hojas-de-estilo)|
 |Guarde una campaña, comparta una vista previa protegida o publique cambios|[Panel: Guardar y publicar](/es/docs/operations/admin-dashboard/#guardar-y-publicar)|
 |Recuperar ediciones de campaña locales del navegador|[Panel: Borrador de recuperación](/es/docs/operations/admin-dashboard/#recuperar-un-borrador-perdido-del-navegador)|
 |Ejecute o recupere la optimización automática de imágenes|[Rendimiento: Optimización de medios](/es/docs/operations/performance/#optimización-de-medios)|

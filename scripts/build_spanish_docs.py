@@ -159,6 +159,10 @@ ANCHOR_OVERRIDES = {
     "#manual-checks": "#comprobaciones-manuales",
     "#support-matrix": "#matriz-de-soporte",
     "#analytics": "#analítica",
+    "#stretch-goals": "#metas-extendidas",
+    "#stylesheet-ownership": "#dónde-editar-las-hojas-de-estilo",
+    "#table-headers-and-row-counts": "#encabezados-de-tabla-y-recuentos-de-filas",
+    "#recovering-interrupted-checkout-notifications": "#recuperación-de-notificaciones-de-pago-interrumpidas",
 }
 
 CACHE_DIR = ROOT / ".translation-cache"

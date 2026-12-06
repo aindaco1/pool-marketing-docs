@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-19 de noviembre de 2026
+6 de diciembre de 2026
 
 Esta guía cubre los conjuntos de pruebas automatizadas, la infraestructura de pruebas local y las rutas de verificación manual. La recuperación sintética semanal, los simulacros de vista previa protegida y la verificación posterior a la restauración están documentados en [BACKUP_RESTORE.md](/es/docs/operations/backup-restore/).
 
@@ -483,6 +483,8 @@ describe('myFunction', () => {
 ## Pruebas E2E (Dramaturgo)
 
 Pruebas basadas en navegador para flujos de usuarios completos en `tests/e2e/`.
+
+Con `show_test_campaigns` activado, las pruebas del carrito usan dos páginas de campaña locales generadas a partir de `tests/fixtures/cart-campaign.html`. Sus niveles de recompensa permanecen abiertos independientemente de la fecha. Las compilaciones de producción excluyen ambas páginas.
 
 ### Cobertura
 

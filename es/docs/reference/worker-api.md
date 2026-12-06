@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-19 de noviembre de 2026
+6 de diciembre de 2026
 
 Esta es la referencia del punto final para contribuyentes y operadores que se integran con The Pool Worker. Consolida los ejemplos de ruta previamente distribuidos en las guías de arquitectura y componentes. Los controladores en [`worker/src/index.js`](https://github.com/aindaco1/pool/blob/main/worker/src/index.js) y [`worker/src/routes/`](https://github.com/aindaco1/pool/tree/main/worker/src/routes) tienen autoridad; Esta es una guía de las rutas de integración documentadas, no un inventario generado de cada controlador.
 
@@ -353,6 +353,10 @@ Envíe notificaciones de hitos a todos los patrocinadores de la campaña. Requie
   "dryRun": true
 }
 ```
+
+### POST /admin/milestone-check/:slug
+
+Requiere autorización para enviar avisos colectivos. Usa `?dryRun=true` para inspeccionar los umbrales y las marcas existentes. Con la bandeja de salida de producción activada, una comprobación real programa el procesamiento de destinatarios a partir de los registros oficiales de aportes y permite reanudarlo si se interrumpe. La respuesta confirma la programación. La entrega se verifica con el proveedor. Consulta la [guía de operaciones de correo](/es/docs/operations/email-system/#recuperación-de-notificaciones-de-pago-interrumpidas).
 
 ### POST /admin/report/campaign-runner
 Obtenga una vista previa o envíe manualmente un informe de ejecución de campaña para una campaña. Requiere el encabezado `x-admin-key`.

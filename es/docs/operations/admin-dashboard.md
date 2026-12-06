@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-19 de noviembre de 2026
+6 de diciembre de 2026
 
 Este documento es la referencia del operador y la fuente de verdad para la edición, informes, análisis, enlaces de marketing, complementos y administración de usuarios de campañas basadas en paneles privados de The Pool.
 
@@ -44,7 +44,7 @@ Las API del operador superadministrador también proporcionan revisión de sesi�
 
 - `GET /admin/sessions` enumera las sesiones activas y recientes con clases de navegador/SO/dispositivo y una huella digital de red con clave; nunca almacena una dirección IP completa, un agente de usuario completo o una ubicación precisa.
 - `POST /admin/sessions/revoke` requiere protección CSRF del mismo origen y revoca una ID de sesión exacta mientras registra un evento de auditoría.
-- `GET /admin/audit` busca por acción, correo electrónico de administrador exacto, campaña, fecha o consulta de texto libre delimitada.
+- `GET /admin/audit` permite buscar por acción, correo exacto del administrador, campaña, fecha o consulta acotada de texto libre. El parámetro opcional `limit=all` devuelve todas las coincidencias dentro del intervalo indexado de búsqueda.
 - `GET /admin/audit.csv` exporta el mismo conjunto de eventos filtrados y antepone los valores iniciales de las fórmulas de la hoja de cálculo.
 
 Turnstile JavaScript se aplaza hasta que la solicitud inicial `/admin/session` demuestre que se necesita el panel de inicio de sesión. Las visitas al panel autenticadas existentes no pagan por el tiempo de ejecución del desafío.
@@ -73,7 +73,7 @@ El panel separa intencionalmente la navegación de solo lectura, los borradores 
 |acción|Almacenamiento/efecto secundario|
 |--------|------------------------|
 |Resumen del panel, análisis, informes, patrocinadores, filtrado de tablas y vista previa del contenido|Sólo lectura; agrega cero escrituras KV|
-|Restauración de pestaña/subpestaña del panel|Solo estado de la interfaz de usuario local del navegador; recuerda la última pestaña de nivel superior permitida, la sección Configuración, la campaña Campañas seleccionada y la subpestaña Campañas sin escrituras de Worker, KV o GitHub|
+|Preferencias del panel|El navegador recuerda entre visitas las pestañas y secciones permitidas, las campañas seleccionadas y el límite de filas de cada tabla. Guardar una preferencia no escribe en el Worker, KV ni GitHub.|
 |Editor de contenido **Guardar borrador**|Solo borrador local del navegador|
 |Campaña **Guardar**|Worker valida el proyecto completo seleccionado y escribe `_campaign_drafts/<slug>.md`; Los datos de la campaña pública permanecen sin cambios.|
 |Campaña **Publicar**|Guarda las ediciones actuales, luego promociona los campos de creación guardados a `_campaigns/<slug>.md`, hace pública la campaña y activa la ruta normal de reconstrucción/implementación.|
@@ -107,6 +107,16 @@ El orden del panel de nivel superior es:
 7. **Marketing**: creador de URL de referencia, códigos de referencia guardados, códigos QR de campaña descargables y controles del creador de incrustaciones.
 
 Al recargar, el panel restaura la última pestaña de nivel superior permitida desde el estado local del navegador. También restaura la última sección de la barra lateral de Configuración y la última campaña/subpestaña Campañas seleccionada cuando esas superficies todavía están disponibles para el administrador que ha iniciado sesión. Las comprobaciones de roles aún ganan: los usuarios de la campaña nunca regresan a las pestañas Configuración o Complementos exclusivas para superadministradores, y las campañas o subpestañas faltantes recurren a la primera opción disponible.
+
+Los informes, el análisis, los patrocinadores, el marketing y el registro de auditoría de Configuración recuerdan por separado la campaña seleccionada en este navegador. Los filtros que permiten elegir todas las campañas también recuerdan esa opción. La campaña guardada debe seguir figurando entre las autorizadas para quien ha iniciado sesión.
+
+### Encabezados de tabla y recuentos de filas
+
+Las tablas empiezan con **25** filas. Los botones **Filas** permiten elegir **25**, **50**, **100** o **Todas** y recuerdan la selección de cada tabla. Cuando hay más coincidencias, **Cargar más** aparece debajo de la tabla y añade otro grupo del tamaño elegido. Al actualizar la página, se vuelve a mostrar el número de filas guardado. **Todas** muestra todas las coincidencias y, en Patrocinadores, carga automáticamente las páginas restantes.
+
+Los informes y el análisis ordenan el resultado completo antes de mostrar las filas seleccionadas. El CSV de un informe incluye el informe completo. En Análisis y Patrocinadores, los botones de CSV exportan las filas visibles, incluidas las añadidas con **Cargar más**. El registro de auditoría pagina los eventos coincidentes dentro de su intervalo de búsqueda.
+
+El encabezado de cada tabla muestra el recuento a la izquierda y los botones **Filas** a la derecha. Una tabla con 115 coincidencias empieza mostrando **1–25 de 115 filas** y pasa a **1–50 de 115 filas** al pulsar **Cargar más**. Cuando se ven todas las coincidencias, el encabezado muestra solo el total. Análisis cuenta campañas y Patrocinadores cuenta los registros de patrocinadores que coinciden con los filtros. Los mensajes de carga aparecen en letra pequeña debajo de los controles. Al actualizar un informe o una lista extensa de patrocinadores, los filtros conservan su posición en la pantalla.
 
 ## Ajustes
 
@@ -429,7 +439,7 @@ Las campañas publicadas siguen siendo editables. En **Campañas -> Complementos
 
 ### Metas extendidas
 
-Los objetivos ampliados definen hitos de financiación con umbrales, títulos, descripciones y estado de visualización.
+Introduce las metas ampliadas en orden de financiación. La página revela la primera meta pública al alcanzar la meta base y cada una de las siguientes al llegar al umbral público anterior. Cada meta recibe la marca de alcanzada cuando los aportes llegan a su propio umbral. Cada línea no vacía de la descripción se muestra como un párrafo. Consulta las opciones de visibilidad en los [campos de las metas ampliadas](/es/docs/development/content-model/#metas-extendidas).
 
 ### Artículos en curso
 
@@ -453,8 +463,10 @@ Los informes pueden obtener una vista previa y descargar exportaciones CSV está
 
 Tipos de informes admitidos:
 
-- informe de aporte
+- informe diario de aportes
 - informe de cumplimiento
+
+Debajo de los filtros de campaña y tipo de informe, cada vista previa muestra el número de filas coincidentes junto a **Filas**. Los informes de aportes y de cumplimiento recuerdan por separado el tamaño elegido. Si la vista previa está vacía, muestra **0 filas** y mantiene los controles disponibles. **Descargar CSV** incluye todas las filas coincidentes con cualquier tamaño de vista previa. [Encabezados de tabla y recuentos de filas](#encabezados-de-tabla-y-recuentos-de-filas)
 
 La interfaz de usuario del informe del navegador está orientada a la descarga. No necesita controles manuales de envío de correo electrónico ni de marcación como enviado.
 
@@ -602,7 +614,11 @@ La pestaña Patrocinadores muestra filas de patrocinadores con alcance de rol co
 
 Los análisis se derivan de índices de aportes y resúmenes de campañas existentes. No crea escrituras KV específicas de análisis en la vista.
 
+El desglose de los principales canales de campaña agrupa los aportes por el medio UTM guardado. Los recuentos e importes siguen el desglose de aportes e incluyen los registros cancelados. El grupo sin etiqueta recoge los aportes sin medio registrado.
+
 El panel muestra tarjetas para los totales de aportes, categorías de ingresos, ingresos netos después de las tarifas de procesador asignadas, impuestos, envío, tarifas de Stripe, estado del aporte, patrocinadores, aporte promedio, complementos de campaña, atribución de referencia, fuente/medio/campaña/contenido UTM, tipo de cumplimiento, idioma y otros desgloses derivados del aporte. Los valores monetarios muestran centavos exactos.
+
+Elige **Todas las campañas** para ver la tabla comparativa debajo de las tarjetas de resumen. Sus botones **Filas** están justo encima de la tabla. Al elegir una sola campaña aparecen sus tarjetas y se ocultan la tabla y sus controles.
 
 Si a una campaña le falta su proyección `campaign-pledges:<slug>`, Analytics permanece como de solo lectura, devuelve una fila de campaña puesta a cero y muestra un aviso de índice faltante sin bloqueo en lugar de enumerar la verdad del aporte o fallar en la pestaña Marketing.
 

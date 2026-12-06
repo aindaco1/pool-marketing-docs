@@ -32,7 +32,7 @@ home:
     low_cost: "Designed around <strong>GitHub Pages, Cloudflare, and Resend</strong>, with budget-friendly dynamic usage."
     no_account: "Backers can pledge and manage support with <strong>no account required</strong>."
     paid: "Supports <strong>multi-campaign checkout</strong>, rewards, add-ons, and pledge reports with <strong>recorded or estimated Stripe fees</strong>."
-  download_cta: Download the code
+  download_cta: Get the latest release
   docs_cta: Explore the docs
   demo_cta: Demo
   stats:
@@ -75,7 +75,7 @@ home:
     checkout_body: "Contact and address fields stay editable while payment loads. Tax and shipping refresh when the destination changes. <strong>Each campaign in a shared checkout becomes a separate pledge, charged only after it ends successfully.</strong>"
     checkout_link: "Review checkout and payments"
     funding_title: Campaign timing and outcomes
-    funding_body: "The Pool handles <strong>upcoming, live, and finished campaigns</strong>, deadline timing in your timezone, launch reminder signups, stretch goals, and batched charges after a successful campaign closes."
+    funding_body: "Set the campaign deadline in the site’s time zone. Show <strong>all public stretch goals</strong> at launch or reveal the next one as pledges reach each funding target."
     funding_link: Read about The Pool
     merch_title: Rewards, add-ons, tax, and shipping
     merch_body: "Offer reward tiers, add-ons, inventory limits, optional tips, USPS quotes, and fallback shipping rates. Tax estimates show when local coverage may be missing."

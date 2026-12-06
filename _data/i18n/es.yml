@@ -32,7 +32,7 @@ home:
     low_cost: "Diseñado alrededor de <strong>GitHub Pages, Cloudflare y Resend</strong>, con uso dinámico pensado para presupuestos pequeños."
     no_account: "Los backers pueden pledgear y gestionar su apoyo <strong>sin crear una cuenta</strong>."
     paid: "Admite <strong>aportes a varias campañas en un mismo proceso</strong>, recompensas, complementos y reportes con <strong>comisiones de Stripe registradas o estimadas</strong>."
-  download_cta: Descargar el código
+  download_cta: Obtener la última versión
   docs_cta: Explorar la documentación
   demo_cta: Demo
   stats:
@@ -75,7 +75,7 @@ home:
     checkout_body: "Los campos de contacto y dirección siguen disponibles mientras se carga el pago. Los impuestos y el envío se actualizan al cambiar el destino. <strong>Cada campaña de un mismo proceso de pago se guarda como un aporte separado y solo se cobra cuando termina con éxito.</strong>"
     checkout_link: "Revisar aportes y pagos"
     funding_title: Tiempos y resultados de campaña
-    funding_body: "The Pool maneja <strong>campañas próximas, activas y finalizadas</strong>, deadlines en tu timezone, registros para recordatorios de lanzamiento, stretch goals y cobros por lotes después de una campaña exitosa."
+    funding_body: "Fija la fecha límite según la zona horaria del sitio. Muestra <strong>todas las metas ampliadas públicas</strong> desde el lanzamiento o revela la siguiente a medida que los aportes alcancen cada objetivo de financiación."
     funding_link: Leer sobre The Pool
     merch_title: Rewards, add-ons, impuestos y envíos
     merch_body: "Ofrece niveles de recompensa, complementos, límites de inventario, propinas opcionales, cotizaciones de USPS y tarifas de envío de respaldo. Las estimaciones de impuestos indican cuándo puede faltar cobertura local."

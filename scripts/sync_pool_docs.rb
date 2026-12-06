@@ -232,21 +232,21 @@ def rewrite_copy(content, current_src)
     rewritten.gsub!(from, to)
   end
 
-  local_only_file_references = [
-    "[`_config.local.yml`](../_config.local.yml)",
-    "[`_config.local.yml`](_config.local.yml)",
-    "[`worker/.dev.vars`](../worker/.dev.vars)",
-    "[`worker/.dev.vars`](worker/.dev.vars)"
-  ]
-
-  local_only_file_references.each do |reference|
-    label = reference[/\[`([^`]+)`\]/, 1]
-    rewritten.gsub!(reference, "`#{label}`")
+  %w[_config.local.yml worker/.dev.vars].each do |file|
+    name = Regexp.escape(file)
+    rewritten.gsub!(%r{\[`?#{name}`?\]\((?:\.\.?/)?#{name}\)}, "`#{file}`")
   end
 
   rewritten.gsub!(/^\s*_Last updated:\s+.*?_\s*$\n?/i, "")
 
   case current_src
+  when "docs/ARCHITECTURE.md"
+    # The v1.3.0 guide names an older Platform revision. The gitlinks in
+    # each Pool checkout are authoritative, including for downstream forks.
+    rewritten.sub!(
+      "Immutable gitlinks pin Dust Wave Platform 0.58.0 (`d90ab548158005acdab483a0e76034aeb1a61726`)\nand Dust Wave Jekyll Template.",
+      "Run `git ls-tree HEAD shared/dust-wave-platform shared/dust-wave-jekyll-template` in the Pool checkout to see both pinned revisions."
+    )
   when "README.md"
     rewritten.sub!(
       /\*\*Dust Wave's open-source crowdfunding platform\*\* — \[site\.example\.com\]\(https:\/\/site\.example\.com\)\n\n/,
@@ -355,6 +355,9 @@ end
 
 def source_map_body
   revision, status = Open3.capture2("git", "-C", POOL_ROOT.to_s, "rev-parse", "HEAD", err: File::NULL)
+  ref = status.success? ? revision.strip : "main"
+  blob_base = "https://github.com/#{POOL_REPO}/blob/#{ref}/"
+  tree_base = "https://github.com/#{POOL_REPO}/tree/#{ref}/"
   provenance = if status.success?
     dirty, = Open3.capture2("git", "-C", POOL_ROOT.to_s, "status", "--porcelain", "--", *DOCS.map { |doc| doc[:src] }, "es/about.md", "es/terms.md")
     note = dirty.empty? ? "" : " The source checkout includes uncommitted documentation edits; this revision is the baseline, not the complete imported snapshot."
@@ -363,7 +366,7 @@ def source_map_body
     "Imported from a local Pool source directory without Git revision metadata."
   end
   rows = DOCS.map do |doc|
-    source = "[`#{doc[:src]}`](#{POOL_BLOB_BASE}#{doc[:src]})"
+    source = "[`#{doc[:src]}`](#{blob_base}#{doc[:src]})"
     route = "/" + doc[:dest].sub(/\.md$/, "/")
     destination = "[#{doc[:title]}](#{route})"
     "| #{source} | #{destination} | #{doc[:parent]} |"
@@ -380,7 +383,7 @@ def source_map_body
     #{provenance}
 
     The [Development index](/docs/development/) follows the ownership and task
-    paths in Pool's [documentation index](#{POOL_BLOB_BASE}docs/README.md).
+    paths in Pool's [documentation index](#{blob_base}docs/README.md).
     Architecture owns system relationships and lifecycle; Campaign Content Model
     owns authoring fields; Worker API owns endpoint contracts; Deployment owns
     release wiring. Detailed procedures stay in their owning guide.
@@ -399,7 +402,7 @@ def source_map_body
 
     The Campaign Creator Checklist remains a Pool-owned public route and is not
     duplicated into this developer documentation tree. Release evidence stays in
-    Pool's [release-evidence directory](#{POOL_TREE_BASE}docs/release-evidence/).
+    Pool's [release-evidence directory](#{tree_base}docs/release-evidence/).
 
     Project Overview, Workflows, and Developer Notes retain their old URLs as
     short migration pages. They no longer duplicate the current guides.

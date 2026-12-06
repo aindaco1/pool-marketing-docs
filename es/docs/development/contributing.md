@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-27 de septiembre de 2026
+6 de diciembre de 2026
 
 Esta guía cubre la incorporación, el flujo de trabajo de contribución y los patrones de desarrollo compartidos. Comience con [AGENTS](/es/docs/development/agents-operator-guide/) y el [índice de documentación](/es/docs/development/) para identificar la guía propietaria de su cambio.
 
@@ -93,7 +93,18 @@ Obtenga/elimine referencias remotas, compare cada punta de rama con su PR fusion
 
 ## Patrones de desarrollo
 
-El tema y la marca de correo electrónico/pago utilizan la superficie `design.*` / `platform.*` en [Personalización](/es/docs/development/customization-guide/). Jekyll compila `assets/main.scss` y los parciales The Pool bajo `assets/partials/` más los estilos de diseño de plataforma anclados; agregue estilos al componente existente o a la página parcial. Las hojas de estilo de fuentes se cargan desde el encabezado del documento. La minificación de activos generados pertenece a [Performance](/es/docs/operations/performance/).
+### Dónde editar las hojas de estilo
+
+|Cambio|Archivo de origen|
+| --- | --- |
+|Colores, fuentes, radios de esquina y otros ajustes del tema del proyecto derivado|`_config.yml` y la integración con Liquid en `_includes/theme-vars.css`. Consulta la [Guía de personalización](/es/docs/development/customization-guide/).|
+|Variables de Sass y configuración de diseño comunes a Pool|`assets/partials/_variables.scss` y `_foundation.scss`. Los dos puntos de entrada importan la base, que por sí sola no genera CSS.|
+|Componentes públicos y diseño de las páginas|`assets/main.scss` establece el orden de la base de Platform, los formularios, el diseño, las utilidades y los parciales de los componentes de Pool. Mantén el progreso de la campaña en `_progress.scss`, el proceso de pago en `_cart-ui.scss` y las inserciones en `_embed.scss`.|
+|Panel privado y vista previa protegida|`assets/admin.scss` incorpora los estilos privados. `assets/partials/_admin.scss` ordena el editor compartido y los parciales locales de `assets/partials/admin/`. Los ajustes adaptables que afectan a todo el panel se cargan al final.|
+
+Reutiliza los mixins de Platform para apilamiento, agrupación, superficies, tipografía y puntos de corte cuando coincidan sus declaraciones. El progreso de financiación, la carga del vídeo y los resultados de las votaciones usan las clases de `u-width-pct-0` a `u-width-pct-100`. Al mover reglas, conserva el orden de importación porque una regla posterior puede prevalecer sobre otra con la misma especificidad.
+
+Si mueves un archivo, compara las hojas de estilo generadas antes y después de la minificación. Si cambias un selector, comprueba el componente en anchos de móvil, tableta y escritorio, incluidos sus estados activo y oculto. La [Guía de rendimiento](/es/docs/operations/performance/) detalla los límites de tamaño y la minificación de los recursos generados.
 
 ### Liquid Incluye y colecciones
 

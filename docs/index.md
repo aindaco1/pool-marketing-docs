@@ -8,7 +8,7 @@ description: Frequently asked questions and a recommended reading path for The P
 
 ## Last Updated
 
-December 5, 2026
+December 6, 2026
 
 This page is the **fastest way to get oriented** before you dive into the full docs.
 
@@ -25,6 +25,10 @@ For the full public framing, read [About The Pool](/docs/overview/about-the-pool
 Supporters save a payment method through Stripe during a campaign window. Cards are **charged only after a funded campaign reaches its deadline**. If the goal is not met, the campaign closes without collecting funds. A checkout containing several campaigns creates separate campaign pledges, which settle separately.
 
 That supporter-facing explanation lives in [About The Pool](/docs/overview/about-the-pool/), and the implementation details live in [Architecture](/docs/development/architecture/).
+
+### When can I see a campaign’s stretch goals?
+
+A creator can show all public stretch goals from the start or reveal them one at a time. In a staged reveal, reaching the base funding goal reveals the first stretch goal. Reaching that goal reveals the next. A goal earns its **reached** label when pledges cover its own target. If supporters reduce or cancel pledges, the label and the goals on display can change. [Stretch-goal settings](/docs/development/content-model/#stretch-goals)
 
 ### Do supporters need an account?
 
@@ -66,9 +70,13 @@ Yes. Daily pledge emails, report previews, and pledge CSVs show the campaign's s
 
 See [Daily Pledge Summary](/docs/operations/admin-dashboard/#daily-pledge-summary) for the estimate, allocation, and export rules.
 
+### Which rows are included when I download a CSV?
+
+Pledge and fulfillment report CSVs include every matching row, even if the preview shows only 25. Analytics and Supporters export the rows on screen. Choose **All** to export every match from those tables. [Dashboard table controls](/docs/operations/admin-dashboard/#table-headers-and-row-counts)
+
 ### How are pledges and email protected during recovery?
 
-Pledge records and email delivery have separate lifecycles. Pool queues its own messages without rolling back saved pledges when delivery fails. Automatic retries stop 23 hours after the first possible provider send; uncertain outcomes are kept for reconciliation. Campaign diary emails link to individual entries, and campaign updates include an unsubscribe option.
+If checkout is interrupted after a pledge is saved, the scheduler can resume its confirmation email and any eligible milestone messages. It checks for cancellations and honors campaign unsubscribes on milestone mail. Automatic delivery retries stop 23 hours after the first possible provider send. Operators can check uncertain outcomes before resending. [Email recovery](/docs/operations/email-system/#recovering-interrupted-checkout-notifications)
 
 Operators can configure encrypted production snapshots every four hours, verify the remote archive, and follow a documented restore and Stripe-reconciliation process. Off-device copies are checked against the selected archive's checksum. Retention pruning and preview cleanup validate the complete reviewed set before deleting records or snapshots. A successful backup check does not establish that a restore has been tested. See [Email System](/docs/operations/email-system/) and [Backup, Restore, and Recovery](/docs/operations/backup-restore/).
 

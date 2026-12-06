@@ -8,16 +8,18 @@ has_children: true
 
 ## Last Updated
 
-November 19, 2026
+December 6, 2026
 
 This section covers the admin dashboard, pledge Worker, local runtime options, quality gates, and the operational rules that protect checkout and fulfillment behavior.
 
 ## Local Runtime And Services
 
 - [Admin Dashboard](/docs/operations/admin-dashboard/) for campaign saving, protected previews, deployment progress, conflicting-draft recovery, Stripe fee summaries and exports, media uploads, and user management.
+- [Dashboard table controls](/docs/operations/admin-dashboard/#table-headers-and-row-counts) for saved row limits, loading more matches, and CSV export scope.
 - [Pledge Worker](/docs/operations/worker/) for the Worker development entry point and links to its owning guides.
 - [Payment Processor](/docs/operations/payment-processor/) for Stripe setup, canonical checkout, confirmation recovery, webhooks, settlement, and reconciliation.
 - [Email System](/docs/operations/email-system/) for sender setup, transactional and campaign email behavior, report subscriptions, scheduling, delivery, and retries.
+- [Recovering interrupted checkout notifications](/docs/operations/email-system/#recovering-interrupted-checkout-notifications) for checking a missing confirmation or milestone email against the pledge, outbox, and provider records.
 - [Podman Local Dev](/docs/operations/podman-local-dev/) for the containerized local stack, support matrix, and troubleshooting flow.
 
 - [Deployment](/docs/operations/deployment/) for production setup, credentials, Pages and Worker releases, and post-deploy checks.
