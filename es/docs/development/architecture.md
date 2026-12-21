@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-6 de diciembre de 2026
+21 de diciembre de 2026
 
 Esta guía está destinada a los contribuyentes que rastrean cómo encajan el sitio de The Pool, Worker, los proveedores y el estado del repositorio. Los contratos de punto final se encuentran en [Worker API](/es/docs/reference/worker-api/); Las operaciones del proveedor se encuentran en los runbooks vinculados.
 
@@ -31,7 +31,7 @@ El navegador propone el estado. Worker resuelve la campaña/catálogo actual, va
 
 ### Fundamentos compartidos
 
-Ejecuta `git ls-tree HEAD shared/dust-wave-platform shared/dust-wave-jekyll-template` en la copia local de Pool para ver las dos revisiones fijadas. Admin Shell 0.20.2 proporciona el editor de bloques compartido, Site Shell 0.6.1 las utilidades de pago, Tax Core 0.4.1 las referencias postales y de tasas locales, y Design Core 0.3.1 las dimensiones de los campos en móviles. Platform aporta componentes para el Worker, la administración, el navegador, el diseño, la compilación, los lanzamientos, los envíos, los impuestos, el inventario, los medios, las pruebas y los vídeos de producto locales. El manifiesto de Jekyll Template indica qué archivos actualizar. Pool mantiene en su repositorio las copias que usa en ejecución. La compilación utiliza las revisiones fijadas de ambas dependencias.
+The Pool fija por commit las versiones de Dust Wave Platform y Dust Wave Jekyll Template. La [prueba de versiones de Platform](https://github.com/aindaco1/pool/blob/main/tests/unit/platform-pin.test.ts) indica la versión exacta de cada paquete. Admin Shell aporta el editor de bloques, los controles de filas de las tablas, la ayuda contextual y los campos que admiten varias direcciones de correo. Site Shell ofrece herramientas para compartir campañas y gestionar el proceso de pago. Tax Core proporciona datos postales y de tasas locales. Design Core ajusta el tamaño de los campos en dispositivos móviles. Platform también aporta componentes probados para el Worker, el panel, el navegador, el diseño, la compilación, la publicación de versiones, los envíos, los impuestos, el inventario, los medios, las pruebas y la producción local de vídeos del producto. Jekyll Template proporciona los archivos de actualización definidos en el manifiesto. Las copias que usa The Pool se guardan en su repositorio. Ambas dependencias conservan la revisión fijada durante la compilación.
 
 The Pool posee modelos de campaña y aporte, rutas, políticas de almacenamiento, contenido, localización, credenciales, decisiones de proveedores, implementación y reversión. La plantilla Jekyll está excluida de la compilación pública y Worker nunca la importa. Consulte [Testing](/es/docs/operations/testing/) para ver las comprobaciones de deriva de plantilla y pin.
 
@@ -43,8 +43,8 @@ El estado de la campaña es `upcoming` → `live` → `post`. Jekyll calcula el 
 2. `/checkout-intent/start` resuelve precios canónicos, impuestos, envío, estado de campaña y reservas de nivel limitado, luego crea una sesión Stripe en modo de configuración.
 3. El sidecar de pago in situ guarda una tarjeta. Un respaldo alojado permanece disponible cuando lo requiere la configuración de pago.
 4. La persistencia del webhook y la recuperación limitada del navegador comparten un coordinador de finalización por pedido y la cotización verificada para crear un aporte por campaña. El navegador espera la persistencia antes de mostrar el éxito y luego invalida los totales de la campaña almacenados en caché.
-5. Los enlaces mágicos con alcance de pedido permiten a los patrocinadores gestionar aportes activos. Los aportes vencidos se vuelven de solo lectura, excepto las actualizaciones de tarjetas elegibles.
-6. Después de la fecha límite de una campaña financiada, la programación Worker envía acuerdos con el alcance de la campaña y registra los resultados de los cargos. La recuperación de pagos fallidos utiliza el flujo de actualización del método de pago existente.
+5. Los enlaces privados de cada pedido permiten gestionar los aportes activos. Al llegar la fecha límite se bloquean las modificaciones y cancelaciones.
+6. Una vez cerrada una campaña financiada, el Worker programa la liquidación y registra el resultado de cada cobro. En caso de fallo, el patrocinador puede actualizar la tarjeta si su aporte lo permite. Los [aportes duplicados ya corregidos](/es/docs/operations/payment-processor/#recuperar-uno-de-dos-aportes-fallidos) quedan en pausa hasta que el patrocinador confirme el pago del saldo pendiente.
 
 ### Dinero e inventario
 
@@ -101,7 +101,8 @@ Página de inicio del enlace mágico para la gestión de aportes:
 |`active`|Controles de edición completos (selección de niveles, elementos de soporte, botón cancelar)|
 |`active` + fecha límite pasada|Insignia bloqueada + aviso bloqueado, controles de contribución de solo lectura, solo "Tarjeta de actualización"|
 |`charged`|Tarjeta silenciada, aviso " ✓ Cargado exitosamente el {fecha}"|
-|`payment_failed`|Aviso de advertencia con el botón "Actualizar método de pago"|
+|`payment_failed` con actualización de tarjeta habilitada|Aviso con el botón **Actualizar método de pago**|
+|`payment_failed` en pausa durante la recuperación del pago|Si `canPay` es verdadero, aparece **Pagar** con el importe pendiente. En caso contrario, un aviso indica que hay que usar el enlace privado de pago.|
 |`cancelled`|Aviso "Este aporte ha sido cancelado"|
 
 **Envío en flujo de modificación:** Cuando un colaborador cambia niveles o artículos de soporte físico, la página de administración recalcula dinámicamente el envío. Las selecciones físicas pueden utilizar cotizaciones en vivo respaldadas por USPS, tarifas alternativas configuradas, anulaciones de envío gratuito y actualizaciones limitadas de opciones de firma nacionales. El modal de confirmación muestra el envío actualizado y el total antes de que el usuario confirme.

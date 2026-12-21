@@ -9,7 +9,7 @@ render_with_liquid: false
 
 ## Last Updated
 
-November 19, 2026
+December 21, 2026
 
 This document describes The Pool's current SEO model in 2026. It is intentionally conservative: public pages are made easier to crawl and understand, while supporter-only and tokenized flows stay out of index intent. The implementation is designed around real metadata, real public pages, and honest structured data rather than content padding or rich-result bait.
 
@@ -74,6 +74,15 @@ The main implementation files are:
 
 Campaign social previews default to a Worker-generated, crawler-friendly PNG that uses live campaign progress. A campaign can still override that with `social_image` when it needs a fixed static raster image, ideally JPEG or PNG at `1200 x 630`.
 
+For local images, Jekyll reads the dimensions and media type from the image
+file. Explicit page metadata takes precedence. For a custom remote image,
+set `social_image_width`, `social_image_height` and `social_image_type`
+alongside `social_image`. The build never fetches remote images.
+
+`npm run test:seo` compares Open Graph and X titles, descriptions, images
+and alt text. It checks local PNG and JPEG metadata against the generated
+files and validates the 1200 × 630 PNG metadata for Worker campaign cards.
+
 The public Open Graph route is:
 
 - `/share/campaign/{slug}.png?lang=en`
@@ -86,6 +95,7 @@ Campaign page share links keep the same separation of concerns:
 - Open Graph and Twitter metadata control crawler previews and share-card images.
 - Platform share URLs include richer, state-aware intent text only where the destination supports message text.
 - Share URLs preserve only safe UTM/referral query params and do not add image URLs or private state to the shared URL.
+- The Instagram button prepares a Story (9:16) or Post (4:5) using campaign artwork. Supporters can download the image, share it on supported devices and copy the campaign link separately.
 
 ## Indexing Contract
 

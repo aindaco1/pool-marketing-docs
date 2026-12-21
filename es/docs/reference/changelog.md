@@ -10,7 +10,24 @@ lang: es
 
 ## Última actualización
 
-6 de diciembre de 2026
+21 de diciembre de 2026
+
+## 1.3.1 — 2026-12-21
+
+### Aportes y recuperación de pagos
+
+- Mientras la confirmación está pendiente, el formulario de pago y la página de retorno comprueban el mismo aporte. A los 20 segundos explican la demora. Cuando terminan las comprobaciones automáticas, **Revisar estado del aporte** permite volver a consultarlo sin enviarlo de nuevo.
+- Cuando el Worker confirma un aporte, el carrito descuenta solo las cantidades enviadas. Los artículos añadidos durante el proceso de pago se conservan en las demás pestañas abiertas y al volver con el botón Atrás.
+- Los superadministradores pueden retirar un duplicado si verifican que sigue impagado y que el aporte original ya se cobró. Si falló el cobro conjunto, **Resolver dos aportes fallidos** conserva el importe y la propina originales, cancela el duplicado y pausa los reintentos automáticos. Los pagos dudosos requieren conciliación.
+- Un superadministrador puede solicitar un único correo de pago por cada par de aportes corregido. El patrocinador revisa y confirma el saldo en **Gestionar aporte**. El Worker comprueba que no haya otras sesiones de pago en conflicto y espera a que se verifique el pago antes de registrar la liquidación.
+
+### Campañas y panel de administración
+
+- Las páginas de campaña ofrecen seis enlaces para compartir que se adaptan al ancho de la pantalla e imágenes para historias y publicaciones de Instagram. Los enlaces conservan el idioma de la campaña, el código de referencia y los parámetros UTM. Las vistas previas en redes sociales usan las dimensiones y el tipo de archivo de las imágenes locales.
+- Las páginas Acerca de The Pool en inglés y español explican cómo se muestran las metas ampliadas y cómo afecta la modificación de los aportes a las metas alcanzadas.
+- Las tablas del panel muestran el número de coincidencias junto con las preferencias de filas guardadas y el botón **Cargar más**. Esta es la primera versión etiquetada que incluye la actualización de las tablas descrita en las notas revisadas de la versión 1.3.0.
+- La ayuda de los campos del panel funciona con el teclado, el puntero y la pantalla táctil. Puedes pegar listas de direcciones de correo en los campos de reportes, exclusión de recordatorios e invitaciones a vistas previas.
+- The Pool fija Dust Wave Platform en la versión 0.78.0 (`55a2d2b`) y reutiliza los controles de Admin Shell y Site Shell y las herramientas de verificación compartidas.
 
 ## 1.3.0 — 2026-12-05
 

@@ -62,17 +62,17 @@ home:
     low_cost_body_mid_2: resuelve checkout, admin y estado en vivo, y
     low_cost_body_end: se encarga del correo.
     low_cost_link: Revisar el modelo de hosting
-    no_account_title: Sin cuentas para supporters
-    no_account_body: "Los backers pledgean, actualizan tarjetas, cambian pledges y abren páginas privadas mediante <strong>links seguros por email</strong>."
-    no_account_link: Inspeccionar gestión de pledges
+    no_account_title: Aportes sin cuenta
+    no_account_body: "Puedes modificar tus aportes, actualizar tus tarjetas o pagar un saldo corregido mediante <strong>enlaces privados por correo</strong>."
+    no_account_link: Cómo gestionar un aporte
     crowd_title: Preparado para campañas reales
     crowd_body: "Ofrece <strong>recompensas, aportes personalizados, complementos, recordatorios de lanzamiento, actualizaciones, votaciones</strong> y reportes de preparación y entrega. Los resúmenes diarios de aportes distinguen las comisiones de Stripe registradas de las estimaciones."
     crowd_link: Explorar workflows de creadores
   platform_heading: Lo que incluye hoy
   platform_intro: ""
   platform_cards:
-    checkout_title: Checkout que protege la meta
-    checkout_body: "Los campos de contacto y dirección siguen disponibles mientras se carga el pago. Los impuestos y el envío se actualizan al cambiar el destino. <strong>Cada campaña de un mismo proceso de pago se guarda como un aporte separado y solo se cobra cuando termina con éxito.</strong>"
+    checkout_title: Varias campañas en un solo carrito
+    checkout_body: "<strong>Cada campaña del carrito recibe un aporte independiente.</strong> Puedes consultar el estado de un aporte pendiente sin volver a enviarlo. Cuando se confirma, el carrito conserva lo que añadiste mientras esperabas."
     checkout_link: "Revisar aportes y pagos"
     funding_title: Tiempos y resultados de campaña
     funding_body: "Fija la fecha límite según la zona horaria del sitio. Muestra <strong>todas las metas ampliadas públicas</strong> desde el lanzamiento o revela la siguiente a medida que los aportes alcancen cada objetivo de financiación."
@@ -80,9 +80,9 @@ home:
     merch_title: Rewards, add-ons, impuestos y envíos
     merch_body: "Ofrece niveles de recompensa, complementos, límites de inventario, propinas opcionales, cotizaciones de USPS y tarifas de envío de respaldo. Las estimaciones de impuestos indican cuándo puede faltar cobertura local."
     merch_link: Ver merch y add-ons
-    community_title: Seguimiento para supporters
-    community_body: "Los patrocinadores gestionan sus aportes mediante <strong>enlaces seguros por correo</strong>. Los correos del diario enlazan a la entrada concreta. Los reintentos de entrega conservan los aportes guardados y las actualizaciones de campaña permiten cancelar la suscripción."
-    community_link: Explorar workflows de campaña
+    community_title: "Difusión y novedades de la campaña"
+    community_body: "Los enlaces compartidos conservan el idioma de la campaña y el código de referencia. Puedes descargar imágenes para <strong>historias y publicaciones de Instagram</strong>. Cada correo del diario enlaza a la entrada correspondiente y permite cancelar la suscripción."
+    community_link: "Cómo compartir una campaña"
     customization_title: Admin para el equipo
     customization_body: "<strong>Organiza bloques de contenido, guarda una copia de trabajo, comparte una vista previa protegida y después publica.</strong> El panel sigue el despliegue, conserva los borradores en conflicto y gestiona medios, usuarios, informes, análisis y enlaces de promoción."
     customization_link: "Explorar el panel de administración"

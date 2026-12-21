@@ -9,7 +9,7 @@ render_with_liquid: false
 
 ## Last Updated
 
-December 6, 2026
+December 21, 2026
 
 This is the endpoint reference for contributors and operators integrating with
 the Pool Worker. It consolidates the route examples previously spread across
@@ -132,8 +132,12 @@ The browser waits for successful release before preparing replacement payment fi
 Body: `{ "orderId": "pool-intent-...", "sessionId": "cs_..." }`.
 Trusted-origin, per-order rate-limited completion of the existing Stripe setup session.
 A `200` response with `persisted: true` confirms persistence without a further summary
-read. Concurrent completion returns `409` with `retryable: true`; verification failures
-return an error and `persisted: false`. This route does not charge the supporter.
+read. A concurrent completion or a Stripe session still marked open returns
+`409` with `retryable: true`. Expired sessions and verification failures stop
+automatic completion. This route does not charge the supporter.
+
+A persisted pledge, or a confirmed bundle with a matching saved session ID, returns
+`persisted: true` without a Stripe lookup. Older bundles use Stripe session verification.
 
 ### GET /checkout-intent/summary?orderId={orderId}
 
@@ -171,7 +175,8 @@ If the token is valid but its pledge record no longer exists, this route returns
 
 **Flag logic:**
 - `canModify` / `canCancel`: `true` only if `pledgeStatus === 'active'` AND `!charged` AND deadline not passed
-- `canUpdatePaymentMethod`: `true` if `!charged` (allowed even after deadline for failed payment recovery)
+- `canUpdatePaymentMethod` is true for uncharged pledges unless canceled or on a payment recovery hold. Eligible card updates remain available after the deadline.
+- `canPay` appears only as `true` for an eligible [corrected pledge](/docs/operations/payment-processor/#recovering-one-of-two-failed-pledges) when on-site Checkout is enabled. The Worker rechecks eligibility at `POST /pledge/recovery/start`.
 - `deadlinePassed`: `true` if campaign deadline has passed in the platform timezone
 
 ### POST /pledge/cancel
@@ -332,6 +337,8 @@ The private `/admin/` and `/es/admin/` shells use cookie-backed Worker routes in
 - `GET /admin/analytics` reads role-scoped pledge-derived revenue, status, language, referral, UTM source/medium/campaign/content, and campaign/platform split metrics without writing analytics state; dashboard currency presentation keeps exact cents
 - `GET /admin/plan-usage` lets super admins load Cloudflare and Resend plan usage from provider APIs without exposing provider tokens to the browser or writing KV state; the dashboard loads it automatically when Settings -> Plan usage is opened
 - `POST /admin/analytics/stripe-financials/backfill` lets super admins backfill actual Stripe fee/net values from Stripe balance transactions for charged pledges, using campaign pledge indexes instead of KV list scans
+- `POST /pledge/recovery/start` takes the signed Manage Pledge `token`, `orderId` and expected `amount` in cents from the trusted site. For the verified held original with `canPay: true`, it returns a private, uncached custom Checkout client secret and publishable key. The supporter confirms separately. See [duplicate recovery](/docs/operations/payment-processor/#recovering-one-of-two-failed-pledges).
+- `POST /admin/reconciliation/:slug/withdraw-duplicate` requires a super-admin session and CSRF. For two unpaid orders use `failedPair: true`, `supporterEmail` and `mode: preview`. Repeat with `mode: apply`, the preview's `orderId`, `keptOrderId`, `keptAmount` and `expectedAmount` equal to the preview's `amount` in cents. The private result contains a sensitive hosted checkout URL and Unix expiry. When `canEmail` is true, `mode: email` with the same verified IDs, email and amounts queues one corrected payment request without applying changes again. Check `queued` and `deduped` before reviewing delivery. See [duplicate recovery](/docs/operations/payment-processor/#recovering-one-of-two-failed-pledges) for safeguards and the separate paid-original flow.
 - `GET /admin/reconciliation/:slug` reads stored campaign payment breaks; CSRF-protected super-admin `POST` runs bounded pledge/Stripe/settlement reconciliation without KV namespace scans
 - `POST /film/stripe-summary` exposes Film-facing Pool aggregates only after bearer adapter auth; mapped refs are campaign slugs, and the response stays summary-only
 - `GET /admin/content/campaign?campaignSlug=...` loads role-scoped campaign content into the browser editor without persisting a draft

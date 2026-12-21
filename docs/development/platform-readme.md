@@ -9,12 +9,12 @@ render_with_liquid: false
 
 ## Last Updated
 
-December 6, 2026
+December 21, 2026
 
 **Open-source crowdfunding platform starter**
 
-The current release is **v1.3.0**. See the [Changelog](/docs/reference/changelog/) for release
-history and [release evidence](https://github.com/aindaco1/pool/tree/main/docs/release-evidence) for validation records.
+The current release is **[v1.3.1](https://github.com/aindaco1/pool/releases/tag/v1.3.1)**. See the [Changelog](/docs/reference/changelog/) for release
+history and [release evidence](https://github.com/aindaco1/pool/blob/main/docs/release-evidence/v1.3.1.md) for validation records.
 Prospective work belongs in the [Roadmap](/docs/reference/roadmap/).
 
 The Pool combines a static Jekyll site, a first-party browser cart, and a

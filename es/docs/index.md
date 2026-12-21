@@ -9,7 +9,7 @@ lang: es
 
 ## Última actualización
 
-6 de diciembre de 2026
+21 de diciembre de 2026
 
 Esta página es la **forma más rápida de orientarse** antes de sumergirse en los documentos completos.
 
@@ -39,7 +39,7 @@ Si desea la versión técnica de ese flujo, comience con [Architecture](/es/docs
 
 ### ¿Cómo funcionan los enlaces mágicos?
 
-Después de crear un aporte, el Worker envía al patrocinador un **enlace de acceso limitado** a ese aporte. Puede modificarlo o cancelarlo mientras la campaña esté abierta, incluso después de que alcance su meta. Estas modificaciones dejan de estar disponibles al llegar la fecha límite. Un retraso en el correo de confirmación no anula un aporte guardado; si el resultado no está claro, contacta con el soporte de la campaña antes de enviar otro aporte.
+Tu correo de confirmación incluye un enlace privado para ese aporte. Puedes modificarlo o cancelarlo hasta la fecha límite de la campaña, incluso si ya se alcanzó la meta.
 
 Lea [Acerca de The Pool](/es/docs/overview/about-the-pool/) para obtener una explicación en lenguaje sencillo y [Arquitectura](/es/docs/development/architecture/) más [Guía de seguridad](/es/docs/operations/security/) para ver el modelo de ingeniería.
 
@@ -48,6 +48,20 @@ Lea [Acerca de The Pool](/es/docs/overview/about-the-pool/) para obtener una exp
 Los campos de contacto y dirección siguen disponibles mientras se cargan los campos de pago. Al completar los datos, el pago se prepara automáticamente tras una breve pausa. Cambiar el correo o el destino actualiza la preparación del pago, los impuestos y el envío sin reemplazar el formulario. Preparar el pago no confirma un aporte ni cobra una tarjeta; el patrocinador todavía debe completar la confirmación.
 
 Consulte [Procesador de pagos](/es/docs/operations/payment-processor/#pago-integrado-editable-y-funciones-compartidas) para conocer la preparación, la liberación de reservas y el comportamiento de reintento.
+
+### ¿Qué hago si mi aporte sigue pendiente?
+
+Tanto el formulario de pago como la página de retorno comprueban automáticamente el mismo aporte. A los 20 segundos aparece un mensaje que explica la demora. Cuando terminen las comprobaciones automáticas, selecciona **Revisar estado del aporte**. El aporte puede haberse guardado aunque el correo se retrase. Si sigues con dudas, contacta con el equipo de soporte de la campaña e indica tu referencia antes de volver a aportar.
+
+Cuando [se confirma el aporte](/es/docs/operations/payment-processor/#4-finalización-y-webhook), el carrito descuenta solo las cantidades que enviaste. Los artículos que añadiste mientras esperabas se quedan en el carrito, incluso si los añadiste en otra pestaña.
+
+### ¿Por qué recibí una solicitud de pago por un aporte corregido?
+
+Si hiciste dos aportes para la misma recompensa y falló el cobro conjunto, un superadministrador puede [cancelar el duplicado y pausar los reintentos automáticos](/es/docs/operations/payment-processor/#recuperar-uno-de-dos-aportes-fallidos). Abre **Gestionar aporte** desde el enlace privado del correo y revisa el total original, incluida la propina. Abrir el enlace no genera ningún cobro. Si los datos son correctos, selecciona **Pagar** y confirma el importe. Si hay alguna diferencia, contacta con el equipo de soporte de la campaña.
+
+### ¿Cómo comparto una campaña en Instagram?
+
+Selecciona Instagram en la página pública de la campaña. Elige **Historia** (9:16) o **Publicación** (4:5) y descarga la imagen o compártela desde un dispositivo compatible. Copia el enlace de la campaña por separado. Conserva el idioma de la página, el código de referencia y los parámetros UTM admitidos.
 
 ### ¿Los montos de impuestos y envío son siempre exactos?
 
@@ -101,7 +115,7 @@ Sí. The Pool es **de código abierto** y cuenta con documentación para colabor
 
 1. [Acerca de The Pool](/es/docs/overview/about-the-pool/) para conocer el alcance del producto, el modelo de patrocinadores, la pila y la forma de implementación.
 2. [Arquitectura](/es/docs/development/architecture/) para el mapa del sistema y los límites de la arquitectura.
-3. [Worker API](/es/docs/reference/worker-api/) para contratos de terminales y ejemplos de solicitud/respuesta.
+3. [API del Worker](/es/docs/reference/worker-api/) para consultar los contratos de cada ruta y ejemplos de solicitudes y respuestas.
 4. [Procesador de pagos](/es/docs/operations/payment-processor/) para pago canónico, webhooks Stripe, liquidación y conciliación.
 5. [Deployment](/es/docs/operations/deployment/) para la configuración, las credenciales y el flujo de trabajo de lanzamiento del sitio/Worker.
 6. [Panel de administración](/es/docs/operations/admin-dashboard/) cuando edita campañas, configuraciones, complementos, informes, análisis, enlaces de marketing, medios o usuarios.

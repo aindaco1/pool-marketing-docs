@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-6 de diciembre de 2026
+21 de diciembre de 2026
 
 Este documento es la referencia del operador y la fuente de verdad para la edición, informes, análisis, enlaces de marketing, complementos y administración de usuarios de campañas basadas en paneles privados de The Pool.
 
@@ -95,6 +95,8 @@ Las lecturas normales del tablero deben permanecer dentro del presupuesto de esc
 Las acciones de publicación respaldadas por GitHub requieren que el Worker implementado tenga configurados `GITHUB_TOKEN` más las variables de metadatos del repositorio. La carga, el guardado, la vista previa protegida y la publicación de campañas requieren la misma configuración de GitHub en producción; la pila de desarrollo local utiliza su asistente de repositorio configurado. Las copias de seguridad del navegador no dependen de GitHub. Guardar se desactiva cuando el editor coincide con la copia de trabajo guardada; La publicación permanece habilitada mientras el proyecto tenga cambios no publicados o nunca haya sido publicado.
 
 ## Pestañas de nivel superior
+
+Para leer la ayuda de un campo, coloca el puntero sobre el botón de información o enfócalo con el teclado. Toca el botón o haz clic para mantener la ayuda abierta. Para cerrarla, pulsa Escape, vuelve a tocar el botón o haz clic fuera.
 
 El orden del panel de nivel superior es:
 
@@ -367,6 +369,8 @@ La configuración de la campaña incluye identidad, fechas, monto objetivo, esta
 
 **Informes de usuarios de campaña** enumera los usuarios de campaña asignados, seleccionados de forma predeterminada. Desmarque a alguien, luego Guardar y publicar para detener sus informes para esta campaña; revisarlos nuevamente reanuda la entrega. **Correos electrónicos de informes adicionales** conserva los destinatarios manuales. Las preferencias de informes no cambian el acceso al panel. Consulte [Email](/es/docs/operations/email-system/#informes-para-responsables-de-campaña) para conocer las reglas de programación y destinatarios.
 
+En **Correos adicionales para reportes**, en la lista de exclusión de recordatorios y en las invitaciones a vistas previas, escribe una dirección y pulsa Intro o la tecla de la coma. También puedes pegar una lista de direcciones separadas por comas. Si envías el formulario mientras escribes, se incluye la última dirección. Usa el botón junto a una dirección para quitarla o pulsa Retroceso con el campo vacío para eliminar la última.
+
 Slug y URL son campos derivados de sólo lectura. Se conservan las babosas de campaña existentes. Para nuevas campañas creadas con repositorios, mantenga la URL del slug segura y estable porque el pago, los informes, los enlaces mágicos y los registros de aporte dependen de ello.
 
 Los superadministradores ven **Archivar campaña** en la parte inferior de la subpestaña Configuración después de **Fondo de campaña** y **Fondo de progreso** cuando la campaña no está activa actualmente. Los usuarios de la campaña nunca ven este control y las campañas activas lo ocultan por completo. Al archivar se solicita confirmación y luego se saca la campaña de la fuente activa sin eliminar datos. En desarrollo local, `ADMIN_LOCAL_REPO_WRITES_ENABLED=true` enruta Worker a través de un asistente de repositorio local protegido por token que mueve archivos de repositorio montados. En producción, Worker inicia el repositorio **Campaña de archivo** Acción GitHub. Ambas rutas mueven `_campaigns/<slug>.md`, los archivos de imagen/video/audio propiedad de la campaña y los medios complementarios de la campaña a los que se hace referencia a `archive/campaigns/<slug>/`, conservan la copia de trabajo guardada en el archivo, escriben un `archive-manifest.json` y dejan los medios todavía referenciados por otras campañas activas en su lugar y enumerados en el manifiesto.
@@ -458,6 +462,8 @@ Las decisiones definen las indicaciones de voto/encuesta de los patrocinadores. 
 El estado es de solo lectura y se deriva de la fecha límite. La elegibilidad se limita a los patrocinadores de la campaña o a los patrocinadores de la campaña cobrados.
 
 ## Informes
+
+Los superadministradores pueden seleccionar una campaña y abrir **Resolver dos aportes fallidos** para [revisar un duplicado impagado](/es/docs/operations/payment-processor/#recuperar-uno-de-dos-aportes-fallidos). Al aplicar una corrección verificada se pausan los reintentos y se prepara un enlace privado de pago. Para solicitar el pago a través de The Pool, comprueba el total que se conserva, la propina y el destinatario. Una vez aplicada o revisada la corrección, selecciona **Enviar correo de pago**. La bandeja de salida envía un solo enlace a Gestionar aporte. Comprueba la entrega por separado y evita compartir un segundo enlace.
 
 Los informes pueden obtener una vista previa y descargar exportaciones CSV estándar para las campañas a las que puede acceder el administrador que ha iniciado sesión.
 

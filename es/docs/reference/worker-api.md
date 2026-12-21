@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-6 de diciembre de 2026
+21 de diciembre de 2026
 
 Esta es la referencia del punto final para contribuyentes y operadores que se integran con The Pool Worker. Consolida los ejemplos de ruta previamente distribuidos en las guías de arquitectura y componentes. Los controladores en [`worker/src/index.js`](https://github.com/aindaco1/pool/blob/main/worker/src/index.js) y [`worker/src/routes/`](https://github.com/aindaco1/pool/tree/main/worker/src/routes) tienen autoridad; Esta es una guía de las rutas de integración documentadas, no un inventario generado de cada controlador.
 
@@ -77,7 +77,9 @@ Cuerpo: `{ "orderId": "pool-intent-..." }`. Libera las reservas pendientes de in
 
 ### POST /checkout-intent/complete
 
-Cuerpo: `{ "orderId": "pool-intent-...", "sessionId": "cs_..." }`. Finalización de origen confiable y tasa limitada por pedido de la sesión de configuración Stripe existente. Una respuesta `200` con `persisted: true` confirma la persistencia sin una lectura adicional del resumen. La finalización simultánea devuelve `409` con `retryable: true`; los fallos de verificación devuelven un error y `persisted: false`. Esta ruta no cobra al patrocinador.
+El cuerpo de la solicitud es `{ "orderId": "pool-intent-...", "sessionId": "cs_..." }`. La ruta finaliza la sesión de configuración de Stripe existente. Exige un origen de confianza y limita la frecuencia de las solicitudes por pedido. Una respuesta `200` con `persisted: true` confirma que el aporte quedó guardado sin tener que consultar el resumen. Si otra solicitud está completando la operación o la sesión de Stripe sigue abierta, devuelve `409` con `retryable: true`. Si la sesión ha caducado o falla la verificación, se detiene la finalización automática. Esta ruta no cobra al patrocinador.
+
+Si el aporte ya está guardado o el conjunto de aportes ya se confirmó y coincide el ID de sesión guardado, se devuelve `persisted: true` sin consultar a Stripe. Para los conjuntos anteriores se verifica la sesión con Stripe.
 
 ### GET /checkout-intent/summary?orderId={orderId}
 
@@ -113,7 +115,8 @@ Si el token es válido pero su registro de aporte ya no existe, esta ruta devuel
 
 **Lógica de la bandera:**
 - `canModify` / `canCancel`: `true` solo si `pledgeStatus === 'active'` Y `!charged` Y la fecha límite no pasó
-- `canUpdatePaymentMethod`: `true` si `!charged` (permitido incluso después de la fecha límite para la recuperación de pagos fallidos)
+- `canUpdatePaymentMethod` es verdadero para los aportes sin cobrar, salvo que estén cancelados o en pausa para recuperar el pago. Cuando se permite actualizar la tarjeta, la opción sigue disponible tras la fecha límite.
+- `canPay` solo aparece con el valor `true` para un [aporte corregido](/es/docs/operations/payment-processor/#recuperar-uno-de-dos-aportes-fallidos) que cumpla los requisitos cuando esté habilitado Checkout en el sitio. El Worker vuelve a comprobar los requisitos en `POST /pledge/recovery/start`.
 - `deadlinePassed`: `true` si la fecha límite de la campaña ha pasado en la zona horaria de la plataforma
 
 ### POST /pledge/cancel
@@ -274,6 +277,8 @@ Los shells privados `/admin/` y `/es/admin/` utilizan rutas de trabajo respaldad
 - `GET /admin/analytics` lee ingresos derivados de aportes con alcance de rol, estado, idioma, referencia, fuente/medio/campaña/contenido UTM y métricas divididas de campaña/plataforma sin escribir el estado analítico; La presentación de la moneda en el tablero mantiene los centavos exactos.
 - `GET /admin/plan-usage` permite a los superadministradores cargar el uso del plan Cloudflare y Resend desde las API del proveedor sin exponer los tokens del proveedor al navegador ni escribir el estado KV; el panel lo carga automáticamente cuando se abre Configuración -> Uso del plan
 - `POST /admin/analytics/stripe-financials/backfill` permite a los superadministradores reponer los valores netos y de tarifas de Stripe reales a partir de las transacciones de saldo de Stripe para los aportes cobradas, utilizando índices de aportes de campaña en lugar de escaneos de listas de KV.
+- `POST /pledge/recovery/start` recibe del sitio de confianza el `token` firmado de Gestionar aporte, el `orderId` y el importe previsto `amount` en centavos. Si el aporte original en pausa está verificado y tiene `canPay: true`, la ruta devuelve el secreto de cliente de la sesión personalizada de Checkout y la clave publicable en una respuesta privada que no se almacena en caché. El patrocinador confirma el pago por separado. Consulta la guía de [recuperación de aportes duplicados](/es/docs/operations/payment-processor/#recuperar-uno-de-dos-aportes-fallidos).
+- `POST /admin/reconciliation/:slug/withdraw-duplicate` requiere una sesión de superadministrador y protección CSRF. Para dos pedidos impagados, usa `failedPair: true`, `supporterEmail` y `mode: preview`. Repite la solicitud con `mode: apply` y los valores de `orderId`, `keptOrderId` y `keptAmount` de la vista previa. Asigna a `expectedAmount` el valor de `amount` de la vista previa en centavos. La respuesta privada contiene una URL confidencial de pago alojado y la fecha de caducidad en tiempo Unix. Cuando `canEmail` es verdadero, `mode: email` con los mismos identificadores, correo e importes verificados pone en cola una única solicitud de pago corregida sin volver a aplicar los cambios. Comprueba `queued` y `deduped` antes de revisar la entrega. Consulta las medidas de protección y el procedimiento para un aporte original ya cobrado en la guía de [recuperación de aportes duplicados](/es/docs/operations/payment-processor/#recuperar-uno-de-dos-aportes-fallidos).
 - `GET /admin/reconciliation/:slug` lee las pausas de pago de campaña almacenadas; El superadministrador protegido por CSRF `POST` ejecuta la reconciliación de aporte/Stripe/liquidación limitada sin análisis del espacio de nombres KV
 - `POST /film/stripe-summary` expone agregados The Pool orientados a la película solo después de la autenticación del adaptador de portador; las referencias asignadas son slugs de campaña y la respuesta sigue siendo solo un resumen
 - `GET /admin/content/campaign?campaignSlug=...` carga contenido de campaña con alcance de roles en el editor del navegador sin conservar un borrador

@@ -10,11 +10,11 @@ lang: es
 
 ## Última actualización
 
-6 de diciembre de 2026
+21 de diciembre de 2026
 
 **Base de plataforma de crowdfunding de código abierto**
 
-La versión actual es **v1.3.0**. Consulta el [historial de cambios](/es/docs/reference/changelog/) para ver las versiones anteriores y los [registros de verificación](https://github.com/aindaco1/pool/tree/main/docs/release-evidence) para conocer las comprobaciones de cada versión. Los planes de desarrollo se recogen en la [hoja de ruta](/es/docs/reference/roadmap/).
+La versión actual es **[v1.3.1](https://github.com/aindaco1/pool/releases/tag/v1.3.1)**. Consulta el [registro de cambios](/es/docs/reference/changelog/) para ver el historial de versiones y las [pruebas de la versión](https://github.com/aindaco1/pool/blob/main/docs/release-evidence/v1.3.1.md) para revisar los resultados de la validación. La [hoja de ruta](/es/docs/reference/roadmap/) recoge las propuestas de trabajo.
 
 The Pool combina un sitio estático Jekyll, un carrito de navegador propio y un Cloudflare Worker para un crowdfunding creativo de todo o nada. Los patrocinadores guardan una tarjeta mediante un paso de pago Stripe en el sitio. Las campañas financiadas cobran después de su fecha límite; Las campañas fallidas no cobran. Un pago puede incluir varias campañas, cada una de las cuales persiste y se liquida como un aporte de campaña independiente.
 

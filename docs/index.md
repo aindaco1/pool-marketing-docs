@@ -8,7 +8,7 @@ description: Frequently asked questions and a recommended reading path for The P
 
 ## Last Updated
 
-December 6, 2026
+December 21, 2026
 
 This page is the **fastest way to get oriented** before you dive into the full docs.
 
@@ -38,7 +38,7 @@ If you want the technical version of that flow, start with [Architecture](/docs/
 
 ### How do magic links work?
 
-After a pledge is created, the Worker sends the supporter a **scoped token link** for that pledge. Supporters can modify or cancel while the campaign is open, including after it reaches its goal. Those changes close at the deadline. A delayed confirmation email does not undo a saved pledge; contact the campaign's support address before submitting another pledge if the result is unclear.
+Your confirmation email contains a private link to manage that pledge. You can change or cancel your pledge until the campaign deadline, even after the campaign reaches its goal.
 
 Read [About The Pool](/docs/overview/about-the-pool/) for the plain-language explanation and [Architecture](/docs/development/architecture/) plus [Security Guide](/docs/operations/security/) for the engineering model.
 
@@ -47,6 +47,20 @@ Read [About The Pool](/docs/overview/about-the-pool/) for the plain-language exp
 Contact and address fields stay available while payment fields load. Complete details prepare payment automatically after a short pause. Editing the email or destination refreshes payment setup, tax, and shipping without replacing the form. Preparing payment does not confirm a pledge or charge a card; the supporter must still complete confirmation.
 
 See [Payment Processor](/docs/operations/payment-processor/#editable-inline-checkout-and-shared-helpers) for readiness, reservation release, and retry behavior.
+
+### What if my pledge is still pending?
+
+Checkout and the return page check the same pledge automatically. After 20 seconds, a message explains the delay. When automatic checks stop, choose **Check pledge status**. A pledge can be saved even if the email is delayed. If you’re still unsure, contact campaign support with your reference before pledging again.
+
+Once [confirmation succeeds](/docs/operations/payment-processor/#4-completion-and-webhook), the cart removes only the quantities you submitted. Items you added while waiting stay in your cart, even in another tab.
+
+### Why did I get a payment request for a corrected pledge?
+
+If you pledged twice for the same reward and the combined charge failed, a super admin can [cancel the duplicate and pause automatic retries](/docs/operations/payment-processor/#recovering-one-of-two-failed-pledges). Open **Manage Pledge** from the private email link and check the original total, including the tip. Opening the link won’t charge you. If the details match, choose **Pay** and confirm the amount. If they don’t, contact campaign support.
+
+### How do I share a campaign on Instagram?
+
+Select Instagram on the public campaign page. Choose **Story** (9:16) or **Post** (4:5), then download the artwork or share it from a supported device. Copy the campaign link separately. It keeps the page language, referral code, and supported UTM parameters.
 
 ### Are tax and shipping amounts always exact?
 

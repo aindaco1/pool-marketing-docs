@@ -8,7 +8,7 @@ has_children: true
 
 ## Last Updated
 
-December 6, 2026
+December 21, 2026
 
 This section covers the admin dashboard, pledge Worker, local runtime options, quality gates, and the operational rules that protect checkout and fulfillment behavior.
 
@@ -18,6 +18,7 @@ This section covers the admin dashboard, pledge Worker, local runtime options, q
 - [Dashboard table controls](/docs/operations/admin-dashboard/#table-headers-and-row-counts) for saved row limits, loading more matches, and CSV export scope.
 - [Pledge Worker](/docs/operations/worker/) for the Worker development entry point and links to its owning guides.
 - [Payment Processor](/docs/operations/payment-processor/) for Stripe setup, canonical checkout, confirmation recovery, webhooks, settlement, and reconciliation.
+- Super admins can [withdraw an unpaid duplicate if the original was paid](/docs/operations/payment-processor/#withdrawing-a-confirmed-unpaid-duplicate-after-the-deadline) or [recover one balance if the combined charge failed](/docs/operations/payment-processor/#recovering-one-of-two-failed-pledges). Reconcile uncertain payments first.
 - [Email System](/docs/operations/email-system/) for sender setup, transactional and campaign email behavior, report subscriptions, scheduling, delivery, and retries.
 - [Recovering interrupted checkout notifications](/docs/operations/email-system/#recovering-interrupted-checkout-notifications) for checking a missing confirmation or milestone email against the pledge, outbox, and provider records.
 - [Podman Local Dev](/docs/operations/podman-local-dev/) for the containerized local stack, support matrix, and troubleshooting flow.
@@ -39,4 +40,4 @@ This section covers the admin dashboard, pledge Worker, local runtime options, q
 - [Shipping](/docs/operations/shipping/) for the Worker-first shipping model, USPS integration boundary, and fallback policy.
 - [Tax Calculator](/docs/operations/tax-calculator/) for provider modes, ZIP/state consistency, partial local-rate coverage, estimate metadata, shared data updates, and Worker-canonical quotes.
 - [Accessibility](/docs/operations/accessibility/) for current priorities, critical surfaces, coverage, and manual checks.
-- [SEO](/docs/operations/seo/) for indexing rules, metadata, structured data, and validation expectations.
+- [SEO](/docs/operations/seo/) for campaign sharing, social image metadata, indexing rules, structured data, and validation.

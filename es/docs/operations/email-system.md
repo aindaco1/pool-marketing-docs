@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-6 de diciembre de 2026
+21 de diciembre de 2026
 
 The Pool envía correo electrónico transaccional y de soporte de campaña a través de Resend desde Cloudflare Worker. Las plantillas se encuentran en `worker/src/email.js`, la copia localizada compartida se encuentra en `_data/i18n/*.yml` y la programación/selección de audiencia se encuentra principalmente en `worker/src/index.js`.
 
@@ -198,6 +198,10 @@ Incluye:
 - Actualizar el llamado a la acción de la tarjeta a través de Manage Pledge
 
 Las actualizaciones de los métodos de pago siguen estando disponibles después de la fecha límite de la campaña para que los patrocinadores puedan recuperar las tarjetas fallidas.
+
+### Aporte corregido
+
+Un superadministrador puede solicitar un único correo transaccional de tipo `payment_recovery` por cada [par de aportes corregido](/es/docs/operations/payment-processor/#recuperar-uno-de-dos-aportes-fallidos). El mensaje muestra la recompensa original, los impuestos, el envío, la propina y el importe pendiente. Explica la pausa de los reintentos e incluye un enlace firmado a Gestionar aporte. No contiene una URL de Stripe Checkout. Antes del envío, la bandeja de salida vuelve a comprobar que el aporte original siga impagado y el duplicado esté cancelado. Que la solicitud esté en cola no confirma que el proveedor la haya aceptado, que el correo se haya entregado ni que se haya recibido el pago.
 
 ### Carga exitosa
 

@@ -9,28 +9,28 @@ lang: es
 
 ## Última actualización
 
-6 de diciembre de 2026
+21 de diciembre de 2026
 
 ## Obtener el código de la versión
 
-Para compilar el panel descrito en esta edición, clona Pool e inicializa las dos dependencias compartidas en las revisiones fijadas.
+Clona la versión con las revisiones correspondientes de Dust Wave Platform y Jekyll Template.
 
 ```bash
-git clone --no-checkout https://github.com/aindaco1/pool.git
+git clone --branch v1.3.1 \
+  --recurse-submodules \
+  https://github.com/aindaco1/pool.git
 cd pool
-git switch --detach abc26e69fab72a93c53c5ef4fb4960d3184c2bab
-git submodule update --init --recursive
 ```
 
-Para obtener el código original de la versión etiquetada, usa `v1.3.0` en el comando `git switch`. Después, sigue la [guía de configuración del entorno de desarrollo](/es/docs/development/contributing/#configuración-de-desarrollo) para instalar las dependencias e iniciar el sitio y el Worker en tu equipo.
+Sigue la [guía de configuración del entorno de desarrollo](/es/docs/development/contributing/#configuración-de-desarrollo) para instalar las dependencias e iniciar el sitio y el Worker en tu equipo.
 
 ## Ruta recomendada
 
-1. [Plataforma README](/es/docs/development/platform-readme/) para una breve introducción y un inicio rápido.
+1. [README de la plataforma](/es/docs/development/platform-readme/) para una breve introducción y una guía de inicio rápido.
 2. [Contribuyendo](/es/docs/development/contributing/) para dependencias, configuración local, flujo de trabajo de contribución y convenciones de implementación.
 3. [Arquitectura](/es/docs/development/architecture/) para responsabilidades, componentes compartidos de Platform, almacenamiento, ciclo de vida de campañas y aportes, y mapa del código.
 4. [Modelo de contenido de campaña](/es/docs/development/content-model/) para campos, niveles, medios, entradas de diario y decisiones de campaña.
-5. [Worker API](/es/docs/reference/worker-api/) para contratos de terminales y ejemplos de solicitud/respuesta.
+5. [API del Worker](/es/docs/reference/worker-api/) para consultar los contratos de cada ruta y ejemplos de solicitudes y respuestas.
 6. [Implementación](/es/docs/operations/deployment/) para configuración inicial, credenciales y páginas separadas y flujos de lanzamiento de Worker.
 7. [Guía de agentes y operadores](/es/docs/development/agents-operator-guide/) para conocer las reglas del repositorio y los límites de la fuente de la verdad.
 
@@ -59,7 +59,9 @@ Esta sección es la base de operaciones adecuada cuando abre su primer PR, asign
 |Guarde una campaña, comparta una vista previa protegida o publique cambios|[Panel: Guardar y publicar](/es/docs/operations/admin-dashboard/#guardar-y-publicar)|
 |Recuperar ediciones de campaña locales del navegador|[Panel: Borrador de recuperación](/es/docs/operations/admin-dashboard/#recuperar-un-borrador-perdido-del-navegador)|
 |Ejecute o recupere la optimización automática de imágenes|[Rendimiento: Optimización de medios](/es/docs/operations/performance/#optimización-de-medios)|
-|Comprender la confirmación y recuperación del pago|[Procesador de pagos: finalización del pago](/es/docs/operations/payment-processor/#4-finalización-y-webhook)|
+|Seguir la confirmación de un aporte pendiente y ver cuándo se actualiza el carrito|[Finalización del proceso de pago y webhook](/es/docs/operations/payment-processor/#4-finalización-y-webhook)|
+|Procesar un saldo corregido en la página Gestionar aporte|[Recuperación de pagos](/es/docs/operations/payment-processor/#recuperar-uno-de-dos-aportes-fallidos)|
+|Configurar las imágenes para compartir campañas y verificar las vistas previas en redes sociales|[SEO](/es/docs/operations/seo/#implementación-actual)|
 |Mantenga el proceso de pago editable y ayudas de preparación compartidas|[Procesador de pagos: Pago en línea editable](/es/docs/operations/payment-processor/#pago-integrado-editable-y-funciones-compartidas)|
 |Revisar la coherencia postal, la cobertura fiscal parcial y las actualizaciones de datos compartidos.|[Calculadora de impuestos](/es/docs/operations/tax-calculator/)|
 |Configure instantáneas cifradas y verifique los archivos de recuperación|[Copia de seguridad, restauración y recuperación](/es/docs/operations/backup-restore/)|

@@ -9,7 +9,7 @@ lang: es
 
 ## Última actualización
 
-6 de diciembre de 2026
+21 de diciembre de 2026
 
 Esta sección cubre el panel de administración, el trabajador de aporte, las opciones de tiempo de ejecución local, los controles de calidad y las reglas operativas que protegen el comportamiento de pago y cumplimiento.
 
@@ -18,13 +18,14 @@ Esta sección cubre el panel de administración, el trabajador de aporte, las op
 - [Panel de administración](/es/docs/operations/admin-dashboard/) para guardar campañas, vistas previas protegidas, progreso del despliegue, recuperación de borradores en conflicto, resúmenes y exportaciones de comisiones de Stripe, carga de medios y gestión de usuarios.
 - [Controles de las tablas del panel](/es/docs/operations/admin-dashboard/#encabezados-de-tabla-y-recuentos-de-filas) para consultar los límites de filas guardados, cargar más coincidencias y saber qué incluye cada exportación CSV.
 - [Pledge Worker](/es/docs/operations/worker/) para el punto de entrada de desarrollo Worker y enlaces a sus guías propias.
-- [Procesador de pagos](/es/docs/operations/payment-processor/) para configuración de Stripe, pago canónico, recuperación de confirmación, webhooks, liquidación y conciliación.
+- [Procesador de pagos](/es/docs/operations/payment-processor/) para configurar Stripe, verificar el proceso de pago, recuperar confirmaciones y gestionar webhooks, liquidaciones y conciliaciones.
+- Los superadministradores pueden [retirar un duplicado impagado si ya se cobró el aporte original](/es/docs/operations/payment-processor/#retirar-un-duplicado-impagado-tras-el-cierre-de-la-campaña) o [recuperar un solo saldo si falló el cobro conjunto](/es/docs/operations/payment-processor/#recuperar-uno-de-dos-aportes-fallidos). Primero hay que conciliar cualquier pago dudoso.
 - [Sistema de correo electrónico](/es/docs/operations/email-system/) para configuración del remitente, comportamiento del correo electrónico transaccional y de campaña, suscripciones a informes, programación, entrega y reintentos.
 - [Recuperación de notificaciones de pago interrumpidas](/es/docs/operations/email-system/#recuperación-de-notificaciones-de-pago-interrumpidas) para contrastar una confirmación o un aviso de hito ausente con el aporte, la bandeja de salida y los registros del proveedor.
 - [Podman Local Dev](/es/docs/operations/podman-local-dev/) para la pila local en contenedores, la matriz de soporte y el flujo de solución de problemas.
 
 - [Implementación](/es/docs/operations/deployment/) para configuración de producción, credenciales, versiones de páginas y Worker, y comprobaciones posteriores a la implementación.
-- [Worker API](/es/docs/reference/worker-api/) para contratos de terminales y ejemplos de solicitud/respuesta.
+- [API del Worker](/es/docs/reference/worker-api/) para consultar los contratos de cada ruta y ejemplos de solicitudes y respuestas.
 
 ## Comprobaciones de calidad, seguridad y liberación
 
@@ -40,4 +41,4 @@ Esta sección cubre el panel de administración, el trabajador de aporte, las op
 - [Shipping](/es/docs/operations/shipping/) para el modelo de envío centrado en el trabajador, el límite de integración de USPS y la política alternativa.
 - [Calculadora de impuestos](/es/docs/operations/tax-calculator/) para modos de proveedores, coherencia postal/estado, cobertura parcial de tarifas locales, metadatos de estimación, actualizaciones de datos compartidos y cotizaciones canónicas Worker.
 - [Accesibilidad](/es/docs/operations/accessibility/) para prioridades actuales, superficies críticas, cobertura y comprobaciones manuales.
-- [SEO](/es/docs/operations/seo/) para reglas de indexación, metadatos, datos estructurados y expectativas de validación.
+- [SEO](/es/docs/operations/seo/) para compartir campañas, configurar los metadatos de las imágenes para redes sociales y consultar las reglas de indexación, los datos estructurados y las comprobaciones.

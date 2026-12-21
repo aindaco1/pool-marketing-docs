@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-19 de noviembre de 2026
+21 de diciembre de 2026
 
 Este documento describe el modelo SEO actual de The Pool en 2026. Es intencionalmente conservador: las páginas públicas se hacen más fáciles de rastrear y comprender, mientras que los flujos tokenizados y exclusivos para patrocinadores permanecen fuera de la intención del índice. La implementación está diseñada en torno a metadatos reales, páginas públicas reales y datos estructurados honestos en lugar de relleno de contenido o cebo de resultados enriquecidos.
 
@@ -75,6 +75,10 @@ Los principales archivos de implementación son:
 
 Las vistas previas sociales de la campaña tienen de forma predeterminada un PNG generado por los trabajadores y compatible con rastreadores que utiliza el progreso de la campaña en vivo. Una campaña aún puede anular eso con `social_image` cuando necesita una imagen rasterizada estática fija, idealmente JPEG o PNG en `1200 x 630`.
 
+Para las imágenes locales, Jekyll lee las dimensiones y el tipo de archivo directamente de la imagen. Los metadatos explícitos de la página tienen prioridad. Para una imagen remota personalizada, configura `social_image_width`, `social_image_height` y `social_image_type` junto con `social_image`. Durante la compilación nunca se descargan imágenes remotas.
+
+`npm run test:seo` compara los títulos, las descripciones, las imágenes y los textos alternativos de Open Graph y X. Contrasta los metadatos de las imágenes PNG y JPEG locales con los archivos generados y valida los metadatos PNG de 1200 × 630 de las tarjetas de campaña del Worker.
+
 La ruta pública de Open Graph es:
 
 - `/share/campaign/{slug}.png?lang=en`
@@ -87,6 +91,7 @@ Los enlaces para compartir páginas de la campaña mantienen la misma separació
 - Los metadatos de Open Graph y Twitter controlan las vistas previas del rastreador y las imágenes de tarjetas compartidas.
 - Las URL compartidas de plataforma incluyen texto de intención más completo y con reconocimiento de estado solo cuando el destino admite texto de mensaje.
 - Las URL compartidas conservan solo parámetros de consulta UTM/referencia seguros y no agregan URL de imágenes ni estados privados a la URL compartida.
+- El botón de Instagram prepara una historia (9:16) o una publicación (4:5) con la imagen de la campaña. Los patrocinadores pueden descargar la imagen, compartirla desde dispositivos compatibles y copiar el enlace de la campaña por separado.
 
 ## Contrato de indexación
 

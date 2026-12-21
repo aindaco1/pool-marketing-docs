@@ -9,7 +9,7 @@ render_with_liquid: false
 
 ## Last Updated
 
-December 6, 2026
+December 21, 2026
 
 The Pool uses Stripe as its payment processor, with the Cloudflare Worker as the canonical checkout, pledge, webhook, and settlement boundary. The public site can collect cart intent, but the Worker rebuilds the money shape, creates Stripe sessions, persists pledges, and later charges saved payment methods only when an all-or-nothing campaign succeeds.
 
@@ -305,8 +305,23 @@ sessions that omit shipping from the current API representation, recovery retrie
 the same session using the webhook's legacy `2022-11-15` representation; this is a
 read-only compatibility exception to the default API pin.
 
-After card setup, the browser retains only the order/session reference in tab-scoped
-session storage for up to 24 hours. Bounded automatic retries and **Check pledge status**
+When Stripe returns a session ID, checkout and the result page call completion
+immediately. An existing pledge or a confirmed bundle with a matching recorded
+session can return success from storage. If completion is inconclusive, the browser checks the order summary
+for a webhook that finished concurrently. A return URL with only an order ID
+uses the summary directly. The result page checks automatically before showing
+the manual status button, reference and support contact. During an active check,
+the checkout drawer shows a compact status directly below the pledge summary.
+After 20 seconds of continuous checking, the drawer and return page show
+**Confirmation is taking longer** and continue checking the same pledge. Success
+appears as soon as persistence is verified. If automatic checks end without
+confirmation, **Check pledge status** becomes available immediately, including
+when checks stop within the first 20 seconds. A manual check restarts the timer.
+Both the drawer and result page show a spinner that respects reduced motion and
+disappears when the check ends.
+
+The browser keeps the order/session reference and the submitted cart's line IDs
+and quantities in tab-scoped session storage for up to 24 hours. Bounded automatic retries and **Check pledge status**
 resume that order without invoking Stripe confirmation or starting another checkout.
 An unresolved attempt shows that the pledge is unconfirmed, that no charge happened
 at setup, its reference, and the configured support contact. Closing/reopening the
@@ -314,9 +329,13 @@ drawer or reloading the tab preserves this state. Closing a drawer releases scar
 reservations but retains the quote's existing 24-hour expiry for delayed webhooks.
 
 English and Spanish result pages hide success copy and preserve the cart until a
-successful completion receipt or persisted summary is available. Stripe redirect
-URLs carry the existing session ID for recovery; the page removes it from the address
-bar and retains the same tab-scoped reference. A missing/expired first-party manifest
+successful completion receipt or persisted summary is available.
+After confirmation, the browser removes the submitted quantities from the shared
+cart. A revision marker refreshes already-open tabs and pages restored with Back.
+Items added since submission remain available. The shared marker contains no
+supporter or Stripe information. Stripe redirect URLs carry the existing session
+ID for recovery. The page removes it from the address bar and retains the
+same tab-scoped reference. A missing/expired first-party manifest
 fails closed rather than reconstructing different totals from current configuration.
 
 For an incident, inspect Stripe setup-session status, canonical pledge records, and
@@ -337,7 +356,7 @@ POST /pledge/payment-method/start
 
 The Worker creates another setup-mode Stripe Checkout Session. In custom mode, the Manage Pledge modal mounts Stripe's secure payment UI on-site. The webhook then updates the stored pledge's customer/payment method IDs.
 
-If the pledge was in `payment_failed` state and the campaign is funded after deadline, the Worker attempts an immediate off-session retry after the new payment method is saved.
+For an eligible `payment_failed` pledge on a funded campaign after the deadline, the Worker attempts an immediate off-session retry after the new payment method is saved. [Corrected pairs](#recovering-one-of-two-failed-pledges) block card updates and automatic retries.
 
 ## Settlement
 
@@ -687,3 +706,22 @@ confirm a pledge. Confirmation recovery remains read-only/idempotent; campaign
 settlement and reservation policy stay in Pool. Store's PaymentIntent flow is
 not used. A failed reservation release blocks a replacement setup and can be
 retried from the same form.
+
+
+### Withdrawing a confirmed unpaid duplicate after the deadline
+
+A signed-in super admin can POST to `/admin/reconciliation/<campaign>/withdraw-duplicate` with the dashboard CSRF header. Supply the later `orderId`, the paid `keptOrderId`, the `expectedAmount` in cents and `mode` set to `preview`. Before using `apply`, confirm the supporter's request and reconcile both customers' full payment histories in live Stripe. A second successful or ambiguous payment requires separate reconciliation. The Worker verifies the paid charge, failed settlement groups, open checkout sessions, queued failure notices, matching selections and continued funding under the campaign settlement lock. Limited-inventory rewards require separate inventory review.
+
+Applying the withdrawal records a cancellation and the operator, removes the duplicate from collection and current fulfillment, and repairs the affected totals. A retry completes interrupted projection writes. Historical exports must be reconciled separately. Order-specific card updates and failure callbacks skip terminal pledges. The withdrawal calls only read operations in Stripe.
+
+### Recovering one of two failed pledges
+
+For a supporter who confirmed the earlier reward, choose the campaign in **Reports → Resolve two failed pledges** as a super admin. Review the email, both totals and the retained tip. Verify the original receipt and the histories of both customers. Preview requires two failed orders with the same reward, delivery address (excluding the recipient name), shipping and tax. Only the tip can differ. An ambiguous payment, other open checkout or incomplete history blocks the operation.
+
+Apply reserves both IDs in the campaign settlement coordinator before changing the ledger. It keeps the first order pending, cancels the second and repairs indexes and totals. Check current fulfillment and correct previously exported packing lists separately. The hold excludes automatic collection, card updates, stale callbacks and new reminders. Other supporters continue through settlement.
+
+Apply creates one card-only hosted Stripe Checkout for the original amount. Repeating Apply can retrieve the same open session. Treat the URL as private. Use **Send payment email** for an on-site payment. The email opens the signed Manage Pledge page. Neither sending the email nor loading the page starts another session.
+
+On **Pay**, the Worker verifies the exact order, original amount, funded campaign, canceled duplicate, coordinator hold and Stripe history. It expires the hosted checkout before opening a card-only custom session. This session disables Link enrollment so supporters can pay without a phone prompt. A completed payment, conflicting session or inconclusive expiration blocks replacement. The coordinator stores the predecessor before creation and the verified replacement ID before exposing the form. An interrupted creation can resume with the same Stripe idempotency key for up to 23 hours. Reopening a current form reuses its session. Only verified unpaid expiration allows a replacement. Leave ambiguous work on hold for reconciliation.
+
+The supporter explicitly confirms the amount on the page. The signed completion webhook checks the session binding, total, customer and successful payment, records one settlement and queues a deduplicated receipt. The browser waits for the ledger. Verify payment and fulfillment before shipping.

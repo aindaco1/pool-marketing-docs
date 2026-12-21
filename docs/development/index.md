@@ -8,20 +8,20 @@ has_children: true
 
 ## Last Updated
 
-December 6, 2026
+December 21, 2026
 
 ## Get the release source
 
-To build the dashboard described in this edition, clone Pool and initialize its two shared dependencies at the recorded revisions.
+Clone the release with its pinned Dust Wave Platform and Jekyll Template dependencies.
 
 ```bash
-git clone --no-checkout https://github.com/aindaco1/pool.git
+git clone --branch v1.3.1 \
+  --recurse-submodules \
+  https://github.com/aindaco1/pool.git
 cd pool
-git switch --detach abc26e69fab72a93c53c5ef4fb4960d3184c2bab
-git submodule update --init --recursive
 ```
 
-For the original tagged source, use `v1.3.0` in the `git switch` command. Then follow [Development Setup](/docs/development/contributing/#development-setup) to install dependencies and start the local site and Worker.
+Follow [Development Setup](/docs/development/contributing/#development-setup) to install dependencies and start the local site and Worker.
 
 ## Recommended Path
 
@@ -63,7 +63,9 @@ This section is the right home base when you are opening your first PR, mapping 
 | Save a campaign, share a protected preview, or publish changes | [Dashboard: Saving and Publishing](/docs/operations/admin-dashboard/#saving-and-publishing) |
 | Recover browser-local campaign edits | [Dashboard: Draft Recovery](/docs/operations/admin-dashboard/#recover-a-missing-browser-draft) |
 | Run or recover automatic image optimization | [Performance: Media Optimization](/docs/operations/performance/#media-optimization) |
-| Understand checkout confirmation and recovery | [Payment Processor: Checkout Completion](/docs/operations/payment-processor/#4-completion-and-webhook) |
+| Trace a pending pledge and see when the cart updates | [Checkout completion and webhook](/docs/operations/payment-processor/#4-completion-and-webhook) |
+| Handle a corrected balance in Manage Pledge | [Payment recovery](/docs/operations/payment-processor/#recovering-one-of-two-failed-pledges) |
+| Configure campaign share images and verify social previews | [SEO](/docs/operations/seo/#current-implementation) |
 | Maintain editable checkout and shared preparation helpers | [Payment Processor: Editable Inline Checkout](/docs/operations/payment-processor/#editable-inline-checkout-and-shared-helpers) |
 | Review postal consistency, partial tax coverage, and shared data updates | [Tax Calculator](/docs/operations/tax-calculator/) |
 | Configure encrypted snapshots and verify recovery archives | [Backup, Restore, and Recovery](/docs/operations/backup-restore/) |

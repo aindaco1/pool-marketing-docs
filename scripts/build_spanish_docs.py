@@ -133,6 +133,10 @@ MONTH_OVERRIDES = {
 }
 
 ANCHOR_OVERRIDES = {
+    "#get-the-release-source": "#obtener-el-código-de-la-versión",
+    "#current-implementation": "#implementación-actual",
+    "#withdrawing-a-confirmed-unpaid-duplicate-after-the-deadline": "#retirar-un-duplicado-impagado-tras-el-cierre-de-la-campaña",
+    "#recovering-one-of-two-failed-pledges": "#recuperar-uno-de-dos-aportes-fallidos",
     "#dependency-audits": "#auditorías-de-dependencias",
     "#dependency-and-release-security": "#seguridad-de-dependencias-y-versiones",
     "#development-setup": "#configuración-de-desarrollo",

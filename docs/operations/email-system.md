@@ -9,7 +9,7 @@ render_with_liquid: false
 
 ## Last Updated
 
-December 6, 2026
+December 21, 2026
 
 The Pool sends transactional and campaign-support email through Resend from the Cloudflare Worker. Templates live in `worker/src/email.js`, shared localized copy lives in `_data/i18n/*.yml`, and scheduling / audience selection lives mostly in `worker/src/index.js`.
 
@@ -197,6 +197,10 @@ Includes:
 - Update Card call to action through Manage Pledge
 
 Payment method updates remain available after the campaign deadline so supporters can recover failed cards.
+
+### Corrected pledge
+
+A super admin can request one transactional `payment_recovery` email per [corrected pair](/docs/operations/payment-processor/#recovering-one-of-two-failed-pledges). It shows the original reward, tax, shipping, tip and amount due, explains the retry hold and links to the signed Manage Pledge page. It contains no Stripe checkout URL. The outbox checks the unpaid original and canceled duplicate again before delivery. A queued request is separate from provider acceptance, delivery and payment confirmation.
 
 ### Charge Success
 

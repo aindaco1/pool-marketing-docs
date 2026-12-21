@@ -9,7 +9,7 @@ render_with_liquid: false
 
 ## Last Updated
 
-December 6, 2026
+December 21, 2026
 
 This document is the operator reference and source of truth for The Pool's
 private dashboard-based campaign editing, reporting, analytics, marketing
@@ -96,6 +96,8 @@ Normal dashboard reads must stay within the KV-write budget described in `worker
 GitHub-backed publish actions require the deployed Worker to have `GITHUB_TOKEN` plus the repo metadata variables configured. Campaign loading, Save, protected Preview, and Publish require the same GitHub configuration in production; the local development stack uses its configured repository helper. Browser backups do not depend on GitHub. Save becomes disabled when the editor matches the saved working copy; Publish remains enabled while the project has unpublished changes or has never been published.
 
 ## Top-Level Tabs
+
+Hover over an info button or focus it with the keyboard to read field help. Tap or click to keep it open. Press Escape, tap again, or click outside to dismiss it.
 
 The top-level dashboard order is:
 
@@ -393,6 +395,12 @@ checking them again resumes delivery. **Additional report emails** retains
 manual recipients. Report preferences do not change dashboard access. See
 [Email](/docs/operations/email-system/#campaign-runner-reports) for recipient and scheduling rules.
 
+In **Additional report emails**, reminder suppression and preview invitations,
+type an address and press Enter or comma, or paste a comma-separated list.
+The last address is included even if you submit while typing. Use the remove
+button beside an address or press Backspace in the empty input to remove the
+last address.
+
 Slug and URL are read-only derived fields. Existing campaign slugs are preserved. For new repo-created campaigns, keep the slug URL-safe and stable because checkout, reports, magic links, and pledge records depend on it.
 
 Super admins see **Archive campaign** at the bottom of the Settings subtab after **Campaign background** and **Progress background** when the campaign is not currently live. Campaign users never see this control, and live campaigns hide it entirely. Archiving prompts for confirmation, then moves the campaign out of active source without deleting data. In local dev, `ADMIN_LOCAL_REPO_WRITES_ENABLED=true` routes the Worker through a token-protected local repo helper that moves mounted repo files. In production, the Worker starts the repository **Archive campaign** GitHub Action. Both paths move `_campaigns/<slug>.md`, campaign-owned image/video/audio files, and referenced campaign add-on media into `archive/campaigns/<slug>/`, retain the saved working copy under the archive, write an `archive-manifest.json`, and leave media still referenced by other active campaigns in place and listed in the manifest.
@@ -496,6 +504,8 @@ Decisions define supporter vote/poll prompts. `vote` means the result is meant t
 Status is read-only and derived from the deadline. Eligibility is role-scoped to campaign supporters or charged campaign supporters.
 
 ## Reports
+
+Super admins can select one campaign and open **Resolve two failed pledges** to [review an unpaid duplicate](/docs/operations/payment-processor/#recovering-one-of-two-failed-pledges). Applying a verified correction pauses retries and prepares a private payment link. To request payment through The Pool, choose **Send payment email** after applying or reviewing the corrected pair. Check the retained total, tip and recipient first. This sends one Manage Pledge link through the outbox. Check delivery separately and avoid sharing a second link.
 
 Reports can preview and download standard CSV exports for the campaigns the signed-in admin can access.
 
