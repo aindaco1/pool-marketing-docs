@@ -1,6 +1,9 @@
 native_name: Español
 
 pages:
+  calculator:
+    title: "Calculadora de financiamiento colectivo"
+    description: "¿Cuántas personas necesitas para financiar tu proyecto? Prueba distintos aportes antes de fijar tu meta."
   home:
     title: Lanza tu propio sitio de crowdfunding todo o nada
     description: Software gratuito y de código abierto para campañas creativas todo o nada, pledges sin cuenta, herramientas de administración, reportes, impuestos, envíos y marketing de campaña.
@@ -125,3 +128,31 @@ confirmation:
   body: Tu apoyo ayuda a financiar el desarrollo continuo de The Pool -- mantiene la plataforma documentada, cuidada y disponible para futuros proyectos.
   more_info_prefix: Más información sobre les creadores de The Pool
   more_info_link: aquí.
+
+calculator:
+  title: "Calculadora de financiamiento colectivo"
+  intro: "¿Cuántas personas necesitas para financiar tu proyecto? Prueba distintos aportes antes de fijar tu meta."
+  goal: "Meta de la campaña (USD)"
+  pledge: "Aporte promedio (USD)"
+  audience: "Personas que podrían aportar"
+  need: "Personas necesarias"
+  raised: "Aportes estimados"
+  gap: "Falta por recaudar"
+  more: "Personas adicionales"
+  error: "La meta y el aporte deben ser positivos y tener como máximo dos decimales. Indica un número entero de personas a partir de cero."
+  note: "Son aportes brutos. Incluye las comisiones de pago y los costos de las recompensas en tu presupuesto. Excluye envíos, impuestos y propinas para la plataforma."
+  link: "Copiar enlace con estas cifras"
+  copied: "Enlace copiado"
+  manual: "Copia este enlace"
+  compare: "Cómo se financiaron otras películas"
+  context: "Elige un ejemplo para probar su meta con tus propias estimaciones de aportes y público. Cada fila muestra proyectos de EE. UU. financiados en Kickstarter con esa meta exacta."
+  film: "Ejemplo"
+  count: "Películas"
+  median: "Mediana de aportantes"
+  range: "Rango"
+  shorts: "Corto"
+  documentary: "Documental"
+  horror: "Terror"
+  source: "Fuente"
+  sample: "Datos del 14 de diciembre de 2026. Campañas con cierre entre diciembre de 2025 y noviembre de 2026. Estas muestras pequeñas ilustran la variación entre campañas. No predicen tu probabilidad de éxito."
+  cta: "Planifica tu campaña"

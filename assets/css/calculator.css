@@ -1,0 +1,35 @@
+.planner { width: min(900px, 91%); margin: clamp(1rem,5vw,4rem) auto 5rem; }
+.planner h1, .planner h2, #required { font-family: "gambado-sans", system-ui, sans-serif; line-height: 1.05; margin: 0; letter-spacing: -.025em; }
+.planner h1 { font-size: clamp(2.3rem,6vw,4rem); }
+.planner h2 { font-size: clamp(1.7rem,4vw,2.4rem); margin-top: 3rem; }
+.planner p { max-width: 72ch; }
+.planner .lede { font-size: 1.22rem; margin-bottom: 1.6rem; }
+.planning { display: grid; grid-template-columns: 5fr 6fr; border: 2px solid var(--pool-border); border-radius: 16px; overflow: hidden; background: var(--pool-surface); }
+.planning > div { min-width: 0; padding: clamp(1.1rem,4vw,2rem); }
+.planner label { font-size: 1rem; font-weight: 600; }
+.entries { display: grid; gap: .9rem; }
+.planner input { display: block; width: 100%; margin-top: .3rem; padding: .45em .6em; border: 1px solid var(--pool-muted); border-radius: 6px; font: inherit; font-size: 1.2rem; }
+.planner input:invalid { border-color: #b53615; }
+.outcome { background: var(--pool-heading); color: white; font-variant-numeric: tabular-nums; align-content: center; }
+#required { display: block; font-size: clamp(3.1rem,7vw,5rem); overflow-wrap: anywhere; margin-top: .4rem; }
+.planner .track { background: #45494e; margin: 1rem 0 1.4rem; }
+#fill { background: #c0e99a; height: .5rem; }
+.planner dl { margin: 0; }
+.planner dl > div, .planner .share { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.planner dl > div { justify-content: space-between; margin: .35rem 0; }
+.planner dd { margin: 0; font-weight: bold; }
+.planner .fine { font-size: .95rem; color: var(--pool-muted); }
+.planner button { cursor: pointer; }
+.planner button:disabled { opacity: .55; cursor: default; }
+.planner #share { white-space: normal; }
+.planner table { width: 100%; border-collapse: collapse; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.planner th, .planner td { text-align: right; padding: .65rem .3rem; border-bottom: 1px solid #bdc1c8; }
+.planner th:first-child { text-align: left; }
+.planner table button { font: inherit; text-align: left; background: none; border: none; text-decoration: underline; text-underline-offset: .25em; color: inherit; padding: .55rem 0; }
+@media(max-width: 710px) {
+  .planning { grid-template-columns: 1fr; }
+  .planner table { font-size: .87rem; table-layout: fixed; }
+  .planner th { overflow-wrap: anywhere; }
+  .planner tr > :first-child { width: 32%; }
+  .planner th, .planner td { padding: .4rem .1rem; }
+}

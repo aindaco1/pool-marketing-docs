@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}" data-default-lang="{{ site.lang | default: 'en' }}" data-page-lang="{{ site.lang | default: 'en' }}">
+<head>
+  {% include marketing_page_head.html %}
+  <link rel="stylesheet" href="{{ '/assets/css/calculator.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/calculator.js' | relative_url }}"></script>
+</head>
+<body class="pool-homepage" data-page-title-key="pages.calculator.title" data-page-description-key="pages.calculator.description">
+  <a class="skip-link" href="#main-content" data-i18n="ui.skip_to_content">Skip to main content</a>
+  {% include icons/icons.html %}
+
+  {% include site-header.html %}
+
+  <main id="main-content">
+<section class="planner">
+<h1><span data-i18n="calculator.title">Crowdfunding calculator</span></h1>
+<p class="lede"><span data-i18n="calculator.intro">How many people would it take to fund your project? Try a few pledge amounts before you set your goal.</span></p>
+<div class="planning"><div class="entries">
+<label><span data-i18n="calculator.goal">Campaign goal (USD)</span><input required id="goal" type="number" inputmode="decimal" min="0.01" max="100000000" step="0.01" value="5000"></label>
+<label><span data-i18n="calculator.pledge">Average pledge (USD)</span><input required id="pledge" type="number" inputmode="decimal" min="0.01" max="1000000" step="0.01" value="50"></label>
+<label><span data-i18n="calculator.audience">Likely backers</span><input required id="audience" type="number" inputmode="numeric" min="0" max="10000000" step="1" value="60"></label>
+</div><div class="outcome" aria-live="polite" aria-atomic="true">
+<div id="valid"><div><span data-i18n="calculator.need">Backers needed</span></div>
+<strong id="required"></strong><div class="track"><div id="fill"></div></div>
+<dl><div><dt><span data-i18n="calculator.raised">Estimated pledges</span></dt><dd id="raised"></dd></div>
+<div><dt><span data-i18n="calculator.gap">Still to raise</span></dt><dd id="gap"></dd></div>
+<div><dt><span data-i18n="calculator.more">Additional backers</span></dt><dd id="more"></dd></div>
+</dl></div><p hidden id="invalid"><span data-i18n="calculator.error">Use a positive goal and pledge with up to two decimal places. Enter a whole number of backers, starting at zero.</span></p><noscript>Enable JavaScript to calculate. Activa JavaScript para calcular.</noscript></div></div>
+<p class="fine"><span data-i18n="calculator.note">These are gross pledges. Include payment fees and reward costs in your budget. Leave out shipping, taxes and platform tips.</span></p>
+<div class="share"><button type="button" class="pool-button pool-button--primary" id="share"><span data-i18n="calculator.link">Copy link with these numbers</span></button><span role="status" hidden id="copied"><span data-i18n="calculator.copied">Link copied</span></span><label hidden id="manual"><span data-i18n="calculator.manual">Copy this link</span><input readonly type="text"></label></div>
+<h2><span data-i18n="calculator.compare">How other films got funded</span></h2>
+<p><span data-i18n="calculator.context">Choose an example to try its goal with your own pledge and audience estimates. Each row shows funded US Kickstarter projects with exactly that goal.</span></p>
+<table><thead><tr><th scope="col"><span data-i18n="calculator.film">Example</span></th><th scope="col"><span data-i18n="calculator.count">Films</span></th><th scope="col"><span data-i18n="calculator.median">Median backers</span></th><th scope="col"><span data-i18n="calculator.range">Range</span></th></tr></thead><tbody>
+<tr><th scope="row"><button type="button" data-goal="5000"><span data-i18n="calculator.shorts">Short</span> · &#36;5,000</button></th><td>11</td><td>33</td><td>5–124</td></tr>
+<tr><th scope="row"><button type="button" data-goal="15000"><span data-i18n="calculator.documentary">Documentary</span> · &#36;15,000</button></th><td>10</td><td>184.5</td><td>13–802</td></tr>
+<tr><th scope="row"><button type="button" data-goal="5000"><span data-i18n="calculator.horror">Horror</span> · &#36;5,000</button></th><td>12</td><td>62.5</td><td>15–126</td></tr>
+</tbody></table>
+<p class="fine"><span data-i18n="calculator.source">Source</span> <a href="https://webrobots.io/kickstarter-datasets/">Web Robots</a> · <span data-i18n="calculator.sample">December 14, 2026 snapshot. Deadlines from December 2025 through November 2026. These small samples show how much backer counts vary. They cannot predict your chance of funding.</span></p>
+</section></main>
+{% include site-footer.html %}
+</body>
+</html>

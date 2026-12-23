@@ -110,3 +110,22 @@ SUPPORT_ALLOW_TEST_LINKS=1 python3 scripts/audit_support.py
 ```
 
 When checkout resources change, create and verify the replacement Product, Prices, and Payment Links first; then update `_data/support.yml` in a coordinated release. Do not archive an old recurring Price or Product while existing subscriptions still depend on it.
+
+## Crowdfunding calculator
+
+The public [calculator](../../calculator.md) lives on the marketing site.
+The inputs are a gross USD goal, expected average pledge, and expected backers.
+Only explicitly copied links include the values, in a URL fragment.
+No order is created and no payment or mailing service receives the fields.
+
+To refresh the examples in the calculator layout, use the December 14, 2026
+[Web Robots archive](https://webrobots.io/kickstarter-datasets/) or a newer
+dated snapshot. Deduplicate by project ID and filter to successful US, USD
+Film & Video campaigns with UTC deadlines from December 1, 2025 inclusive
+to December 1, 2026 exclusive. Group by subcategory and exact goal. Show
+the number of campaigns, median backer count, minimum and maximum for groups
+with at least five observations. Update the date and caveats in both locales.
+
+Verify English and Spanish, including at 320 px. A $5,000.01 goal at $50
+per pledge requires 101 backers. Zero pledges must disable sharing. Change
+the example, copy a link, reopen it and confirm that all three values survive.

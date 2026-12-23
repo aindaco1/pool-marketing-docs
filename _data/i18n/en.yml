@@ -1,6 +1,9 @@
 native_name: English
 
 pages:
+  calculator:
+    title: "Crowdfunding calculator"
+    description: "How many people would it take to fund your project? Try a few pledge amounts before you set your goal."
   home:
     title: Run your own all-or-nothing crowdfunding site
     description: Free open-source crowdfunding software for all-or-nothing creative campaigns, no-account supporter pledges, admin tools, reports, tax, shipping, and campaign marketing.
@@ -128,3 +131,31 @@ confirmation:
   more_info_link: here.
   home_cta: Back to homepage
   docs_cta: Browse developer docs
+
+calculator:
+  title: "Crowdfunding calculator"
+  intro: "How many people would it take to fund your project? Try a few pledge amounts before you set your goal."
+  goal: "Campaign goal (USD)"
+  pledge: "Average pledge (USD)"
+  audience: "Likely backers"
+  need: "Backers needed"
+  raised: "Estimated pledges"
+  gap: "Still to raise"
+  more: "Additional backers"
+  error: "Use a positive goal and pledge with up to two decimal places. Enter a whole number of backers, starting at zero."
+  note: "These are gross pledges. Include payment fees and reward costs in your budget. Leave out shipping, taxes and platform tips."
+  link: "Copy link with these numbers"
+  copied: "Link copied"
+  manual: "Copy this link"
+  compare: "How other films got funded"
+  context: "Choose an example to try its goal with your own pledge and audience estimates. Each row shows funded US Kickstarter projects with exactly that goal."
+  film: "Example"
+  count: "Films"
+  median: "Median backers"
+  range: "Range"
+  shorts: "Short"
+  documentary: "Documentary"
+  horror: "Horror"
+  source: "Source"
+  sample: "December 14, 2026 snapshot. Deadlines from December 2025 through November 2026. These small samples show how much backer counts vary. They cannot predict your chance of funding."
+  cta: "Plan your campaign"
