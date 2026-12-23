@@ -3,6 +3,7 @@
 <head>
   {% include marketing_page_head.html %}
   <link rel="stylesheet" href="{{ '/assets/css/calculator.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/campaign-math.js' | relative_url }}"></script>
   <script defer src="{{ '/assets/js/calculator.js' | relative_url }}"></script>
 </head>
 <body class="pool-homepage" data-page-title-key="pages.calculator.title" data-page-description-key="pages.calculator.description">
@@ -14,20 +15,82 @@
   <main id="main-content">
 <section class="planner">
 <h1><span data-i18n="calculator.title">Crowdfunding calculator</span></h1>
-<p class="lede"><span data-i18n="calculator.intro">How many people would it take to fund your project? Try a few pledge amounts before you set your goal.</span></p>
-<div class="planning"><div class="entries">
-<label><span data-i18n="calculator.goal">Campaign goal (USD)</span><input required id="goal" type="number" inputmode="decimal" min="0.01" max="100000000" step="0.01" value="5000"></label>
-<label><span data-i18n="calculator.pledge">Average pledge (USD)</span><input required id="pledge" type="number" inputmode="decimal" min="0.01" max="1000000" step="0.01" value="50"></label>
-<label><span data-i18n="calculator.audience">Likely backers</span><input required id="audience" type="number" inputmode="numeric" min="0" max="10000000" step="1" value="60"></label>
-</div><div class="outcome" aria-live="polite" aria-atomic="true">
-<div id="valid"><div><span data-i18n="calculator.need">Backers needed</span></div>
-<strong id="required"></strong><div class="track"><div id="fill"></div></div>
-<dl><div><dt><span data-i18n="calculator.raised">Estimated pledges</span></dt><dd id="raised"></dd></div>
-<div><dt><span data-i18n="calculator.gap">Still to raise</span></dt><dd id="gap"></dd></div>
-<div><dt><span data-i18n="calculator.more">Additional backers</span></dt><dd id="more"></dd></div>
-</dl></div><p hidden id="invalid"><span data-i18n="calculator.error">Use a positive goal and pledge with up to two decimal places. Enter a whole number of backers, starting at zero.</span></p><noscript>Enable JavaScript to calculate. Activa JavaScript para calcular.</noscript></div></div>
-<p class="fine"><span data-i18n="calculator.note">These are gross pledges. Include payment fees and reward costs in your budget. Leave out shipping, taxes and platform tips.</span></p>
-<div class="share"><button type="button" class="pool-button pool-button--primary" id="share"><span data-i18n="calculator.link">Copy link with these numbers</span></button><span role="status" hidden id="copied"><span data-i18n="calculator.copied">Link copied</span></span><label hidden id="manual"><span data-i18n="calculator.manual">Copy this link</span><input readonly type="text"></label></div>
+<p class="lede"><span data-i18n="calculator.intro">See how much of each pledge reaches your project. Compare fees, price your rewards and find a goal that covers your costs.</span></p>
+<div class="quick-total"><span data-i18n="calculator.available">Left for your project</span> <a id="compactNet" href="#results"></a></div>
+<div class="planning">
+<div class="entries">
+  <fieldset><legend><span data-i18n="calculator.campaign">Your campaign</span></legend>
+    <div class="pairs">
+      <label><span data-i18n="calculator.goal">Campaign goal ($)</span><input required id="goal" type="number" min="0.01" max="100000000" step="0.01" inputmode="decimal" value="5000"></label>
+      <label><span data-i18n="calculator.pledge">Average pledge ($)</span><input required id="pledge" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" value="50"></label>
+      <label><span data-i18n="calculator.audience">Likely backers</span><input required id="audience" type="number" min="0" max="10000000" step="1" inputmode="numeric" value="60"></label>
+      <label><span data-i18n="calculator.fixed">One-time costs ($)</span><input required id="fixed" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" value="0"></label>
+    </div>
+    <p class="fine"><span data-i18n="calculator.usd">All amounts are in US dollars. Include shipping you collect in the average pledge. Leave out optional tips.</span></p>
+  </fieldset>
+  <fieldset><legend><span data-i18n="calculator.payments">Platform & payment fees</span></legend>
+    <label><span data-i18n="calculator.platform">Platform fee (%)</span><input required id="platform" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="0"></label>
+    <p class="pool-rate"><span data-i18n="calculator.free">The Pool charges no platform fee. Card processing is separate.</span></p>
+    <div class="presets"><button type="button" data-fee="0">The Pool · 0%</button>
+      <button type="button" data-fee="5"><span data-i18n="calculator.try5">Compare at 5%</span></button>
+      <a href="#rates"><span data-i18n="calculator.rateslink">See rates</span></a>
+    </div>
+    <div class="pairs"><label><span data-i18n="calculator.card">Processing (%)</span><input required id="card" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="2.9"></label>
+      <label><span data-i18n="calculator.flat">Per payment ($)</span><input required id="flat" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" value="0.3"></label></div>
+    <p class="fine"><a href="https://stripe.com/payments/pricing">Stripe</a> · <span data-i18n="calculator.cardnote">US domestic card example. Adjust both fields for your processor.</span></p>
+  </fieldset>
+  <details>
+    <summary><span data-i18n="calculator.fulfillment">Rewards & shipping</span></summary>
+    <p class="fine"><span data-i18n="calculator.rewardnote">Use the share of backers receiving a package. For digital-only campaigns, set it to zero.</span></p>
+    <div class="pairs">
+      <label><span data-i18n="calculator.physical">Backers to ship to (%)</span><input required id="physical" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="100"></label>
+      <label><span data-i18n="calculator.reward">Reward per package ($)</span><input required id="reward" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" value="0"></label>
+      <label><span data-i18n="calculator.pack">Packing & labor ($)</span><input required id="pack" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" value="0"></label>
+      <label><span data-i18n="calculator.local">Domestic postage ($)</span><input required id="local" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" value="0"></label>
+      <label><span data-i18n="calculator.abroad">International share (%)</span><input required id="abroad" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="0"></label>
+      <label><span data-i18n="calculator.foreign">Overseas postage ($)</span><input required id="foreign" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" value="0"></label>
+    </div>
+    <p class="fine"><span data-i18n="calculator.mix">Enter costs per package. The international share applies only to packages you ship.</span></p>
+    <label><span data-i18n="calculator.buffer">Extra for fulfillment overruns (%)</span><input required id="buffer" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="0"></label>
+  </details>
+  <details>
+    <summary><span data-i18n="calculator.taxesheading">Sales tax reserve</span></summary>
+    <div class="pairs">
+      <label><span data-i18n="calculator.rate">Average sales tax (%)</span><input required id="rate" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="7.53"></label>
+      <label><span data-i18n="calculator.taxable">Taxable share (%)</span><input required id="taxable" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="0"></label>
+    </div>
+    <p class="fine"><span data-i18n="calculator.taxhelp">The 7.53% US average is a starting point. Set the share of pledges you expect to be taxable. Leave it at 0% if tax is handled separately.</span> <a href="https://taxfoundation.org/data/all/state/2026-sales-tax-rates-midyear/">Tax Foundation, 2026</a></p>
+  </details>
+</div>
+<div class="outcome">
+<div id="results" tabindex="-1" aria-live="polite" aria-atomic="true">
+<div id="valid">
+  <div><span data-i18n="calculator.available">Left for your project</span></div>
+  <strong id="net"></strong>
+  <dl><div><dt><span data-i18n="calculator.raised">Estimated pledges</span></dt><dd id="raised"></dd></div><div><dt><span data-i18n="calculator.costs">Costs and reserves</span></dt><dd id="costs"></dd></div></dl>
+  <div class="track"><div id="fill"></div></div>
+  <dl><div><dt><span data-i18n="calculator.required">Backers to reach goal</span></dt><dd id="required"></dd></div><div><dt><span data-i18n="calculator.gap">Still to raise</span></dt><dd id="gap"></dd></div><div><dt><span data-i18n="calculator.more">Additional backers</span></dt><dd id="more"></dd></div><div><dt><span data-i18n="calculator.atGoal">Left when you reach it</span></dt><dd id="atGoal"></dd></div></dl>
+  <div class="reverse" id="reverse"><span data-i18n="calculator.keep">To keep</span> <b id="targetAmount"></b>, <span data-i18n="calculator.aim">aim for</span> <b id="netGoal"></b> <span>(<b id="netGoalCount"></b> <span data-i18n="calculator.people">backers</span>).</span></div>
+  <p class="reverse" id="shortfall" hidden><span data-i18n="calculator.loss">Each pledge costs as much as it brings in or more. Try a higher pledge or lower costs.</span></p>
+  <h2><span data-i18n="calculator.breakdown">Where the money goes</span></h2>
+  <dl><div><dt><span data-i18n="calculator.packages">Estimated packages</span></dt><dd id="packages"></dd></div>
+  <div><dt><span data-i18n="calculator.making">Rewards</span></dt><dd id="making"></dd></div><div><dt><span data-i18n="calculator.packing">Packing and labor</span></dt><dd id="packing"></dd></div>
+  <div><dt><span data-i18n="calculator.postage">Postage</span></dt><dd id="postage"></dd></div><div><dt><span data-i18n="calculator.reserve">Fulfillment buffer</span></dt><dd id="reserve"></dd></div>
+  <div><dt><span data-i18n="calculator.commission">Platform fee</span></dt><dd id="commission"></dd></div><div><dt><span data-i18n="calculator.fees">Payment processing</span></dt><dd id="fees"></dd></div>
+  <div><dt><span data-i18n="calculator.taxes">Sales tax reserve</span></dt><dd id="taxes"></dd></div><div><dt><span data-i18n="calculator.overhead">One-time costs</span></dt><dd id="overhead"></dd></div>
+  <div><dt><span data-i18n="calculator.unit">Per pledge before fixed costs</span></dt><dd id="unit"></dd></div></dl>
+</div>
+<p hidden id="invalid"><span data-i18n="calculator.error">Check the highlighted amounts. Use a positive goal and pledge, whole backers and percentages from 0 to 100.</span></p>
+<noscript>Enable JavaScript to calculate. Activa JavaScript para calcular.</noscript>
+</div></div></div>
+<div class="share"><button type="button" class="pool-button pool-button--primary" id="share"><span data-i18n="calculator.link">Copy link with these numbers</span></button><button type="button" id="reset"><span data-i18n="calculator.reset">Reset</span></button><span role="status" hidden id="copied"><span data-i18n="calculator.copied">Link copied</span></span><label hidden id="manual"><span data-i18n="calculator.manual">Copy this link</span><input readonly type="text"></label></div>
+<h2 id="rates"><span data-i18n="calculator.comparefees">Platform fees compared</span></h2>
+<p><span data-i18n="calculator.saving">The Pool charges $0 in platform fees. At 5%, the same pledges would cost</span> <strong id="exampleFee"></strong>.</p>
+<ul class="rates"><li><a href="/docs/overview/about-the-pool/">The Pool</a><strong>0%</strong></li><li><a href="https://www.kickstarter.com/help/fees">Kickstarter</a><strong>5%</strong></li><li><a href="https://help.indiegogo.com/article/596-fees">Indiegogo</a><strong>5%</strong></li><li><a href="https://www.backerkit.com/pricing">BackerKit</a><strong>5%</strong></li></ul>
+<p class="fine"><span data-i18n="calculator.sources">Standard platform fees for successfully funded campaigns, checked December 2026. Follow each link for current terms. Processing, taxes and optional services vary by platform.</span></p>
+<details class="method"><summary><span data-i18n="calculator.math">How the estimates work</span></summary>
+<p><span data-i18n="calculator.calcs">The estimate assumes every pledge is collected. We round average costs to cents per pledge and subtract one-time costs once. We apply the buffer to rewards, packing and postage. We round backers up to whole pledges. The gross goal and the amount you keep can differ.</span></p>
+<p><span data-i18n="calculator.disclaimer">The tax reserve multiplies collected pledges by the taxable share and the rate. It excludes income tax. Check the rules for your rewards and destinations. Shared links include all inputs.</span></p></details>
 <h2><span data-i18n="calculator.compare">How other films got funded</span></h2>
 <p><span data-i18n="calculator.context">Choose an example to try its goal with your own pledge and audience estimates. Each row shows funded US Kickstarter projects with exactly that goal.</span></p>
 <table><thead><tr><th scope="col"><span data-i18n="calculator.film">Example</span></th><th scope="col"><span data-i18n="calculator.count">Films</span></th><th scope="col"><span data-i18n="calculator.median">Median backers</span></th><th scope="col"><span data-i18n="calculator.range">Range</span></th></tr></thead><tbody>

@@ -35,6 +35,9 @@ jobs:
           ruby-version: "3.2"
           bundler-cache: true
 
+      - name: Check crowdfunding estimates
+        run: node --test scripts/test_calculator.cjs
+
       - name: Test documentation import and translation contracts
         run: |
           ruby scripts/test_sync_pool_docs.rb

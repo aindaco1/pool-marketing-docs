@@ -114,9 +114,21 @@ When checkout resources change, create and verify the replacement Product, Price
 ## Crowdfunding calculator
 
 The public [calculator](../../calculator.md) lives on the marketing site.
-The inputs are a gross USD goal, expected average pledge, and expected backers.
-Only explicitly copied links include the values, in a URL fragment.
-No order is created and no payment or mailing service receives the fields.
+The header and home page link to the same English and Spanish planner.
+It calculates gross progress, estimated net funds and the gross pledges needed
+to retain a target. No payment or mailing service receives inputs. A copied
+URL includes every field in its fragment. Legacy three-field links still work.
+
+Keep the 0% platform fee separate from editable US card processing costs.
+Review [Stripe](https://stripe.com/payments/pricing), [Kickstarter](https://www.kickstarter.com/help/fees),
+[Indiegogo](https://help.indiegogo.com/article/596-fees) and [BackerKit](https://www.backerkit.com/pricing)
+before updating the comparison date. The optional [US sales tax reference](https://taxfoundation.org/data/all/state/2026-sales-tax-rates-midyear/)
+applies to a user-selected share that starts at zero.
+
+Run `node --test scripts/test_calculator.cjs`. Amounts are cents and rates
+are basis points. The model rounds each expected cost per backer, weights
+postage among physical rewards and applies a buffer only to fulfillment.
+The fixed cost is deducted once. Nonpositive unit margin has no finite target.
 
 To refresh the examples in the calculator layout, use the December 14, 2026
 [Web Robots archive](https://webrobots.io/kickstarter-datasets/) or a newer
@@ -128,4 +140,4 @@ with at least five observations. Update the date and caveats in both locales.
 
 Verify English and Spanish, including at 320 px. A $5,000.01 goal at $50
 per pledge requires 101 backers. Zero pledges must disable sharing. Change
-the example, copy a link, reopen it and confirm that all three values survive.
+the example, copy a link, reopen it and confirm that all values survive.

@@ -1,17 +1,17 @@
-.planner { width: min(900px, 91%); margin: clamp(1rem,5vw,4rem) auto 5rem; }
-.planner h1, .planner h2, #required { font-family: "gambado-sans", system-ui, sans-serif; line-height: 1.05; margin: 0; letter-spacing: -.025em; }
+.planner { width: min(1060px, 92%); margin: clamp(1rem,5vw,4rem) auto 5rem; }
+.planner h1, .planner h2, #net { font-family: "gambado-sans", system-ui, sans-serif; line-height: 1.05; margin: 0; letter-spacing: -.025em; }
 .planner h1 { font-size: clamp(2.3rem,6vw,4rem); }
 .planner h2 { font-size: clamp(1.7rem,4vw,2.4rem); margin-top: 3rem; }
 .planner p { max-width: 72ch; }
 .planner .lede { font-size: 1.22rem; margin-bottom: 1.6rem; }
-.planning { display: grid; grid-template-columns: 5fr 6fr; border: 2px solid var(--pool-border); border-radius: 16px; overflow: hidden; background: var(--pool-surface); }
+.planning { display: grid; grid-template-columns: 1.16fr 1fr; border: 2px solid var(--pool-border); border-radius: 16px; overflow: clip; background: var(--pool-surface); }
 .planning > div { min-width: 0; padding: clamp(1.1rem,4vw,2rem); }
 .planner label { font-size: 1rem; font-weight: 600; }
-.entries { display: grid; gap: .9rem; }
+.entries { display: grid; gap: 1.6rem; }
 .planner input { display: block; width: 100%; margin-top: .3rem; padding: .45em .6em; border: 1px solid var(--pool-muted); border-radius: 6px; font: inherit; font-size: 1.2rem; }
 .planner input:invalid { border-color: #b53615; }
-.outcome { background: var(--pool-heading); color: white; font-variant-numeric: tabular-nums; align-content: center; }
-#required { display: block; font-size: clamp(3.1rem,7vw,5rem); overflow-wrap: anywhere; margin-top: .4rem; }
+.outcome { background: var(--pool-heading); color: white; font-variant-numeric: tabular-nums; align-content: start; }
+#net { display: block; font-size: clamp(2.1rem,4.5vw,3.6rem); overflow-wrap: anywhere; margin-top: .4rem; }
 .planner .track { background: #45494e; margin: 1rem 0 1.4rem; }
 #fill { background: #c0e99a; height: .5rem; }
 .planner dl { margin: 0; }
@@ -26,10 +26,62 @@
 .planner th, .planner td { text-align: right; padding: .65rem .3rem; border-bottom: 1px solid #bdc1c8; }
 .planner th:first-child { text-align: left; }
 .planner table button { font: inherit; text-align: left; background: none; border: none; text-decoration: underline; text-underline-offset: .25em; color: inherit; padding: .55rem 0; }
-@media(max-width: 710px) {
+#net { color: #c0e99a; }
+#net.negative { color: #ffad97; }
+.entries fieldset { min-width: 0; border: none; padding: 0; margin: 0; }
+.entries legend, .planner summary { padding: 0; font-size: 1.2rem; font-weight: 700; }
+.entries legend, .entries details[open] summary { margin-bottom: 1rem; }
+.planner summary { cursor: pointer; }
+.entries details, .entries fieldset+fieldset legend { padding-top: 1.3rem; border-top: 1px solid #c6cacf; width: 100%; }
+.entries label { min-width: 0; line-height: 1.35; display: flex; flex-direction: column; justify-content: end; }
+.entries input { color: var(--pool-heading); background: #fff; font-variant-numeric: tabular-nums; }
+.entries :focus-visible, .planner button:focus-visible { outline: 3px solid #368342; outline-offset: 3px; }
+.entries .fine { margin: .8rem 0 0; }
+.entries details .fine { margin: .7rem 0 1rem; }
+.entries .pairs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.entries .pool-rate { line-height: 1.42; margin: .65rem 0; }
+.presets { margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.presets a { font-size: .96rem; }
+.presets button, .planner #reset { border-radius: .45rem; border: 1px solid; padding: .5rem .75rem; background: white; color: var(--pool-heading); font: inherit; font-size: .95rem; font-weight: 600; }
+.presets button:hover, .presets button[aria-pressed=true], .planner #reset:hover { background: #d4f6b6; }
+#results { overflow-wrap: anywhere; }
+@media(min-width: 801px) and (min-height: 820px) {
+  #results { position: sticky; top: 1rem; }
+}
+.planner .outcome h2 { margin: 1.2rem 0 .65rem; color: white; font-size: 1.55rem; }
+.outcome dl { line-height: 1.32; }
+.outcome dt { flex: 1 1 50%; }
+.outcome dl:last-child { font-size: .96rem; }
+.outcome dl:last-child div:last-child { padding-top: .8rem; margin-top: .75rem; border-top: 1px solid #696b6e; }
+.outcome .reverse { color: #d4f6b6; padding: 1rem; background: #213328; border-radius: .65rem; margin-top: 1.4rem; line-height: 1.45; }
+.planner .share { margin: 1.15rem 0; gap: .85rem; }
+.planner #manual { flex: 1 0 100%; min-width: 0; }
+.planner .rates { list-style: none; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(4,minmax(0,1fr)); }
+.planner .rates li { padding: 1rem; background: white; border: 1px solid #c6cacf; border-radius: .7rem; display: grid; gap: .5rem; font-size: 1rem; }
+.planner .rates li:first-child { background: #d4f6b6; }
+.planner .rates strong { font-size: 1.9rem; }
+#rates { scroll-margin-top: 7rem; }
+@media(max-width: 410px) {
+  .entries .pairs { gap: .9rem .65rem; }
+  .planner label { font-size: .9rem; }
+  .planner input { font-size: 1rem; padding: .55rem .35rem; }
+  .planner .rates li { font-size: .9rem; padding: .65rem; }
+}
+@media(max-width: 800px) {
   .planning { grid-template-columns: 1fr; }
+  .planner .outcome { padding: 1.3rem 1.1rem; }
+  .planner .rates { grid-template-columns: 1fr 1fr; }
   .planner table { font-size: .87rem; table-layout: fixed; }
   .planner th { overflow-wrap: anywhere; }
   .planner tr > :first-child { width: 32%; }
   .planner th, .planner td { padding: .4rem .1rem; }
 }
+
+.quick-total { display: none; }
+@media (max-width: 800px) {
+  .quick-total { display: flex; gap: .3rem .8rem; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: .75rem 1rem; margin: 0 0 .8rem; font-size: .95rem; background: #d4f6b6; border-radius: .65rem; position: sticky; top: .3rem; z-index: 1; }
+  #compactNet { font-weight: 700; color: var(--pool-heading); overflow-wrap: anywhere; }
+  #results { scroll-margin-top: 6rem; }
+}
+.planner [hidden] { display: none; }
+.planner .entries details:has(:invalid) summary { color: #ac3018; }
