@@ -10,14 +10,14 @@ lang: es
 
 ## Última actualización
 
-19 de noviembre de 2026
+27 de diciembre de 2026
 
 Esta guía contiene el cableado de producción por primera vez y el flujo de trabajo de lanzamiento del sitio/Worker. Utilice [Podman](/es/docs/operations/podman-local-dev/) para contenedores locales, [Contributing](/es/docs/development/contributing/) para desarrollo y [Merge Smoke](/es/docs/operations/merge-smoke-checklist/) para la aprobación del operador.
 
 ## Configurar una bifurcación
 
 1. Inicialice los submódulos grabados e instale las dependencias bloqueadas como se describe en [Contribuir](/es/docs/development/contributing/).
-2. Establezca la identidad, las URL del sitio/Worker, los usuarios iniciales de administrador y las opciones de proveedor en `_config.yml` usando [Customization](/es/docs/development/customization-guide/). Mantenga `_config.local.yml` limitado a anulaciones locales.
+2. Configura el [secreto de recuperación privado](/es/docs/operations/security/#recuperación-privada-del-acceso-administrativo) en el Worker. Sigue la [guía de personalización](/es/docs/development/customization-guide/) para definir la identidad, las URL del sitio y del Worker y los proveedores en `_config.yml`. Reserva `_config.local.yml` para ajustes locales.
 3. Establezca el dominio personalizado de páginas de la bifurcación en las configuraciones `CNAME` y GitHub Pages, configure su asignación de DNS al host GitHub Pages y habilite HTTPS.
 4. Obtenga una vista previa del asistente de configuración con `npm run setup:deploy -- --mode=production --dry-run`. Revise su cuenta, espacio de nombres, secreto, repositorio y plan de implementación antes de aplicarlo.
 5. Configure las credenciales de pago y webhook a través de [Payment Processor](/es/docs/operations/payment-processor/), verificación de remitente/dominio a través de [Email](/es/docs/operations/email-system/) y cualquier proveedor de envío/impuestos habilitado a través de [Shipping](/es/docs/operations/shipping/) y [Tax Calculator](/es/docs/operations/tax-calculator/).
@@ -27,13 +27,25 @@ El asistente de configuración se encuentra en [`scripts/setup-deploy.mjs`](http
 
 Los secretos de tiempo de ejecución de Worker pertenecen a Cloudflare. Acciones de suministro de secretos del repositorio GitHub; no se convierten automáticamente en secretos Worker. Mantenga los valores del proveedor y de firma local en `worker/.dev.vars` ignorados, no una copia de seguridad de las credenciales de producción. Los enlaces KV necesarios incluyen `PLEDGES`, `VOTES` y `RATELIMIT`; las rutas de escritura fallan al cerrarse si el almacenamiento con límite de velocidad no está disponible.
 
+## Verificar una versión
+
+La etiqueta identifica la versión. Consulta el historial de ejecuciones para comprobar qué revisión recibió cada servicio. Si [cambiaron los datos fiscales](/es/docs/operations/tax-calculator/#actualización-y-revisión), revisa la dependencia fijada en el Worker y usa datos ficticios para comparar un cálculo local con una estimación regional. La actualización de Pages solo verifica la parte del cambio que corresponde al sitio.
+
+|Evento|Qué cambia|Cómo comprobarlo|
+| --- | --- | --- |
+|Envío de cambios solo en borradores|Cambia la copia de trabajo guardada en Git. Si solo cambia `_campaign_drafts/**`, no se ejecuta el flujo de Pages.|Revisa la versión de la copia de trabajo y la vista previa protegida.|
+|Otros cambios en `main`|[Refresh Production Pages](https://github.com/aindaco1/pool/blob/main/.github/workflows/deploy.yml) compila y publica el sitio.|Compara el commit de la ejecución con la revisión prevista y [comprueba los datos públicos de las campañas](/es/docs/development/architecture/#verificar-una-campaña-publicada).|
+|Actualización programada|Pages se actualiza a las 06:00 y a las 07:00 UTC para cubrir los cambios de horario de la zona de las Montañas Rocosas.|Comprueba la zona horaria de la campaña y el estado generado al compilar. Las tareas cron del Worker se ejecutan por separado.|
+|[Release Provider Evidence](https://github.com/aindaco1/pool/blob/main/.github/workflows/release-provider-evidence.yml)|Resultados de las comprobaciones de DNS y de las políticas del panel.|Revisa el resultado por separado de ambos despliegues.|
+|Ejecución manual de [Deploy Production](https://github.com/aindaco1/pool/blob/main/.github/workflows/deploy-production.yml)|El Worker y Pages se publican desde la revisión elegida.|Verifica por separado la referencia indicada, el despliegue del Worker, la publicación de Pages, la purga de caché, la política del panel y las pruebas de rastreo.|
+
+Los dos flujos de publicación comparten el grupo de concurrencia `production-operations`. Una ejecución pendiente puede estar esperando a que termine una actualización de Pages. Revisa la ejecución activa antes de iniciar otra.
+
+Si el despliegue se interrumpe después de publicar el Worker, los servicios pueden quedar en revisiones distintas. Anota qué pasos terminaron y comprueba por separado los datos públicos y la API. Para revertir el código, elige un commit anterior compatible y aprobado y sigue el mismo proceso de despliegue coordinado. Conserva los registros de pago y reserva, el historial de aportes y el estado de los correos. La [recuperación de datos](/es/docs/operations/backup-restore/) requiere una decisión aparte. Antes de cada tarea de mantenimiento, decide si corresponde [comprobar las entradas del diario](#comprobación-del-diario-posterior-a-la-implementación).
+
 ## Flujo de trabajo de lanzamiento
 
-Envíe los cambios revisados ​​a `main` para actualizar el sitio de producción GitHub Pages:
-
-```bash
-git push origin main
-```
+Para una actualización normal de Pages, integra en `main` una solicitud de cambios revisada.
 
 Las versiones de Worker utilizan el flujo de trabajo de acciones **Implementar producción** GitHub enviado manualmente con una rama, etiqueta o confirmación revisada en su entrada `ref`. Ambos trabajos verifican esa entrada, así que use una confirmación exacta cuando el sitio y Worker deban reproducir la misma revisión inmutable. Ese flujo de trabajo implementa ambos:
 

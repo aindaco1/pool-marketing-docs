@@ -9,11 +9,11 @@ lang: es
 
 ## Última actualización
 
-21 de diciembre de 2026
+27 de diciembre de 2026
 
 ## Versión actual
 
-Estas guías corresponden a [Pool v1.3.1](https://github.com/aindaco1/pool/releases/tag/v1.3.1) en el commit `368719f`, con Dust Wave Platform **0.78.0** (`55a2d2b`). [Clona la versión con sus dependencias](/es/docs/development/#obtener-el-código-de-la-versión).
+Estas guías corresponden a [Pool {{ site.data.pool.release }}](https://github.com/aindaco1/pool/releases/tag/{{ site.data.pool.release }}). [Clona la versión con sus dependencias](/es/docs/development/#obtener-el-código-de-la-versión) o [consulta la revisión exacta del código fuente](/es/docs/reference/source-map/).
 
 ## Biblioteca de referencia
 

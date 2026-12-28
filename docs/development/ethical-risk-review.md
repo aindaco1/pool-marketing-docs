@@ -9,7 +9,7 @@ render_with_liquid: false
 
 ## Last Updated
 
-September 27, 2026
+December 27, 2026
 
 This guide adapts the Ethical OS Toolkit from the Institute for the Future and Omidyar Network to The Pool's crowdfunding, payment, email, admin, and public sharing surfaces. Use it as a practical risk review, not as a replacement for security, accessibility, privacy, or legal review.
 
@@ -127,3 +127,14 @@ passed the admin tests covering preservation of existing unassigned users and
 rejection of new unassigned users. See the [original deployment evidence](https://github.com/aindaco1/pool/blob/main/docs/release-evidence/2026-09-09-admin-user-preservation.md).
 
 Saving users preserves a previously unassigned campaign account without granting campaign access. The exception comes only from stored users; browser-supplied allowlists cannot create unassigned accounts or strip an existing assignment. Super-admin, CSRF, and per-campaign authorization remain authoritative. No notification is resent for an unchanged existing user, and Store membership remains in its separate key.
+
+## Private admin configuration review
+
+The privacy risks are exposing operator identities and granting recovery
+access to the wrong account. Production releases require a Worker secret
+and reject public admin entries. The active directory remains authoritative.
+Verify the authorized recovery mailbox privately and compare directory roles
+and assignments across the release. Keep evidence to pass/fail outcomes.
+Login and session checks follow saved membership, even for a recovery
+address. No change to payment or email delivery.
+The deploying operator owns the remaining risk of a stale recovery list.

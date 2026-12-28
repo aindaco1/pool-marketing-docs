@@ -3,6 +3,7 @@
 
 require "date"
 require "fileutils"
+require "json"
 require "pathname"
 require "open3"
 require "set"
@@ -101,6 +102,11 @@ end
 
 def repo_url_for(path)
   source_path = POOL_ROOT.join(path)
+  # GitHub cannot follow a file path through a submodule in a blob URL.
+  if path.start_with?("shared/dust-wave-platform/") && source_path.file?
+    pin, status = Open3.capture2("git", "-C", POOL_ROOT.to_s, "rev-parse", "HEAD:shared/dust-wave-platform")
+    return "https://github.com/aindaco1/dust-wave-platform/blob/#{pin.strip}/#{path.delete_prefix("shared/dust-wave-platform/")}" if status.success?
+  end
   return "#{POOL_TREE_BASE}#{path}" if source_path.directory?
   return "#{POOL_BLOB_BASE}#{path}" if source_path.file?
 
@@ -209,9 +215,6 @@ GENERIC_REPLACEMENTS = [
   ["pool.dustwave.xyz", "site.example.com"],
   ["pledge.dustwave.xyz", "worker.example.com"],
   ["shop.dustwave.xyz", "shop.example.com"],
-  ["info@dustwave.xyz", "support@example.com"],
-  ["alonso@dustwave.xyz", "security@example.com"],
-  ["pledges@dustwave.xyz", "pledges@example.com"],
   ["dustwave.xyz", "example.com"],
   ["aindaco1/pool", "your-org/your-project"],
   ["Dust Wave shop", "your merch store"],
@@ -228,6 +231,10 @@ def rewrite_copy(content, current_src)
     "POOL_SOURCE_LINK_#{source_links.length - 1}_END"
   end
 
+  # Keep real mailboxes out of both the imported pages and the replacement list.
+  rewritten.gsub!(/[\w.+-]+@dustwave\.xyz\b/i) do |email|
+    email.start_with?("pledges@") ? "pledges@example.com" : "support@example.com"
+  end
   GENERIC_REPLACEMENTS.each do |from, to|
     rewritten.gsub!(from, to)
   end
@@ -241,12 +248,8 @@ def rewrite_copy(content, current_src)
 
   case current_src
   when "docs/ARCHITECTURE.md"
-    # The v1.3.0 guide names an older Platform revision. The gitlinks in
-    # each Pool checkout are authoritative, including for downstream forks.
-    rewritten.sub!(
-      "Immutable gitlinks pin Dust Wave Platform 0.58.0 (`d90ab548158005acdab483a0e76034aeb1a61726`)\nand Dust Wave Jekyll Template.",
-      "Run `git ls-tree HEAD shared/dust-wave-platform shared/dust-wave-jekyll-template` in the Pool checkout to see both pinned revisions."
-    )
+    # GitHub renders the diagram. Keep this site free of a second renderer.
+    rewritten.sub!(/^```mermaid\n.*?^```$/m, "[View the system diagram on GitHub](#{POOL_BLOB_BASE}docs/ARCHITECTURE.md#system-map)")
   when "README.md"
     rewritten.sub!(
       /\*\*Dust Wave's open-source crowdfunding platform\*\* — \[site\.example\.com\]\(https:\/\/site\.example\.com\)\n\n/,
@@ -302,7 +305,8 @@ def rewrite_copy(content, current_src)
     rewritten.gsub!("## Initial Dust Wave Import", "## Initial Merch Import")
     rewritten.gsub!("The current first-wave catalog is based on the live your merch store at [shop.example.com](https://shop.example.com/):", "The current first-wave catalog is shown as an example merch import from [shop.example.com](https://shop.example.com/):")
   when "docs/SECURITY.md"
-    rewritten.gsub!(/^- \*\*Primary:\*\* \[security@example\.com\]\n/, "")
+    rewritten.gsub!(/^- \*\*Primary:\*\* \[support@example\.com\]\n/, "")
+    rewritten.sub!(/^- \*\*Primary contact\*\* .*$/, "- Report sensitive issues privately to the operator of the affected site.")
   end
 
   source_links.each_with_index { |url, index| rewritten.gsub!("POOL_SOURCE_LINK_#{index}_END", url) }
@@ -415,6 +419,7 @@ end
 
 def sync_docs!
   validate_manifest!
+  version = JSON.parse(POOL_ROOT.join("package.json").read).fetch("version") if SELECTED_DOC_SOURCES.empty?
 
   active_docs = SELECTED_DOC_SOURCES.empty? ? DOCS : DOCS.select { |doc| SELECTED_DOC_SOURCES.include?(doc[:src]) }
   active_docs.each do |doc|
@@ -427,6 +432,9 @@ def sync_docs!
   end
 
   if SELECTED_DOC_SOURCES.empty?
+    # Share the imported release across both locales and the clone instructions.
+    ROOT.join("_data").mkpath
+    ROOT.join("_data/pool.json").write(JSON.generate(release: "v#{version}") + "\n")
     source_map = {
       title: "Source Map",
       parent: "Reference",

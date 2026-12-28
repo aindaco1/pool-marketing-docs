@@ -36,7 +36,7 @@ home:
     low_cost: "Diseñado alrededor de <strong>GitHub Pages, Cloudflare y Resend</strong>, con uso dinámico pensado para presupuestos pequeños."
     no_account: "Los backers pueden pledgear y gestionar su apoyo <strong>sin crear una cuenta</strong>."
     paid: "Admite <strong>aportes a varias campañas en un mismo proceso</strong>, recompensas, complementos y reportes con <strong>comisiones de Stripe registradas o estimadas</strong>."
-  download_cta: Obtener la última versión
+  download_cta: "Descargar The Pool"
   docs_cta: Explorar la documentación
   demo_cta: Demo
   stats:
@@ -81,9 +81,9 @@ home:
     funding_title: Tiempos y resultados de campaña
     funding_body: "Fija la fecha límite según la zona horaria del sitio. Muestra <strong>todas las metas ampliadas públicas</strong> desde el lanzamiento o revela la siguiente a medida que los aportes alcancen cada objetivo de financiación."
     funding_link: Leer sobre The Pool
-    merch_title: Rewards, add-ons, impuestos y envíos
-    merch_body: "Ofrece niveles de recompensa, complementos, límites de inventario, propinas opcionales, cotizaciones de USPS y tarifas de envío de respaldo. Las estimaciones de impuestos indican cuándo puede faltar cobertura local."
-    merch_link: Ver merch y add-ons
+    merch_title: "Impuestos y envío de recompensas"
+    merch_body: "Ofrece recompensas por nivel, complementos y cotizaciones de envío de USPS. The Pool estima los impuestos locales en ciertos códigos postales de <strong>19 estados de EE. UU.</strong> y avisa cuando el cálculo puede excluirlos."
+    merch_link: "Cómo se estiman los impuestos"
     community_title: "Difusión y novedades de la campaña"
     community_body: "Los enlaces compartidos conservan el idioma de la campaña y el código de referencia. Puedes descargar imágenes para <strong>historias y publicaciones de Instagram</strong>. Cada correo del diario enlaza a la entrada correspondiente y permite cancelar la suscripción."
     community_link: "Cómo compartir una campaña"
@@ -175,7 +175,7 @@ calculator:
   taxesheading: "Reserva para impuestos sobre ventas"
   rate: "Impuesto promedio (%)"
   taxable: "Porcentaje gravable (%)"
-  taxhelp: "El promedio de EE. UU. del 7.53% es una referencia. Indica qué porcentaje de los aportes está sujeto a impuestos. Deja el 0% si los gestionas por separado."
+  taxhelp: "Usa una tasa promedio para planificar tu presupuesto. Deja el porcentaje gravable en 0% si gestionas los impuestos por separado. Al hacer un aporte, The Pool puede estimar los impuestos según el destino."
   available: "Disponible para tu proyecto"
   raised: "Aportes estimados"
   costs: "Gastos y reservas"

@@ -9,7 +9,7 @@ lang: es
 
 ## Última actualización
 
-21 de diciembre de 2026
+27 de diciembre de 2026
 
 Esta página es la **forma más rápida de orientarse** antes de sumergirse en los documentos completos.
 
@@ -65,9 +65,9 @@ Selecciona Instagram en la página pública de la campaña. Elige **Historia** (
 
 ### ¿Los montos de impuestos y envío son siempre exactos?
 
-El Worker calcula los totales del proceso de pago. El impuesto depende del proveedor configurado y de los datos disponibles del destino. Las tasas incluidas por código postal de Estados Unidos tienen cobertura parcial y siguen siendo estimaciones; una tasa estatal de respaldo puede omitir impuestos locales incluso con una dirección completa. Deben corregirse los conflictos conocidos entre código postal y estado; las sugerencias de ciudad son opcionales. El envío utiliza la cotización del transportista o las reglas de respaldo configuradas.
+Al confirmar un aporte se pueden estimar los impuestos locales de ciertos códigos postales en 19 estados de EE. UU. Si los datos caducaron o un mismo código postal tiene tasas incompatibles, se muestra una estimación regional y se advierte que podrían faltar impuestos locales. Los cambios de tasas no modifican los aportes confirmados. El envío se calcula con la cotización del transportista o las tarifas alternativas de la campaña.
 
-Consulta [Calculadora de impuestos](/es/docs/operations/tax-calculator/), [Envíos](/es/docs/operations/shipping/) y [Términos y pautas creativas](/es/docs/overview/terms-and-guidelines/). Actualizar los datos de referencia no cambia el precio de los aportes ya confirmados.
+La [calculadora de campañas](/calculator/) usa la tasa promedio que indiques para ayudarte a fijar tu meta. Para saber cómo se calcula un aporte, consulta [Calculadora de impuestos](/es/docs/operations/tax-calculator/#cómo-interpretar-una-estimación-de-impuestos), [Envíos](/es/docs/operations/shipping/) y [Términos y pautas creativas](/es/docs/overview/terms-and-guidelines/).
 
 ### ¿Guardar una campaña la publica?
 

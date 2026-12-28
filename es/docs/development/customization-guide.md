@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-6 de diciembre de 2026
+27 de diciembre de 2026
 
 Esta guía cubre la superficie de personalización sin código admitida para bifurcaciones de The Pool.
 
@@ -25,7 +25,7 @@ La configuración específica del proveedor se encuentra en runbooks separados: 
 Para la mayoría de las bifurcaciones, los principales archivos de personalización son:
 
 - [`_config.yml`](https://github.com/aindaco1/pool/blob/main/_config.yml)
-- `_config.local.yml`
+- `_config.local.yml` para ajustes locales (consulta el [ejemplo para localhost](https://github.com/aindaco1/pool/blob/main/_config.test.yml))
 - [`worker/wrangler.toml`](https://github.com/aindaco1/pool/blob/main/worker/wrangler.toml)
 
 Utilice `./scripts/dev.sh --podman` para la verificación local después de los cambios de configuración.
@@ -40,7 +40,7 @@ Para ediciones normales del operador, utilice el panel de administración privad
 - **Configuración -> Usuarios** es solo en tiempo de ejecución y se guarda directamente en Worker KV en `admin-users:v1`; no se publica en GitHub.
 - **Secretos y credenciales** tiene un estado de solo lectura. Los valores secretos aún pertenecen a los secretos de los trabajadores, los secretos del repositorio de GitHub o los archivos env locales ignorados.
 
-Trate `_config.local.yml` como un archivo de sólo anulación. Mantenga la configuración de bifurcación canónica en [`_config.yml`](https://github.com/aindaco1/pool/blob/main/_config.yml) y use el archivo local solo para cosas que difieren en su máquina, como las URL del host local o la visibilidad de la campaña solo local.
+Git ignora `_config.local.yml`. Guarda los ajustes compartidos de tu proyecto en [`_config.yml`](https://github.com/aindaco1/pool/blob/main/_config.yml). Usa el archivo local para las URL de localhost y la visibilidad de las campañas de prueba. Sigue la [configuración del entorno de desarrollo para guardar las credenciales de los proveedores en `worker/.dev.vars`](/es/docs/development/contributing/#configuración-de-desarrollo). Los ajustes de Jekyll pueden llegar al navegador.
 
 La ruta local normal está basada en localhost:
 
@@ -207,7 +207,7 @@ tax:
 
 Si habilita `zip_tax`, configure también el secreto de trabajador `ZIP_TAX_API_KEY`. Mantenga ese secreto fuera de `_config.yml`.
 
-La instantánea inicial de Nuevo México proporcionada está fijada en [`@dustwave/tax-core`](https://github.com/aindaco1/pool/blob/main/shared/dust-wave-platform/packages/tax-core/src/nm-grt-starter.js). Actualícelo solo en el proceso de pago de la versión de la plataforma, revise la diferencia generada y luego avance el pin inmutable de The Pool. Desde la raíz del repositorio de la plataforma:
+Los datos iniciales de Nuevo México están fijados en [`@dustwave/tax-core`](https://github.com/aindaco1/dust-wave-platform/blob/4d3100258a24089e4e8dbdf305b84403099371ef/packages/tax-core/src/nm-grt-starter.js). Actualízalos solo en una copia de trabajo de Platform preparada para una versión, revisa los cambios generados y actualiza la revisión fijada de Pool. Ejecuta el siguiente comando desde la raíz de Platform.
 
 ```bash
 node ./packages/tax-core/bin/update-nm-grt-starter.mjs \
@@ -805,7 +805,6 @@ Estos valores de configuración del sitio también se reflejan en los valores de
 - `seo.x_handle` -> `SEO_X_HANDLE`
 - `seo.same_as` -> `SEO_SAME_AS`
 - `seo.index_public_community_hub` -> `SEO_INDEX_PUBLIC_COMMUNITY_HUB`
-- `admin.users` -> `ADMIN_USERS_JSON`
 - `admin.local_test_campaigns` -> `ADMIN_TEST_CAMPAIGNS` en el entorno de desarrollo
 - `checkout.stripe_publishable_key` -> `STRIPE_PUBLISHABLE_KEY`
 - `design.font_body` -> `EMAIL_FONT_FAMILY`
@@ -855,7 +854,7 @@ Estos valores de configuración del sitio también se reflejan en los valores de
 - `cache.live_stats_ttl_seconds` -> `LIVE_STATS_CACHE_TTL_SECONDS`
 - `cache.live_inventory_ttl_seconds` -> `LIVE_INVENTORY_CACHE_TTL_SECONDS`
 
-Los correos electrónicos del superadministrador de arranque local no se reflejan intencionalmente desde `_config.yml`. Ponlos en `worker/.dev.vars` ignorados como `ADMIN_BOOTSTRAP_EMAILS`; Semillas `npm run secrets:dev` que valoran de `worker/.dev.vars.example` cuando faltan.
+Gestiona a los administradores desde el panel. En producción, usa la [recuperación privada](/es/docs/operations/security/#recuperación-privada-del-acceso-administrativo). Mantén las direcciones locales fuera de `_config.yml`. Guárdalas como `ADMIN_BOOTSTRAP_EMAILS` en `worker/.dev.vars`, que Git ignora. Si falta ese valor, `npm run secrets:dev` lo inicializa a partir de `worker/.dev.vars.example`.
 
 El script de sincronización también escribe valores de URL derivados:
 

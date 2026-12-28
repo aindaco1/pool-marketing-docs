@@ -8,11 +8,11 @@ has_children: true
 
 ## Last Updated
 
-December 21, 2026
+December 27, 2026
 
 ## Current release
 
-These guides cover [Pool v1.3.1](https://github.com/aindaco1/pool/releases/tag/v1.3.1) at `368719f`, with Dust Wave Platform **0.78.0** (`55a2d2b`). [Clone the release with its dependencies](/docs/development/#get-the-release-source).
+These guides cover [Pool {{ site.data.pool.release }}](https://github.com/aindaco1/pool/releases/tag/{{ site.data.pool.release }}). [Clone the release with its dependencies](/docs/development/#get-the-release-source) or [check the exact source revision](/docs/reference/source-map/).
 
 ## Reference Library
 

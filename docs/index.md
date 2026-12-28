@@ -8,7 +8,7 @@ description: Frequently asked questions and a recommended reading path for The P
 
 ## Last Updated
 
-December 21, 2026
+December 27, 2026
 
 This page is the **fastest way to get oriented** before you dive into the full docs.
 
@@ -64,9 +64,9 @@ Select Instagram on the public campaign page. Choose **Story** (9:16) or **Post*
 
 ### Are tax and shipping amounts always exact?
 
-The Worker calculates the checkout totals. Tax depends on the configured provider and available destination data. Bundled U.S. ZIP rates have partial coverage and remain estimates; a state-only fallback can omit local taxes even with a complete address. Known ZIP/state conflicts must be corrected, while suggested city names are optional. Shipping uses the configured carrier quote or fallback rules.
+Checkout can estimate local tax for eligible ZIP codes in 19 US states. If the data is too old or a ZIP spans conflicting rates, backers see a regional estimate and a warning that local taxes may be missing. A rate update leaves confirmed pledges unchanged. Shipping uses a carrier quote or the campaign’s fallback rates.
 
-See [Tax Calculator](/docs/operations/tax-calculator/), [Shipping](/docs/operations/shipping/), and [Terms & Creative Guidelines](/docs/overview/terms-and-guidelines/). Refreshing reference data does not reprice already confirmed pledges.
+The [campaign calculator](/calculator/) uses the average rate you enter to help you set a goal. For checkout details, see [Tax Calculator](/docs/operations/tax-calculator/#reading-a-tax-estimate), [Shipping](/docs/operations/shipping/) and [Terms & Creative Guidelines](/docs/overview/terms-and-guidelines/).
 
 ### Does saving a campaign publish it?
 

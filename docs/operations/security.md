@@ -9,7 +9,7 @@ render_with_liquid: false
 
 ## Last Updated
 
-October 28, 2026
+December 27, 2026
 
 This document covers the security architecture, known risks, applied hardening measures, accepted tradeoffs, and penetration testing procedures for The Pool crowdfunding platform. Encrypted backup boundaries, quarantined session/rate-limit state, off-device handling, and production restore approvals are defined in [BACKUP_RESTORE.md](/docs/operations/backup-restore/).
 
@@ -409,6 +409,7 @@ See [PAYMENT_PROCESSOR.md](/docs/operations/payment-processor/) for the fuller w
 
 ## Security Contacts
 
+- Report sensitive issues privately to the operator of the affected site.
 - **Stripe Security:** [stripe.com/docs/security](https://stripe.com/docs/security)
 - **Cloudflare Status:** [cloudflarestatus.com](https://www.cloudflarestatus.com)
 
@@ -423,3 +424,23 @@ and revision checks. Publication merges authoring fields only; pledge, inventory
 settlement, and preview-access data cannot be supplied through this endpoint.
 Browser draft recovery copies stay in the same browser and are never uploaded as
 an audit record. Save does not send email or create/extend reviewer access.
+
+## Private admin recovery
+
+Use **Settings → Users** to manage access. The saved directory governs
+sign-in and session permissions. Keep a trusted operator signed in when
+upgrading and preserve the existing directory.
+
+1. Before the first deployment, configure the required Worker secret
+   `ADMIN_BOOTSTRAP_EMAILS` privately for your own environment. Limit it to
+   trusted super admins. Use synthetic identities for local tests.
+2. Verify access in a separate session and check the assigned permissions
+   before closing the original session. A successful deployment alone
+   cannot confirm email delivery.
+3. Review private recovery settings when responsibilities change. Keep a
+   second trusted operator where practical. If access fails, check the
+   deployment and directory availability before changing any records.
+
+Keep identities, sign-in links, account details and diagnostics out of
+tracked files, issues and release notes. Use a compatible revision that
+preserves private configuration if you need to roll back.

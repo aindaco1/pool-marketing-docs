@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-19 de noviembre de 2026
+27 de diciembre de 2026
 
 Este documento cubre el modelo actual de cálculo de impuestos en The Pool, incluyendo selección de proveedor, configuración para forks, comportamiento del navegador, endpoints del Worker y las verificaciones que conviene correr antes de publicar cambios relacionados con impuestos.
 
@@ -88,11 +88,7 @@ La configuración de impuestos no secreta se refleja desde la configuración del
 
 Si habilita `zip_tax`, configure también `ZIP_TAX_API_KEY`. Mantenga esa clave fuera de `_config.yml`; configúrelo como un secreto Worker o en `worker/.dev.vars` ignorado para el trabajo local.
 
-Actualice el conjunto de datos de inicio de Nuevo México suministrado con:
-
-```bash
-node ./scripts/update-nm-grt-starter.mjs
-```
+Los [datos iniciales de Nuevo México](/es/docs/development/customization-guide/#tax) se actualizan por separado en Platform. Usa el paquete compartido para actualizarlos. La [consulta por código postal de EE. UU.](#cómo-interpretar-una-estimación-de-impuestos) tiene sus propias fuentes y calendario.
 
 ## Comportamiento del navegador y del checkout
 
@@ -223,14 +219,35 @@ Controlar:
 - [trabajador/README.md](/es/docs/operations/worker/)
 
 
+## Cómo interpretar una estimación de impuestos
+
+Antes de comparar tasas de EE. UU. con los datos incluidos, consulta el campo `coverage` del cálculo. Ambos resultados son estimaciones.
+
+|Cobertura|Qué ocurrió|Qué revisar|
+| --- | --- | --- |
+|`zip_local`|El código postal coincide con una sola tasa general aplicable.|Comprueba las fechas de vigencia de la edición, `sourceUpdatedAt` y `dataVersion`. El código postal por sí solo no determina la jurisdicción de una calle.|
+|`state_only`|El Worker usó la estimación regional.|Busca el aviso de que pueden faltar impuestos locales, incluso si el importe es cero. Comprueba si hay ambigüedad en el código postal, una edición caducada o un límite de subtotal.|
+
+La revisión semanal de fuentes puede terminar sin que cambie el cálculo de los aportes. Platform prepara una propuesta para su revisión. Después, el equipo actualiza la revisión fijada de Platform y despliega el Worker. Recompilar solo Pages deja intactas las tasas del Worker. Volver a descargar el mismo archivo no reinicia el plazo de vigencia de 90 días.
+
 ## Datos compartidos de tarifas locales y postales de EE. UU.
 
-Platform tax-core 0.4.0 proporciona comprobaciones de coherencia entre código postal y estado, sugerencias opcionales de ciudad y una instantánea conservadora de tasas por código postal de OpenSalesTax. Los modos `offline_rules` y `nm_grt` fuera de Nuevo México consultan esa instantánea antes de usar el respaldo regional existente. Nuevo México conserva su proveedor por dirección; Pool sigue definiendo las políticas de tasa fija, ZIP.TAX de pago y destinos internacionales.
+[Platform Tax Core 0.6.0](https://github.com/aindaco1/dust-wave-platform/blob/4d3100258a24089e4e8dbdf305b84403099371ef/packages/tax-core/refresh/README.md) consulta fuentes de 19 estados. Solo se admiten códigos postales con una tasa general vigente e inequívoca. La [tabla de fuentes de Platform](https://github.com/aindaco1/dust-wave-platform/blob/4d3100258a24089e4e8dbdf305b84403099371ef/packages/tax-core/refresh/README.md#sources-and-meaning) detalla cada caso. En Alaska se cotejan dos hojas de la comisión de ventas a distancia. En Virginia los datos deben coincidir con la tabla general de localidades. En los estados de Streamlined Sales Tax se exige un registro para todo el código postal y concordancia con cada dirección y registro ZIP+4 aplicable. Si dos estados reclaman el mismo código postal, se descarta. La tabla de correspondencias de OpenSalesTax, su licencia Apache-2.0 y su aviso se conservan en Platform.
 
-Todas las cotizaciones locales incluidas son estimaciones. Si la cobertura local falta, es ambigua o ha vencido, se conserva la tasa estatal y se indica que pueden faltar impuestos locales, incluso cuando la tasa es cero. La cobertura por código postal es parcial: no determina la tributación por dirección, las obligaciones fiscales por presencia en una jurisdicción ni la exactitud de todas las tasas locales del país. [Platform tax-core](https://github.com/aindaco1/pool/blob/main/shared/dust-wave-platform/packages/tax-core/README.md) documenta las fuentes, exclusiones, licencias y caducidad de los datos a los 90 días. Los detalles fiscales del aporte conservan los metadatos de estimación, cobertura y versión de la fuente. Los aportes ya confirmados y el comportamiento de liquidación no cambian.
+Si solo se conoce el subtotal, se omite la consulta local por encima de $500 en Alaska y $300 en Tennessee para respetar los límites locales. Encontrar una tasa local no autoriza su cobro. Con la configuración de origen actual de EE. UU., la biblioteca sales-tax devuelve `charge.direct = false` para Alaska. El cálculo conserva la fuente y el cobro es cero. Cuando hay una coincidencia con una fuente estatal, el Worker registra `state_agency_zip_snapshot`, el resumen de la versión y la fecha y hora de la fuente.
+
+Los importes locales son estimaciones. El código postal no identifica la jurisdicción de una dirección concreta. Se requiere una edición vigente de menos de 90 días. Si la coincidencia es incompleta, el destino carece de cobertura o hay un intervalo sin datos vigentes, se usa la estimación regional. Cada fuente conserva su propia fecha.
+
+The Pool usa estos datos con `offline_rules` y, para destinos de EE. UU. fuera de Nuevo México, con `nm_grt`. Nuevo México conserva su proveedor de direcciones. The Pool sigue gestionando las tasas fijas, el servicio de pago ZIP.TAX y las reglas internacionales.
+
+Consulta las licencias y exclusiones en [Platform Tax Core](https://github.com/aindaco1/dust-wave-platform/blob/4d3100258a24089e4e8dbdf305b84403099371ef/packages/tax-core/README.md). Los aportes confirmados y el proceso de liquidación siguen igual.
 
 `POST /address/check` usa únicamente país, código postal, estado y ciudad. Sus respuestas son privadas y no se almacenan en caché; comprueba el origen y limita la frecuencia de solicitudes. Los conflictos conocidos entre código postal y estado bloquean las cotizaciones canónicas y el proceso de pago. Las sugerencias de ciudad son opcionales; no se añaden restricciones de coherencia para direcciones desconocidas o internacionales. La consulta no conserva datos de clientes. Los archivos de referencia se incluyen en el Worker y se excluyen del sitio estático.
 
-Genera candidatos de actualización en Platform mediante su flujo de revisión semanal o, desde Pool, con `node scripts/update-open-us-tax.mjs --output=/absolute/candidate.json`. Este comando requiere una ruta de salida explícita. Revisa la procedencia, cobertura y fechas de vigencia; prueba Platform y ambos consumidores antes de cambiar sus revisiones fijadas. Revierte el adaptador del consumidor y su revisión conjuntamente. El proceso de pago no actualiza fuentes, fusiona cambios ni despliega automáticamente.
+## Actualización y revisión
+
+Platform revisa los archivos de las agencias los lunes a las 09:17 UTC y cuando se inicia el proceso manualmente. La tarea de solo lectura publica los cambios validados para su revisión. Para preparar una propuesta local, sigue la [guía de configuración de Python y revisión de datos](https://github.com/aindaco1/dust-wave-platform/blob/4d3100258a24089e4e8dbdf305b84403099371ef/packages/tax-core/refresh/README.md) y ejecuta `npm run tax:update -- --output=/absolute/candidate.json`. El comando conserva los datos incluidos y la revisión fijada del submódulo.
+
+Revisa las fechas, la cobertura y los cambios de tasas antes de publicar Platform. Actualiza la revisión exacta y las versiones esperadas en cada aplicación. Ejecuta las pruebas de impuestos y `npm run test:premerge` y sigue el procedimiento de despliegue del Worker. En caso de reversión, restaura a la vez la revisión y las versiones esperadas. Los datos caducados siguen dando lugar a una estimación regional identificada como tal.
 
 Los metadatos de estimación fiscal (`estimated`, `coverage`, `dataVersion` y `sourceUpdatedAt`) se conservan en la respuesta del Worker y tras la normalización de los datos almacenados. Las pruebas de regresión de cotizaciones públicas cubren tanto las referencias locales por código postal como el respaldo exclusivamente estatal.

@@ -133,6 +133,17 @@ MONTH_OVERRIDES = {
 }
 
 ANCHOR_OVERRIDES = {
+    "#e2e-tests-playwright": "#pruebas-e2e-playwright",
+    "#system-map": "#mapa-del-sistema",
+    "#verify-a-published-campaign": "#verificar-una-campaña-publicada",
+    "#campaign-and-pledge-lifecycle": "#ciclo-de-vida-de-campañas-y-aportes",
+    "#money-and-inventory": "#dinero-e-inventario",
+    "#reading-a-tax-estimate": "#cómo-interpretar-una-estimación-de-impuestos",
+    "#refresh-and-review": "#actualización-y-revisión",
+    "#verify-a-release": "#verificar-una-versión",
+    "#private-admin-recovery": "#recuperación-privada-del-acceso-administrativo",
+    "#choose-a-test-by-change": "#elegir-una-prueba-según-el-cambio",
+    "#troubleshoot-a-pledge": "#resolver-problemas-con-un-aporte",
     "#get-the-release-source": "#obtener-el-código-de-la-versión",
     "#current-implementation": "#implementación-actual",
     "#withdrawing-a-confirmed-unpaid-duplicate-after-the-deadline": "#retirar-un-duplicado-impagado-tras-el-cierre-de-la-campaña",
@@ -560,9 +571,12 @@ def rewrite_docs_links(text: str) -> str:
     text = text.replace('href="/docs/', 'href="/es/docs/')
     text = text.replace('"/docs/', '"/es/docs/')
     text = text.replace(" /docs/", " /es/docs/")
-    for source, target in ANCHOR_OVERRIDES.items():
-        text = re.sub(re.escape(source) + r"(?=$|[\s)\"'<>])", target, text)
-    return text
+    # Translate fragments only for our own docs. GitHub headings stay in English.
+    return re.sub(
+        r'(/es/docs/[^#\s)"<>]*|(?<=[("]))(#[\w-]+)',
+        lambda match: match[1] + ANCHOR_OVERRIDES.get(match[2], match[2]),
+        text,
+    )
 
 
 HTTP_METHOD = r"(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)"
@@ -736,8 +750,10 @@ def translate_body(body: str) -> str:
         if matched:
             continue
 
-        pending_prefixes.append("")
-        pending_texts.append(line)
+        # Preserve a reviewed paragraph's indentation after a code block in a list.
+        indent = len(line) - len(stripped) if stripped in REVIEWED_TRANSLATIONS else 0
+        pending_prefixes.append(line[:indent])
+        pending_texts.append(line[indent:])
 
     flush_pending()
     return "\n".join(translated_lines) + "\n"

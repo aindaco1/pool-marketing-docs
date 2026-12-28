@@ -9,12 +9,12 @@ render_with_liquid: false
 
 ## Last Updated
 
-December 21, 2026
+December 27, 2026
 
 **Open-source crowdfunding platform starter**
 
-The current release is **[v1.3.1](https://github.com/aindaco1/pool/releases/tag/v1.3.1)**. See the [Changelog](/docs/reference/changelog/) for release
-history and [release evidence](https://github.com/aindaco1/pool/blob/main/docs/release-evidence/v1.3.1.md) for validation records.
+The current release is **[v1.4.0](https://github.com/aindaco1/pool/releases/tag/v1.4.0)**. See the [Changelog](/docs/reference/changelog/) for release
+history and [release evidence](https://github.com/aindaco1/pool/blob/main/docs/release-evidence/v1.4.0.md) for validation records.
 Prospective work belongs in the [Roadmap](/docs/reference/roadmap/).
 
 The Pool combines a static Jekyll site, a first-party browser cart, and a
@@ -26,7 +26,8 @@ multiple campaigns, each persisted and settled as a separate campaign pledge.
 ## Features
 
 - Accountless pledging and order-scoped magic links to manage, cancel, or update a card.
-- Worker-verified pricing, tax, shipping, optional platform tips, and limited-reward inventory.
+- Worker-verified pricing, shipping, optional platform tips, and limited-reward inventory.
+- [Local tax estimates](/docs/operations/tax-calculator/#reading-a-tax-estimate) for eligible US ZIP codes, with a visible warning when local rates may be missing.
 - Physical and digital tiers, campaign and platform add-ons, variant prices, and fulfillment reports.
 - Daily pledge summaries and CSV exports with actual or estimated Stripe fees and campaign amounts after fees.
 - Campaign timelines, stretch goals, production diaries, and supporter-only decisions.
@@ -51,12 +52,23 @@ revisions. Pool retains its product models, routes, storage, content,
 localization, credentials, provider policy, deployment, and rollback.
 See [Architecture](/docs/development/architecture/) for ownership and lifecycle details.
 
+### Follow a change through The Pool
+
+| Task | Start here |
+| --- | --- |
+| Find what a creator saved and what a supporter can see | [System map](/docs/development/architecture/#system-map) and [campaign publication check](/docs/development/architecture/#verify-a-published-campaign) |
+| Explain a card setup, pending pledge or delayed charge | [Pledge lifecycle](/docs/development/architecture/#campaign-and-pledge-lifecycle) and [supporter troubleshooting](/docs/reference/worker-api/#troubleshoot-a-pledge) |
+| Check a price, inventory count or funding total | [Money and inventory](/docs/development/architecture/#money-and-inventory) and [tax estimates](/docs/operations/tax-calculator/) |
+| Test a specific code path | [Focused checks](/docs/operations/testing/#choose-a-test-by-change) |
+| Identify which site and Worker revisions are live | [Release verification](/docs/operations/deployment/#verify-a-release) |
+
 ## Quick Start
 
 Run from the repository root with the Node version in [.nvmrc](https://github.com/aindaco1/pool/blob/main/.nvmrc) and Podman:
 
 ```bash
 git submodule update --init --recursive
+npm ci
 npm run setup:deploy -- --mode=local
 npm run podman:doctor
 ./scripts/dev.sh --podman
@@ -69,7 +81,7 @@ platform support, containers, and troubleshooting.
 fallback, development patterns, and the contribution workflow.
 
 Canonical fork settings live in [_config.yml](https://github.com/aindaco1/pool/blob/main/_config.yml).
-`_config.local.yml` contains machine-local overrides;
+`_config.local.yml` contains machine-local overrides.
 Worker credentials belong in ignored `worker/.dev.vars` locally and in
 Cloudflare Worker secrets when deployed. Follow
 [Customization](/docs/development/customization-guide/) and the provider runbooks linked there.
@@ -85,8 +97,8 @@ npm run test:premerge
 [Testing](/docs/operations/testing/) covers suites and local verification;
 [Merge Smoke](/docs/operations/merge-smoke-checklist/) owns operator sign-off.
 
-Pushing reviewed changes to `main` refreshes GitHub Pages. Worker releases use
-the manually dispatched **Deploy Production** workflow, which deploys both
+Merging to `main` refreshes GitHub Pages unless only campaign drafts changed.
+The manual **Deploy Production** workflow releases both
 services from the selected revision. Follow [Deployment](/docs/operations/deployment/)
 for setup, credentials, release steps, and post-deploy checks.
 

@@ -8,7 +8,7 @@ has_children: true
 
 ## Last Updated
 
-December 21, 2026
+December 27, 2026
 
 This section covers the admin dashboard, pledge Worker, local runtime options, quality gates, and the operational rules that protect checkout and fulfillment behavior.
 
@@ -23,7 +23,7 @@ This section covers the admin dashboard, pledge Worker, local runtime options, q
 - [Recovering interrupted checkout notifications](/docs/operations/email-system/#recovering-interrupted-checkout-notifications) for checking a missing confirmation or milestone email against the pledge, outbox, and provider records.
 - [Podman Local Dev](/docs/operations/podman-local-dev/) for the containerized local stack, support matrix, and troubleshooting flow.
 
-- [Deployment](/docs/operations/deployment/) for production setup, credentials, Pages and Worker releases, and post-deploy checks.
+- [Verify a release](/docs/operations/deployment/#verify-a-release) to check which revision the site and Worker each serve.
 - [Worker API](/docs/reference/worker-api/) for endpoint contracts and request/response examples.
 
 ## Quality, Security, And Release Checks
@@ -38,6 +38,6 @@ This section covers the admin dashboard, pledge Worker, local runtime options, q
 
 - [Backup, Restore, and Recovery](/docs/operations/backup-restore/) for four-hour encrypted snapshots, verified off-device copies, reviewed retention plans, preview cleanup, restore order, Stripe reconciliation, and recovery evidence.
 - [Shipping](/docs/operations/shipping/) for the Worker-first shipping model, USPS integration boundary, and fallback policy.
-- [Tax Calculator](/docs/operations/tax-calculator/) for provider modes, ZIP/state consistency, partial local-rate coverage, estimate metadata, shared data updates, and Worker-canonical quotes.
+- [Tax Calculator](/docs/operations/tax-calculator/) explains the [estimate shown at checkout](/docs/operations/tax-calculator/#reading-a-tax-estimate) and [how to review a data refresh](/docs/operations/tax-calculator/#refresh-and-review).
 - [Accessibility](/docs/operations/accessibility/) for current priorities, critical surfaces, coverage, and manual checks.
 - [SEO](/docs/operations/seo/) for campaign sharing, social image metadata, indexing rules, structured data, and validation.

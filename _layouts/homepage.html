@@ -44,7 +44,7 @@
         </div>
 
         <div class="hero__actions">
-          <a class="pool-button pool-button--primary" href="https://github.com/aindaco1/pool/releases/latest" data-i18n="home.download_cta">Get the latest release</a>
+          <a class="pool-button pool-button--primary" href="https://github.com/aindaco1/pool/releases/tag/{{ site.data.pool.release }}"><span><span data-i18n="home.download_cta">{{ site.data.i18n.en.home.download_cta }}</span> {{ site.data.pool.release }}</span></a>
           <a class="pool-button pool-button--secondary" href="https://pool.dustwave.xyz" target="_blank" rel="noopener noreferrer" data-i18n="home.demo_cta">Demo</a>
           <a href="{{ '/calculator/' | relative_url }}" data-i18n="calculator.cta">Plan your campaign</a>
         </div>
@@ -105,9 +105,9 @@
           <a href="{{ '/docs/overview/about-the-pool/' | relative_url }}" data-i18n="home.platform_cards.funding_link">Read about The Pool</a>
         </article>
         <article class="feature-card">
-          <h3 data-i18n="home.platform_cards.merch_title">Rewards, add-ons, tax, and shipping</h3>
-          <p data-i18n-html="home.platform_cards.merch_body">Offer reward tiers, add-ons, inventory limits, optional tips, USPS quotes, and fallback shipping rates. Tax estimates show when local coverage may be missing.</p>
-          <a href="{{ '/docs/development/add-on-products/' | relative_url }}" data-i18n="home.platform_cards.merch_link">See merch and add-ons</a>
+          <h3 data-i18n="home.platform_cards.merch_title">{{ site.data.i18n.en.home.platform_cards.merch_title }}</h3>
+          <p data-i18n-html="home.platform_cards.merch_body">{{ site.data.i18n.en.home.platform_cards.merch_body }}</p>
+          <a href="{{ '/docs/operations/tax-calculator/' | relative_url }}" data-i18n="home.platform_cards.merch_link">{{ site.data.i18n.en.home.platform_cards.merch_link }}</a>
         </article>
         <article class="feature-card">
           <h3 data-i18n="home.platform_cards.community_title">{{ site.data.i18n.en.home.platform_cards.community_title }}</h3>

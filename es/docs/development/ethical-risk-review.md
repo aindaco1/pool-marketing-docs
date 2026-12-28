@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-27 de septiembre de 2026
+27 de diciembre de 2026
 
 Esta guía adapta el Ethical OS Toolkit del Institute for the Future y Omidyar Network a las superficies de crowdfunding, pagos, correo electrónico, administración y uso compartido público de The Pool. Úselo como una revisión práctica de riesgos, no como un reemplazo de la seguridad, accesibilidad, privacidad o revisión legal.
 
@@ -124,3 +124,7 @@ Los registros de revisión ética específicos de la liberación pertenecen a la
 **Estado: Resuelto.** La solución se envió el 9 de septiembre de 2026 y se incluye en **v1.2.21**. La [verificación de versión consolidada](https://github.com/aindaco1/pool/blob/main/docs/release-evidence/v1.2.21.md#release-verification) pasó las pruebas de administración que cubren la preservación de usuarios no asignados existentes y el rechazo de nuevos usuarios no asignados. Consulte la [evidencia de implementación original](https://github.com/aindaco1/pool/blob/main/docs/release-evidence/2026-09-09-admin-user-preservation.md).
 
 Al guardar usuarios se conserva una cuenta de campaña no asignada previamente sin otorgar acceso a la campaña. La excepción proviene únicamente de los usuarios almacenados; Las listas permitidas proporcionadas por el navegador no pueden crear cuentas no asignadas ni eliminar una asignación existente. La autorización de superadministrador, CSRF y por campaña siguen teniendo autoridad. No se reenvía ninguna notificación para un usuario existente sin cambios y la membresía Store permanece en su clave separada.
+
+## Revisión de la configuración privada de administración
+
+Los riesgos incluyen divulgar la identidad de los operadores o conceder acceso de recuperación a la cuenta equivocada. El despliegue en producción exige un secreto del Worker y rechaza las entradas públicas de administradores. El directorio activo determina quién tiene acceso. Verifica en privado el buzón autorizado y compara los roles y las asignaciones antes y después del despliegue. Registra solo si pasó cada comprobación. El inicio de sesión y la validación de sesiones respetan los permisos guardados, incluso para una dirección de recuperación. Los pagos y el envío de correos siguen igual. Quien realiza el despliegue debe mantener actualizada la lista de recuperación.

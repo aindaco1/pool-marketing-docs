@@ -9,7 +9,7 @@ render_with_liquid: false
 
 ## Last Updated
 
-November 19, 2026
+December 27, 2026
 
 This document describes The Pool's current Worker-first shipping flow,
 fork-facing config surface, USPS integration boundary, and the rule tree shared
@@ -404,10 +404,10 @@ Do **not** commit the USPS client secret into Jekyll config.
 
 For a normal production-style local setup, the minimum values this repo needs are:
 
-- [`_config.yml`](https://github.com/aindaco1/pool/blob/main/_config.yml) or `_config.local.yml`
+- [`_config.yml`](https://github.com/aindaco1/pool/blob/main/_config.yml) or the local override `_config.local.yml`
   - `shipping.usps.enabled: true`
   - `shipping.usps.client_id: "<your Consumer Key>"`
-- `worker/.dev.vars`
+- `worker/.dev.vars` (ignored by Git, see the [example](https://github.com/aindaco1/pool/blob/main/worker/.dev.vars.example))
   - `USPS_CLIENT_SECRET=<your Consumer Secret>`
 
 If you want to test against USPS TEM with the same production credentials USPS describes, also set:

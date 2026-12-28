@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-19 de noviembre de 2026
+27 de diciembre de 2026
 
 Este documento describe el flujo de envío actual de The Pool, la superficie de configuración orientada hacia la bifurcación, el límite de integración de USPS y el árbol de reglas compartido por carrito, pago, gestión de aporte, informes y correos electrónicos.
 
@@ -390,10 +390,10 @@ En este repositorio, eso se asigna a:
 
 Para una configuración local de estilo de producción normal, los valores mínimos que necesita este repositorio son:
 
-- [`_config.yml`](https://github.com/aindaco1/pool/blob/main/_config.yml) o `_config.local.yml`
+- [`_config.yml`](https://github.com/aindaco1/pool/blob/main/_config.yml) o los ajustes locales de `_config.local.yml`
   - `shipping.usps.enabled: true`
   - `shipping.usps.client_id: "<your Consumer Key>"`
-- `worker/.dev.vars`
+- `worker/.dev.vars` (Git lo ignora, consulta el [ejemplo](https://github.com/aindaco1/pool/blob/main/worker/.dev.vars.example))
   - `USPS_CLIENT_SECRET=<your Consumer Secret>`
 
 Si desea realizar pruebas con USPS TEM con las mismas credenciales de producción que describe USPS, configure también:

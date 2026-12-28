@@ -17,6 +17,7 @@ class PoolDocsSyncTest < Minitest::Test
         FileUtils.mkdir_p(source.dirname)
         source.write("# #{doc[:title]}\n\nFixture content.\n")
       end
+      pool.join("package.json").write(JSON.generate(version: "1.2.3"))
       yield root, pool
     end
   end
@@ -55,11 +56,21 @@ class PoolDocsSyncTest < Minitest::Test
       assert_includes page, "Clone `your-org/your-project` for `https://site.example.com`"
       assert_includes root.join("docs/operations/worker.md").read, "https://github.com/aindaco1/pool/blob/main/worker/src/index.js"
       assert_includes root.join(SOURCE_MAP_DEST).read, "docs/WORKER_API.md"
+      assert_equal "v1.2.3", JSON.parse(root.join("_data/pool.json").read).fetch("release")
       before = root.glob("docs/**/*.md").to_h { |path| [path.to_s, path.read] }
       _out, err, status = run_sync(root)
       assert status.success?, err
       assert_equal before, root.glob("docs/**/*.md").to_h { |path| [path.to_s, path.read] }
     end
+  end
+
+  def test_public_copy_omits_mailbox_names_and_links_to_the_rendered_map
+    source = "Write to test.operator+team@dustwave.xyz\n\n```mermaid\nflowchart TB\n```"
+    page = rewrite_copy(source, "docs/ARCHITECTURE.md")
+    assert_includes page, "support@example.com"
+    refute_includes page, "test.operator"
+    refute_includes page, "```mermaid"
+    assert_includes page, "docs/ARCHITECTURE.md#system-map"
   end
 
   def test_many_source_urls_are_preserved_without_placeholder_collisions
