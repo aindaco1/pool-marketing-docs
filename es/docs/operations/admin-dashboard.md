@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-21 de diciembre de 2026
+27 de diciembre de 2026
 
 Este documento es la referencia del operador y la fuente de verdad para la edición, informes, análisis, enlaces de marketing, complementos y administración de usuarios de campañas basadas en paneles privados de The Pool.
 
@@ -29,7 +29,7 @@ El panel está disponible en:
 - `/admin/`
 - `/es/admin/`
 
-Los administradores inician sesión con un enlace mágico de correo electrónico. Workers implementado envía por correo electrónico el enlace a través de Resend y no lo devuelve en la respuesta del navegador. El desarrollo local puede exponer el enlace solo cuando el sitio/base Worker es localhost o cuando `ADMIN_EXPOSE_LOGIN_LINK=true` está configurado explícitamente; cuando se expone, el estado de inicio de sesión presenta un enlace **Abrir administrador** localizado en lugar de imprimir la URL tokenizada como texto. El desarrollo local otorga acceso de superadministrador de arranque a través de `ADMIN_BOOTSTRAP_EMAILS` en `worker/.dev.vars` ignorado; Los usuarios de semilla/recuperación de producción provienen de `_config.yml` `admin.users` o `ADMIN_USERS_JSON` implementados.
+Los administradores acceden mediante un enlace que reciben por correo electrónico. Gestiona las asignaciones desde el panel. Para las pruebas locales, sigue la [guía de contribución](/es/docs/development/contributing/) con una cuenta de prueba. Para un despliegue nuevo, consulta la [guía de configuración privada](/es/docs/operations/security/#recuperación-privada-del-acceso-administrativo).
 
 El inicio de sesión de administrador puede requerir Cloudflare Turnstile. Configure la clave del widget público en `_config.yml` como `admin.turnstile_site_key` y almacene el `TURNSTILE_SECRET_KEY` coincidente como un secreto Worker. Cuando se configura el secreto, `POST /admin/auth/start` verifica el token de desafío antes de las escrituras con límite de velocidad, las escrituras sin inicio de sesión o la entrega de correo electrónico con enlace mágico. `ADMIN_TURNSTILE_BYPASS=true` está disponible solo para automatización local/de prueba y no debe habilitarse en Workers implementado.
 
@@ -38,7 +38,7 @@ Los usuarios administradores tienen dos roles:
 - **Superadministrador**: puede administrar la configuración de la plataforma, los complementos de la plataforma, todas las campañas, análisis, informes, patrocinadores, herramientas de marketing y usuarios administradores.
 - **Usuario de campaña**: puede gestionar únicamente las campañas asignadas a ese usuario. Los usuarios de la campaña no ven las pestañas Configuración o Complementos de nivel superior.
 
-Las ediciones del usuario administrador realizadas en **Configuración -> Usuarios** se guardan directamente en Worker KV en `admin-users:v1`. No publican en GitHub y no activan la implementación de un sitio. `_config.yml` y `ADMIN_USERS_JSON` siguen siendo fuentes de semilla/recuperación.
+Los cambios en **Configuración → Usuarios** se guardan directamente en `admin-users:v1` en el KV del Worker. No se publican en GitHub ni inician un despliegue. El directorio guardado tiene prioridad sobre los ajustes de recuperación.
 
 Las API del operador superadministrador también proporcionan revisión de sesión y auditoría:
 
@@ -752,7 +752,7 @@ Controlar:
 
 - el trabajador esta corriendo
 - `CORS_ALLOWED_ORIGIN` coincide con el origen del sitio
-- el correo electrónico está presente en `_config.yml` `admin.users`, `ADMIN_USERS_JSON`, `ADMIN_BOOTSTRAP_EMAILS` o en la lista de usuarios respaldada por KV
+- el correo figura en el directorio activo de KV o, si no hay directorio, en la [configuración privada de recuperación](/es/docs/operations/security/#recuperación-privada-del-acceso-administrativo) vigente
 - Los secretos locales existen en `worker/.dev.vars`.
 - si Turnstile está habilitado, `_config.yml` tiene `admin.turnstile_site_key` y el trabajador tiene `TURNSTILE_SECRET_KEY`
 - Si el recordatorio de inicio del torniquete está habilitado, `_config.yml` tiene `launch_reminders.turnstile_site_key` y el trabajador tiene `TURNSTILE_SECRET_KEY` o `LAUNCH_REMINDER_TURNSTILE_SECRET_KEY`.

@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-28 de octubre de 2026
+27 de diciembre de 2026
 
 Este documento cubre la arquitectura de seguridad, los riesgos conocidos, las medidas de refuerzo aplicadas, las compensaciones aceptadas y los procedimientos de prueba de penetración para la plataforma de financiación colectiva The Pool. Los límites de copia de seguridad cifrada, el estado de límite de velocidad/sesión en cuarentena, el manejo fuera del dispositivo y las aprobaciones de restauración de producción se definen en [BACKUP_RESTORE.md](/es/docs/operations/backup-restore/).
 
@@ -374,9 +374,20 @@ Consulte [PAYMENT_PROCESSOR.md](/es/docs/operations/payment-processor/) para obt
 
 ## Contactos de seguridad
 
+- Comunica los problemas delicados en privado a quien administra el sitio afectado.
 - **Seguridad de Stripe:** [stripe.com/docs/security](https://stripe.com/docs/security)
 - **Estado de Cloudflare:** [cloudflarestatus.com](https://www.cloudflarestatus.com)
 
 ## Revisiones de campaña guardadas
 
 Las copias de trabajo de la campaña siguen estando respaldadas por Git y utilizan el modelo de acceso al repositorio/medios existente; El acceso a la vista previa protegida no hace que un repositorio público de Git o las URL de activos conocidos sean confidenciales. `_campaign_drafts/` está excluido de los artefactos del sitio y de las lecturas de catálogos/pagos públicos. Solo lo resuelven las rutas del editor autenticado con alcance y del revisor firmado. Guardar y publicar requieren CSRF, acceso al editor de campañas y comprobaciones de revisión. La publicación fusiona campos de creación únicamente; Los datos de aporte, inventario, liquidación y acceso a vista previa no se pueden proporcionar a través de este punto final. Los borradores de las copias de recuperación del navegador permanecen en el mismo navegador y nunca se cargan como registro de auditoría. Guardar no envía correos electrónicos ni crea/extiende el acceso del revisor.
+
+## Recuperación privada del acceso administrativo
+
+Gestiona el acceso en **Configuración → Usuarios**. El directorio guardado determina el acceso y los permisos de cada sesión. Durante la actualización, conserva ese directorio y mantén abierta la sesión de un operador de confianza.
+
+1. Antes del primer despliegue, configura en privado el secreto obligatorio del Worker `ADMIN_BOOTSTRAP_EMAILS` para tu entorno. Limítalo a superadministradores de confianza. Utiliza identidades ficticias en las pruebas locales.
+2. Verifica el acceso y los permisos asignados en otra sesión antes de cerrar la original. El éxito del despliegue por sí solo no confirma la entrega del correo.
+3. Revisa la configuración privada de recuperación al cambiar las responsabilidades. Si es posible, cuenta con un segundo operador de confianza. Si falla el acceso, comprueba el despliegue y la disponibilidad del directorio antes de modificar los registros.
+
+Mantén las identidades, los enlaces de acceso, los datos de cuentas y los diagnósticos fuera del repositorio, los informes de incidencias y las notas de versión. Si necesitas revertir el despliegue, usa una revisión compatible que conserve la configuración privada.

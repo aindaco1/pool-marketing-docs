@@ -9,7 +9,7 @@ render_with_liquid: false
 
 ## Last Updated
 
-December 6, 2026
+December 27, 2026
 
 The Pool is a static-first crowdfunding platform with a Cloudflare Worker for mutations, live reads, and admin operations. Performance work preserves that shape: public pages are fast from static HTML, heavy application code loads only when a user needs it, and speculative work stays conservative enough that it never makes checkout, admin, or supporter flows less reliable.
 
@@ -57,7 +57,7 @@ Important repo surfaces:
 - [`_includes/page-prefetch.html`](https://github.com/aindaco1/pool/blob/main/_includes/page-prefetch.html): public document prefetch include
 - [`assets/js/cart-runtime-loader.js`](https://github.com/aindaco1/pool/blob/main/assets/js/cart-runtime-loader.js): lazy cart runtime bootstrap
 - [`assets/js/page-prefetch.js`](https://github.com/aindaco1/pool/blob/main/assets/js/page-prefetch.js): intent-based document prefetch runtime
-- [`@dustwave/build-core`](https://github.com/aindaco1/pool/blob/main/shared/dust-wave-platform/packages/build-core/src/site-assets.js): pinned, allowlisted generated CSS/JS and Site Shell minification
+- [`@dustwave/build-core`](https://github.com/aindaco1/dust-wave-platform/blob/4d3100258a24089e4e8dbdf305b84403099371ef/packages/build-core/src/site-assets.js): pinned, allowlisted generated CSS/JS and Site Shell minification
 - [`scripts/audit-performance-budgets.mjs`](https://github.com/aindaco1/pool/blob/main/scripts/audit-performance-budgets.mjs): measured total and named-asset release ceilings
 - [`scripts/performance-lighthouse.mjs`](https://github.com/aindaco1/pool/blob/main/scripts/performance-lighthouse.mjs): Lighthouse category, Web Vital, and transferred-resource release evidence
 - [`scripts/audit-cache-policy.mjs`](https://github.com/aindaco1/pool/blob/main/scripts/audit-cache-policy.mjs): deployed public-cache and private/no-store policy evidence

@@ -68,6 +68,10 @@ class SpanishDocsTest(unittest.TestCase):
             translated = docs.translate_body(source)
         self.assertIn("Este documento contiene únicamente trabajo prospectivo.", translated)
 
+    def test_local_and_external_fragments(self):
+        source = "[Map](/docs/development/architecture/#system-map) [Source](https://github.com/example/project#system-map)"
+        self.assertEqual("[Map](/es/docs/development/architecture/#mapa-del-sistema) [Source](https://github.com/example/project#system-map)", docs.rewrite_docs_links(source))
+
     def test_links_and_code_keep_their_contracts(self):
         self.assertEqual(
             "[Data](/es/docs/operations/payment-processor/#modelo-de-datos)",

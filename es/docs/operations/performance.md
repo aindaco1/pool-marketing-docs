@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-6 de diciembre de 2026
+27 de diciembre de 2026
 
 The Pool es una plataforma de crowdfunding estática con un Cloudflare Worker para mutaciones, lecturas en vivo y operaciones administrativas. El trabajo de rendimiento conserva esa forma: las páginas públicas son rápidas a partir de HTML estático, el código de aplicación pesado se carga solo cuando un usuario lo necesita y el trabajo especulativo se mantiene lo suficientemente conservador como para nunca hacer que los flujos de pago, administración o soporte sean menos confiables.
 
@@ -58,7 +58,7 @@ Superficies de repositorio importantes:
 - [`_includes/page-prefetch.html`](https://github.com/aindaco1/pool/blob/main/_includes/page-prefetch.html): inclusión de captación previa de documentos públicos
 - [`assets/js/cart-runtime-loader.js`](https://github.com/aindaco1/pool/blob/main/assets/js/cart-runtime-loader.js): arranque del tiempo de ejecución del carrito diferido
 - [`assets/js/page-prefetch.js`](https://github.com/aindaco1/pool/blob/main/assets/js/page-prefetch.js): tiempo de ejecución de captación previa de documentos basado en intención
-- [`@dustwave/build-core`](https://github.com/aindaco1/pool/blob/main/shared/dust-wave-platform/packages/build-core/src/site-assets.js): minificación de CSS/JS y Site Shell generados fijados y incluidos en la lista permitida
+- [`@dustwave/build-core`](https://github.com/aindaco1/dust-wave-platform/blob/4d3100258a24089e4e8dbdf305b84403099371ef/packages/build-core/src/site-assets.js) permite minificar los archivos CSS y JavaScript generados y los de Site Shell incluidos en la lista permitida. La versión se fija en el repositorio.
 - [`scripts/audit-performance-budgets.mjs`](https://github.com/aindaco1/pool/blob/main/scripts/audit-performance-budgets.mjs): límites máximos de liberación de activos designados y totales medidos
 - [`scripts/performance-lighthouse.mjs`](https://github.com/aindaco1/pool/blob/main/scripts/performance-lighthouse.mjs): categoría Lighthouse, Web Vital y evidencia de liberación de recursos transferidos
 - [`scripts/audit-cache-policy.mjs`](https://github.com/aindaco1/pool/blob/main/scripts/audit-cache-policy.mjs): evidencia de política de caché pública y privada/sin almacenamiento implementada

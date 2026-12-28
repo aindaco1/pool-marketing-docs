@@ -10,7 +10,7 @@ lang: es
 
 ## Última actualización
 
-6 de diciembre de 2026
+27 de diciembre de 2026
 
 Esta guía cubre los conjuntos de pruebas automatizadas, la infraestructura de pruebas local y las rutas de verificación manual. La recuperación sintética semanal, los simulacros de vista previa protegida y la verificación posterior a la restauración están documentados en [BACKUP_RESTORE.md](/es/docs/operations/backup-restore/).
 
@@ -55,6 +55,21 @@ Si un Worker de solo host de repente devuelve `503` mientras pasa la ruta de hum
 La puerta previa a la fusión también posee todos los procesos Worker y Jekyll que inicia. La limpieza señala el árbol secundario completo, espera solo un período de gracia limitado y luego detiene por la fuerza a cualquier superviviente. Una regresión enfocada utiliza un proceso secundario deliberadamente obstinado para garantizar que una puerta que pasa por completo no se bloquee hasta que expire el tiempo de espera del trabajo de CI después de imprimir su resumen de fase.
 
 La recuperación del borrador de la campaña se realiza en `tests/unit/admin-content-draft-recovery.test.ts` y en el conjunto de navegadores del panel. Las comprobaciones cubren una restauración de página nueva contra una campaña de servidor vacío, Guardar borrador seguido de Publicar, la advertencia de actualización real, almacenamiento fallido o ilegible, cambios de otra pestaña, respuestas retrasadas, medios preparados y ediciones durante la publicación. Mantenga separadas las líneas base de copia de seguridad del navegador, guardado del servidor y versión pública. Las regresiones de textos de trabajo también cubren todas las secciones de creación de campañas, revisiones posteriores de campañas publicadas, aislamiento de datos en vivo, revisiones públicas/borradores obsoletos, escrituras fallidas y simultaneidad local de comparación y escritura.
+
+## Elegir una prueba según el cambio
+
+Ejecuta estos comandos desde la raíz del repositorio tras [configurar el entorno de desarrollo](/es/docs/development/contributing/#configuración-de-desarrollo). Usan datos de prueba locales. Añade [pruebas en el navegador](#pruebas-e2e-playwright) para las funciones del panel y de quienes aportan. Ejecuta `npm run test:premerge` antes de publicar la versión.
+
+|Cambio|Comando específico|
+| --- | --- |
+|Copias de trabajo y vista previa protegida|`npx vitest run tests/unit/admin-content-draft-recovery.test.ts tests/unit/campaign-preview.test.ts tests/unit/campaign-preview-pages.test.ts`|
+|Hora de lanzamiento, inventario y recuentos públicos|`npx vitest run tests/unit/campaign-state.test.ts tests/unit/tier-inventory-do.test.ts tests/unit/live-stats.test.ts`|
+|Pago y recuperación de la confirmación|`npx vitest run tests/unit/checkout-intent.test.ts tests/unit/stripe-checkout-sidecar.test.ts tests/unit/pledge-result.test.ts`|
+|Envío, destino e impuestos estimados|`npx vitest run tests/unit/shipping.test.ts tests/unit/tax.test.ts tests/unit/address-consistency.test.ts`|
+|Cambios de aportes, liquidación y seguridad de los reintentos|`npx vitest run tests/unit/pledge-management.test.ts tests/unit/settlement-do.test.ts tests/unit/settlement.test.ts`|
+|Entrega de avisos y textos traducidos|`npx vitest run tests/unit/pledge-notifications.test.ts tests/unit/email-outbox.test.ts tests/unit/i18n-completeness.test.ts`|
+
+Cuando cambie el proceso de publicación, compara [la fuente de la campaña con los datos generados](/es/docs/development/architecture/#verificar-una-campaña-publicada). Para una versión, distingue los resultados de compilación de las [comprobaciones del despliegue](/es/docs/operations/deployment/#verificar-una-versión). Una prueba local no confirma el pago, la liquidación ni la entrega en producción.
 
 ## Auditorías de dependencias
 
@@ -289,7 +304,7 @@ El script rota sus IP de solicitud de administrador sintéticas durante esas lla
 - Suite de seguridad respaldada por Podman a través de `npm run test:security:podman` cuando desea que el sitio/pila de trabajo se inicie y se ejerza en la misma invocación.
 - Verificaciones de artefactos de compilación propios que ejecutan Jekyll, minimizan los activos CSS/JS `_site` generados, verifican que la salida minimizada no tiene ahorros restantes y ejecutan `npm run test:seo` contra la salida de rastreo/metadatos generada.
 - Rendimiento de páginas públicas y regresiones de uso compartido a través de cobertura de unidades para captación previa de intenciones, carga diferida en tiempo de ejecución del carrito, minificación de activos generados y comportamiento de enlaces compartidos de campañas.
-- Dramaturgo sin cabeza E2E vía `npm run test:e2e:headless`
+- Pruebas E2E con Playwright sin interfaz gráfica mediante `npm run test:e2e:headless`
 
 El script previo a la combinación inicia automáticamente Jekyll con `_config.yml,_config.local.yml` cuando es necesario, de modo que la campaña `smoke-editable` solo local esté disponible durante la activación de la combinación y el arnés Playwright utilice la misma configuración combinada localmente. Esa puerta prueba primero la ruta del host Bundler/Jekyll, incluido un intento único de `bundle install` cuando Bundler está presente pero faltan gemas. Mantiene el humo más ligero del host Worker, pero ejecuta el humo de aporte mutable a través de la pila respaldada por Podman de modo que la ruta de modificación/cancelación con estado utiliza un estado de servicio local aislado incluso cuando la ruta de compilación del host tiene éxito. Si la ruta Ruby del host aún no puede compilarse limpiamente, recurre a una compilación Jekyll respaldada por Podman más los asistentes de humo/navegador compatibles con Podman restantes en lugar de fallar solo en la configuración del host.
 
@@ -323,7 +338,7 @@ Cuando la puerta de fusión o el paquete de seguridad local utilizan el marcador
 
 Para trabajo local, prefiera `./scripts/dev.sh --podman`. Inicia a Jekyll y al Trabajador en contenedores Podman desarraigados, preservando al mismo tiempo los mismos puertos y el estado local de Wrangler.
 
-`_config.local.yml` es una capa de solo anulación, no una segunda configuración base. Cuando cambie o agregue configuraciones de orientación hacia la bifurcación, prefiera [`_config.yml`](https://github.com/aindaco1/pool/blob/main/_config.yml) a menos que el valor difiera solo en su máquina local.
+Guarda los ajustes de tu proyecto en [`_config.yml`](https://github.com/aindaco1/pool/blob/main/_config.yml) y los de cada equipo en `_config.local.yml`, que Git ignora. En una copia limpia, el [script de comprobación previa a la integración](https://github.com/aindaco1/pool/blob/main/scripts/pre-merge-regression.sh) coloca temporalmente una copia de [`_config.test.yml`](https://github.com/aindaco1/pool/blob/main/_config.test.yml) en esa ubicación. Al terminar, elimina la copia temporal y conserva cualquier archivo local que ya existiera.
 
 Los scripts de ayuda del navegador admiten el mismo modo:
 
@@ -480,7 +495,7 @@ describe('myFunction', () => {
 
 ---
 
-## Pruebas E2E (Dramaturgo)
+## Pruebas E2E (Playwright)
 
 Pruebas basadas en navegador para flujos de usuarios completos en `tests/e2e/`.
 

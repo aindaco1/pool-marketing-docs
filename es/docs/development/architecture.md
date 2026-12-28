@@ -10,9 +10,39 @@ lang: es
 
 ## Última actualización
 
-21 de diciembre de 2026
+27 de diciembre de 2026
 
 Esta guía está destinada a los contribuyentes que rastrean cómo encajan el sitio de The Pool, Worker, los proveedores y el estado del repositorio. Los contratos de punto final se encuentran en [Worker API](/es/docs/reference/worker-api/); Las operaciones del proveedor se encuentran en los runbooks vinculados.
+
+## Mapa del sistema
+
+Sigue el recorrido de un nivel de recompensa desde el editor hasta la liquidación. La persona que crea la campaña puede guardar cambios, alguien puede registrar una tarjeta y la campaña puede alcanzar su meta en momentos distintos. Consulta el registro del hecho que quieras verificar.
+
+[Ver el diagrama del sistema en GitHub](https://github.com/aindaco1/pool/blob/main/docs/ARCHITECTURE.md#system-map)
+
+### Verificar una campaña publicada
+
+1. **Busca la revisión.** Al guardar desde el panel se crea una copia de trabajo. Antes de aplicar los cambios, [Publicar](/es/docs/operations/admin-dashboard/#guardar-y-publicar) comprueba que la fuente pública aún coincida con la revisión de partida. Si hay un conflicto, compara las ediciones y conserva la copia de recuperación local.
+2. **Revisa los archivos de Pages.** Después de [compilar el sitio en local](/es/docs/development/contributing/#configuración-de-desarrollo), consulta los datos públicos desde la raíz del repositorio. El comando solo muestra el identificador público de la campaña, su estado y la revisión del archivo fuente.
+
+   ```bash
+   node --input-type=module <<'JS'
+   import { readFileSync } from 'node:fs';
+   const { campaigns } = JSON.parse(readFileSync('_site/api/campaigns.json', 'utf8'));
+   console.table(campaigns.map(({ slug, state, source_blob_sha }) =>
+     ({ slug, state, source_blob_sha })));
+   JS
+   ```
+
+   Sustituye `SLUG` por el identificador de la campaña. Compara `source_blob_sha` con
+   `git hash-object "_campaigns/SLUG.md"` para
+   el archivo correspondiente de la revisión que compilaste. El [hook de Jekyll](https://github.com/aindaco1/pool/blob/main/_plugins/campaign_source_revision.rb)
+   identifica el **contenido del archivo**. La ejecución de Actions identifica el **commit
+   del repositorio**. Cada identificador responde a una pregunta distinta.
+
+3. **Comprueba la lectura.** El [cargador de campañas](https://github.com/aindaco1/pool/blob/main/worker/src/campaigns.js) lee `SITE_BASE/api/campaigns.json`. Cada instancia del Worker puede reutilizar la copia durante 60 segundos y conservar la última disponible si la solicitud falla. Investiga el error de lectura antes de volver a desplegar.
+
+Wrangler ejecuta [build-entry.mjs](https://github.com/aindaco1/pool/blob/main/worker/build-entry.mjs) para reunir un conjunto limitado de archivos fuente para el editor privado y volver a exportar el Worker y los coordinadores de [src/index.js](https://github.com/aindaco1/pool/blob/main/worker/src/index.js). Esta herramienta no publica borradores ni genera los datos públicos de las campañas. Los ajustes del Worker pasan por la [sincronización de la configuración](https://github.com/aindaco1/pool/blob/main/scripts/sync-worker-config.rb) y [Wrangler](https://github.com/aindaco1/pool/blob/main/worker/wrangler.toml). Al cambiar ajustes compartidos, comprueba [ambos procesos de despliegue](/es/docs/operations/deployment/#verificar-una-versión).
 
 ## Propiedad y fuentes de la verdad
 
@@ -63,7 +93,8 @@ Las reservas y reclamaciones de nivel limitado se serializan mediante un Durable
 |Por campaña Durable Objects|Serialización de reservas/reclamaciones y bloqueos de liquidación|
 |`VOTES`|Decisiones de los patrocinadores, codificadas por campaña, decisión y correo electrónico para que los aportes múltiples no otorguen votos adicionales|
 |`RATELIMIT`|Contadores de protección contra abusos necesarios|
-|Usuarios administradores, borradores, acceso a vista previa y marcadores de correo/trabajo|Estado de ejecución con alcance y retención específicos de funciones|
+|Usuarios del panel, registros temporales de recuperación del editor, acceso a vistas previas y marcadores de correo y tareas|Estado de ejecución con alcance y retención específicos de funciones|
+|Markdown de la campaña guardada|Copia de trabajo en Git en `_campaign_drafts/` hasta su publicación|
 
 El [modelo de datos de pago](/es/docs/operations/payment-processor/#modelo-de-datos) posee campos de aporte, unidades de artículos, semántica histórica y metadatos financieros Stripe. [`config/pool-data-inventory.json`](https://github.com/aindaco1/pool/blob/main/config/pool-data-inventory.json) es el inventario de familia de claves, clasificación, retención y recuperación legible por máquina. Utilice [Copia de seguridad y restauración](/es/docs/operations/backup-restore/) cuando agregue una familia de estados duraderos.
 

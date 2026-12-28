@@ -9,7 +9,7 @@ render_with_liquid: false
 
 ## Last Updated
 
-November 19, 2026
+December 27, 2026
 
 This guide owns first-time production wiring and the site/Worker release
 workflow. Use [Podman](/docs/operations/podman-local-dev/) for local containers,
@@ -19,7 +19,7 @@ workflow. Use [Podman](/docs/operations/podman-local-dev/) for local containers,
 ## Configure a Fork
 
 1. Initialize the recorded submodules and install the locked dependencies as described in [Contributing](/docs/development/contributing/).
-2. Set identity, site/Worker URLs, admin seed users, and provider options in `_config.yml` using [Customization](/docs/development/customization-guide/). Keep `_config.local.yml` limited to local overrides.
+2. Set the [private recovery secret](/docs/operations/security/#private-admin-recovery) in the Worker. Set identity, site/Worker URLs and provider options in `_config.yml` using [Customization](/docs/development/customization-guide/). Keep `_config.local.yml` limited to local overrides.
 3. Set the fork's Pages custom domain in `CNAME` and GitHub Pages settings, configure its DNS mapping to the GitHub Pages host, and enable HTTPS.
 4. Preview the setup helper with `npm run setup:deploy -- --mode=production --dry-run`. Review its account, namespace, secret, repository, and deployment plan before applying it.
 5. Configure payment and webhook credentials through [Payment Processor](/docs/operations/payment-processor/), sender/domain verification through [Email](/docs/operations/email-system/), and any enabled shipping/tax provider through [Shipping](/docs/operations/shipping/) and [Tax Calculator](/docs/operations/tax-calculator/).
@@ -36,13 +36,37 @@ and provider values in ignored `worker/.dev.vars`, not a backup of production
 credentials. Required KV bindings include `PLEDGES`, `VOTES`, and `RATELIMIT`;
 write paths fail closed if rate-limit storage is unavailable.
 
+## Verify a release
+
+A release tag identifies a version. Use the run history to identify the
+revision each service actually received. For a [tax data change](/docs/operations/tax-calculator/#refresh-and-review),
+check the Worker’s pinned dependency and compare a local match with a
+fallback using synthetic inputs. A successful Pages refresh verifies only
+the site half of that change.
+
+| Event | What it changes | How to verify |
+| --- | --- | --- |
+| Draft-only push | The saved Git working copy. The Pages push trigger ignores `_campaign_drafts/**` alone. | Inspect the working-copy revision and protected preview. |
+| Other push to `main` | [Refresh Production Pages](https://github.com/aindaco1/pool/blob/main/.github/workflows/deploy.yml) builds and publishes the site. | Compare the run commit to the expected revision and [check the campaign feed](/docs/development/architecture/#verify-a-published-campaign). |
+| Scheduled refresh | Pages refreshes at 06:00 and 07:00 UTC to cover the Mountain time daylight-saving change. | Check the configured campaign timezone and the built lifecycle state. This is separate from Worker cron. |
+| [Release Provider Evidence](https://github.com/aindaco1/pool/blob/main/.github/workflows/release-provider-evidence.yml) | DNS and admin policy evidence. | Check the result separately from either deployment. |
+| Manual [Deploy Production](https://github.com/aindaco1/pool/blob/main/.github/workflows/deploy-production.yml) | The selected revision supplies the Worker and Pages. | Inspect the input ref, Worker deploy, Pages publish, purge, admin policy and crawl checks individually. |
+
+The two publication workflows share the `production-operations` concurrency
+group. A pending run may be waiting for a Pages refresh. Inspect the active
+run before dispatching another one.
+
+If a coordinated release stops after the Worker step, the two services can
+serve different revisions. Record the successful steps and verify the public
+feed and API behavior separately. For a code rollback, choose an approved,
+compatible prior commit and follow the same coordinated release path. Preserve
+payment checkpoints, claims, pledge history and email state. [Data recovery](/docs/operations/backup-restore/)
+requires a separate decision. Decide whether a [diary check](#post-deploy-diary-check)
+is intended before every maintenance dispatch.
+
 ## Release Workflow
 
-Push reviewed changes to `main` to refresh the production GitHub Pages site:
-
-```bash
-git push origin main
-```
+Merge a reviewed pull request into `main` for an ordinary Pages refresh.
 
 Worker releases use the manually dispatched **Deploy Production** GitHub Actions
 workflow with a reviewed branch, tag, or commit in its `ref` input. Both jobs

@@ -10,11 +10,26 @@ lang: es
 
 ## Última actualización
 
-21 de diciembre de 2026
+27 de diciembre de 2026
 
 Esta es la referencia del punto final para contribuyentes y operadores que se integran con The Pool Worker. Consolida los ejemplos de ruta previamente distribuidos en las guías de arquitectura y componentes. Los controladores en [`worker/src/index.js`](https://github.com/aindaco1/pool/blob/main/worker/src/index.js) y [`worker/src/routes/`](https://github.com/aindaco1/pool/tree/main/worker/src/routes) tienen autoridad; Esta es una guía de las rutas de integración documentadas, no un inventario generado de cada controlador.
 
-### Copias de trabajo de campaña
+## Resolver problemas con un aporte
+
+Usa una referencia de pedido anonimizada, el identificador de la campaña, el entorno y la fecha y hora. Omite los tokens de acceso, enlaces completos de gestión, correos, secretos y mensajes de los proveedores. Consulta los procedimientos de conciliación y recuperación en la [guía de pagos](/es/docs/operations/payment-processor/).
+
+|Síntoma|Qué revisar primero|Cómo actuar según el resultado|
+| --- | --- | --- |
+|Alguien registró una tarjeta pero no ve su aporte|Compara el resumen del pago con la confirmación verificada y el aporte guardado para la campaña.|Registrar una tarjeta no garantiza que el aporte se haya guardado. Comprueba el estado y sigue el proceso de recuperación antes de iniciar otro pago.|
+|Un pago incluye registros de varias campañas|Relaciona cada registro con la campaña seleccionada y el pedido.|Las campañas se liquidan por separado. Consulta los registros de la campaña y del proveedor antes de considerar que hay un duplicado.|
+|Un nivel limitado parece disponible pero el sistema lo rechaza al pagar|Compara ese nivel con las reservas del coordinador y las existencias que se muestran al público.|El recuento en caché puede estar desactualizado. Nunca edites KV para forzar una reserva.|
+|El total del carrito difiere del progreso de la campaña|Compara la parte de la campaña, los complementos de la plataforma, la propina, el envío y los impuestos.|Consulta [Dinero e inventario](/es/docs/development/architecture/#dinero-e-inventario). Revisa `coverage`, `dataVersion` y `sourceUpdatedAt` para comprobar si se usó una estimación regional.|
+|Una campaña financiada tiene un pago pendiente o fallido|Revisa el plazo según la hora local de la plataforma, el bloqueo de liquidación, el intento guardado y el resultado correspondiente en Stripe.|Aclara el resultado de un pago incierto antes de reintentarlo. La ausencia de un correo o un informe desactualizado no demuestran que el cobro haya fallado.|
+|Falta el recibo de un aporte confirmado|Revisa la [bandeja de salida](/es/docs/operations/email-system/), el estado de los reintentos y las reglas de supresión.|Recupera el mensaje por separado del aporte y del cobro.|
+
+Para reproducir el problema en local, empieza con las [pruebas específicas](/es/docs/operations/testing/#elegir-una-prueba-según-el-cambio). En producción, separa el diagnóstico de las acciones que puedan reservar existencias, cobrar una tarjeta, enviar correo o publicar contenido.
+
+## Copias de trabajo de campaña
 
 `GET /admin/campaigns/draft?campaignSlug=<slug>` devuelve el contenido editable y `baseRevision`, `hasWorkingCopy`, `isPublished`, `hasUnpublishedChanges`, `savedAt` y el enlace de vista previa activo del administrador actual. `GET /admin/settings?working=true` devuelve campos de campaña de la misma copia de trabajo guardada e incluye su revisión en `workingCopy` de cada sección de campaña. Ambos requieren acceso de administrador específico de la campaña y permanecen privados/no-store; Los borradores de archivos nunca ingresan al catálogo público de campañas.
 

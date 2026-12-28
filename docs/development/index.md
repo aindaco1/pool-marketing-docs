@@ -8,14 +8,14 @@ has_children: true
 
 ## Last Updated
 
-December 21, 2026
+December 27, 2026
 
 ## Get the release source
 
 Clone the release with its pinned Dust Wave Platform and Jekyll Template dependencies.
 
 ```bash
-git clone --branch v1.3.1 \
+git clone --branch {{ site.data.pool.release }} \
   --recurse-submodules \
   https://github.com/aindaco1/pool.git
 cd pool
@@ -27,7 +27,7 @@ Follow [Development Setup](/docs/development/contributing/#development-setup) to
 
 1. [Platform README](/docs/development/platform-readme/) for a short introduction and quick start.
 2. [Contributing](/docs/development/contributing/) for dependencies, local setup, contribution workflow, and implementation conventions.
-3. [Architecture](/docs/development/architecture/) for ownership, shared Platform components, storage, campaign and pledge lifecycle, and the code map.
+3. [System map](/docs/development/architecture/#system-map) to trace a campaign from a saved edit to checkout and settlement.
 4. [Campaign Content Model](/docs/development/content-model/) for campaign fields, tiers, media, diary entries, and decisions.
 5. [Worker API](/docs/reference/worker-api/) for endpoint contracts and request/response examples.
 6. [Deployment](/docs/operations/deployment/) for first-time setup, credentials, and separate Pages and Worker release flows.
@@ -67,7 +67,7 @@ This section is the right home base when you are opening your first PR, mapping 
 | Handle a corrected balance in Manage Pledge | [Payment recovery](/docs/operations/payment-processor/#recovering-one-of-two-failed-pledges) |
 | Configure campaign share images and verify social previews | [SEO](/docs/operations/seo/#current-implementation) |
 | Maintain editable checkout and shared preparation helpers | [Payment Processor: Editable Inline Checkout](/docs/operations/payment-processor/#editable-inline-checkout-and-shared-helpers) |
-| Review postal consistency, partial tax coverage, and shared data updates | [Tax Calculator](/docs/operations/tax-calculator/) |
+| Check why a ZIP uses a regional estimate | [Reading a tax estimate](/docs/operations/tax-calculator/#reading-a-tax-estimate) |
 | Configure encrypted snapshots and verify recovery archives | [Backup, Restore, and Recovery](/docs/operations/backup-restore/) |
 | Configure report recipients, opt-outs, and scheduled retries | [Email: Campaign Runner Reports](/docs/operations/email-system/#campaign-runner-reports) |
 | Run the advisory supporter-message evaluation | [Testing: Advisory Jev Pilot](/docs/operations/testing/#advisory-jev-pilot) |

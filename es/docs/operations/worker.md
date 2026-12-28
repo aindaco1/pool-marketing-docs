@@ -10,9 +10,13 @@ lang: es
 
 ## Última actualización
 
-6 de septiembre de 2026
+27 de diciembre de 2026
 
 Worker posee pago canónico, integración de Stripe, persistencia de aportes, acceso de patrocinadores con alcance de pedidos, entrega de correo electrónico, datos en vivo, administración y liquidación de campañas programadas.
+
+Wrangler ejecuta [build-entry.mjs](https://github.com/aindaco1/pool/blob/main/worker/build-entry.mjs) antes de empaquetar el código. Edita [src/index.js](https://github.com/aindaco1/pool/blob/main/worker/src/index.js) y los módulos correspondientes en `src/`. El archivo generado `.wrangler/pool-entry.mjs` contiene código fuente del editor privado. Evita incluirlo en archivos públicos o informes de depuración.
+
+El [mapa del sistema](/es/docs/development/architecture/#mapa-del-sistema) muestra el recorrido de los datos de las campañas y del pago. Si hay un aporte pendiente, consulta la [tabla de diagnóstico](/es/docs/reference/worker-api/#resolver-problemas-con-un-aporte) antes de tomar medidas sobre pagos o inventario.
 
 ## Desarrollo
 

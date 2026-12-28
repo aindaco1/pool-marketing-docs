@@ -9,7 +9,7 @@ render_with_liquid: false
 
 ## Last Updated
 
-December 6, 2026
+December 27, 2026
 
 This guide covers the supported no-code customization surface for forks of The Pool.
 
@@ -24,7 +24,7 @@ Provider-specific setup lives in separate runbooks: use [PAYMENT_PROCESSOR.md](/
 For most forks, the main customization files are:
 
 - [`_config.yml`](https://github.com/aindaco1/pool/blob/main/_config.yml)
-- `_config.local.yml`
+- `_config.local.yml` for local overrides (see the [localhost example](https://github.com/aindaco1/pool/blob/main/_config.test.yml))
 - [`worker/wrangler.toml`](https://github.com/aindaco1/pool/blob/main/worker/wrangler.toml)
 
 Use `./scripts/dev.sh --podman` for local verification after config changes.
@@ -39,7 +39,11 @@ For normal operator edits, use the private admin dashboard at `/admin/` or `/es/
 - **Settings -> Users** is runtime-only and saves directly to Worker KV at `admin-users:v1`; it does not publish to GitHub.
 - **Secrets & credentials** is read-only status. Secret values still belong in Worker secrets, GitHub repository secrets, or ignored local env files.
 
-Treat `_config.local.yml` as an override-only file. Keep canonical fork settings in [`_config.yml`](https://github.com/aindaco1/pool/blob/main/_config.yml), and use the local file only for things that differ on your machine, like localhost URLs or local-only campaign visibility.
+Git ignores `_config.local.yml`. Keep shared fork settings in
+[`_config.yml`](https://github.com/aindaco1/pool/blob/main/_config.yml). Use the local file for localhost URLs
+and test campaign visibility. Put provider credentials in
+[`worker/.dev.vars` via the development setup](/docs/development/contributing/#development-setup).
+Jekyll settings can reach the browser.
 
 The normal local path is localhost-based:
 
@@ -207,7 +211,7 @@ tax:
 If you enable `zip_tax`, also set the Worker secret `ZIP_TAX_API_KEY`. Keep that secret out of `_config.yml`.
 
 The vendored New Mexico starter snapshot is pinned in
-[`@dustwave/tax-core`](https://github.com/aindaco1/pool/blob/main/shared/dust-wave-platform/packages/tax-core/src/nm-grt-starter.js).
+[`@dustwave/tax-core`](https://github.com/aindaco1/dust-wave-platform/blob/4d3100258a24089e4e8dbdf305b84403099371ef/packages/tax-core/src/nm-grt-starter.js).
 Refresh it only in a Platform release checkout, review the generated diff, and
 then advance Pool's immutable pin. From the Platform repository root:
 
@@ -815,7 +819,6 @@ These site-config values are also reflected into the Worker env values in [`work
 - `seo.x_handle` -> `SEO_X_HANDLE`
 - `seo.same_as` -> `SEO_SAME_AS`
 - `seo.index_public_community_hub` -> `SEO_INDEX_PUBLIC_COMMUNITY_HUB`
-- `admin.users` -> `ADMIN_USERS_JSON`
 - `admin.local_test_campaigns` -> `ADMIN_TEST_CAMPAIGNS` in the dev env
 - `checkout.stripe_publishable_key` -> `STRIPE_PUBLISHABLE_KEY`
 - `design.font_body` -> `EMAIL_FONT_FAMILY`
@@ -865,7 +868,7 @@ These site-config values are also reflected into the Worker env values in [`work
 - `cache.live_stats_ttl_seconds` -> `LIVE_STATS_CACHE_TTL_SECONDS`
 - `cache.live_inventory_ttl_seconds` -> `LIVE_INVENTORY_CACHE_TTL_SECONDS`
 
-Local bootstrap super-admin emails are intentionally not mirrored from `_config.yml`. Put them in ignored `worker/.dev.vars` as `ADMIN_BOOTSTRAP_EMAILS`; `npm run secrets:dev` seeds that value from `worker/.dev.vars.example` when missing.
+Manage administrators in the dashboard. Use [private recovery](/docs/operations/security/#private-admin-recovery) in production. Keep local addresses out of `_config.yml`. Put them in ignored `worker/.dev.vars` as `ADMIN_BOOTSTRAP_EMAILS`; `npm run secrets:dev` seeds that value from `worker/.dev.vars.example` when missing.
 
 The sync script also writes derived URL values:
 

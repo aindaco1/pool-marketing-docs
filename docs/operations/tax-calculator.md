@@ -9,7 +9,7 @@ render_with_liquid: false
 
 ## Last Updated
 
-November 19, 2026
+December 27, 2026
 
 This document covers The Pool's current tax-calculation model, including
 provider selection, fork-facing configuration, browser behavior, Worker
@@ -107,11 +107,9 @@ If you enable `zip_tax`, also set `ZIP_TAX_API_KEY`. Keep that key out of
 `_config.yml`; set it as a Worker secret or in ignored `worker/.dev.vars` for
 local work.
 
-Refresh the vendored New Mexico starter dataset with:
-
-```bash
-node ./scripts/update-nm-grt-starter.mjs
-```
+The [New Mexico starter data](/docs/development/customization-guide/#tax) follows a separate
+Platform update procedure. Use the shared package when refreshing it.
+The [US ZIP lookup](#reading-a-tax-estimate) has its own sources and schedule.
 
 ## Browser And Checkout Behavior
 
@@ -260,22 +258,53 @@ Check:
 - [worker/README.md](/docs/operations/worker/)
 
 
+## Reading a tax estimate
+
+For the bundled US lookup, read the quote’s `coverage` before comparing
+rates. Both results below are estimates.
+
+| Coverage | What happened | What to check |
+| --- | --- | --- |
+| `zip_local` | The ZIP matched one eligible general rate. | Check the edition’s effective dates, `sourceUpdatedAt` and `dataVersion`. A ZIP alone cannot resolve street boundaries. |
+| `state_only` | The Worker used the regional fallback. | Look for “local taxes may be missing” even if the amount is zero. Check for an ambiguous ZIP, an expired edition or a subtotal limit. |
+
+A weekly source check can finish without changing the data at checkout.
+Platform prepares a candidate for review. A maintainer then updates the
+pinned Platform revision and releases the Worker. A Pages rebuild alone
+leaves the Worker’s rates unchanged. Downloading the same file again
+does not restart its 90-day freshness window.
+
 ## Shared US postal and local-rate data
 
-Platform tax-core 0.4.0 supplies exact ZIP/state consistency, optional city
-suggestions, and a conservative OpenSalesTax ZIP snapshot. Pool's `offline_rules`
-and non-New-Mexico `nm_grt` path try that snapshot before the existing regional
-fallback. New Mexico retains its address provider; flat, paid ZIP.TAX and
+[Platform Tax Core 0.6.0](https://github.com/aindaco1/dust-wave-platform/blob/4d3100258a24089e4e8dbdf305b84403099371ef/packages/tax-core/refresh/README.md)
+checks 19 state sources. Only ZIPs with a current, unambiguous general
+rate qualify. The [Platform source table](https://github.com/aindaco1/dust-wave-platform/blob/4d3100258a24089e4e8dbdf305b84403099371ef/packages/tax-core/refresh/README.md#sources-and-meaning)
+lists each source. Alaska uses the remote seller commission's paired sheets.
+Virginia requires agreement with its general locality schedule. Streamlined
+Sales Tax states require a full ZIP record and agreement across every
+applicable address and ZIP+4 record. Competing state claims block the ZIP.
+The Apache-2.0 OpenSalesTax crosswalk, license and notice stay in Platform.
+
+For subtotal-only quotes, the local lookup stops above $500 in Alaska
+and $300 in Tennessee to avoid applying rates beyond local limits.
+A local match does not authorize collection. Under the existing US origin
+settings the sales-tax library returns `charge.direct = false` for Alaska.
+A matched Alaska quote keeps the source and a zero charge.
+For a state agency match, the Worker records `state_agency_zip_snapshot`,
+the version digest and the source timestamp.
+
+Local quotes are estimates. ZIP data cannot establish street-level jurisdiction.
+A quote needs an active edition less than 90 days old. Incomplete matches,
+unsupported destinations and gaps between releases use the existing regional
+estimate. Each source retains its own timestamp.
+
+Pool uses that snapshot with `offline_rules` and for US destinations outside
+New Mexico with `nm_grt`. New Mexico retains its address provider; flat, paid ZIP.TAX and
 international policies remain Pool-owned.
 
-All bundled local quotes are estimates. Missing, ambiguous or expired local
-coverage retains the state-only rate and displays "local taxes may be missing",
-including zero rates. This is partial ZIP coverage, not street-level taxability,
-nexus or nationwide local-rate accuracy. Sources, exclusions, licenses and
-90-day source-age expiry are documented in
-[Platform tax-core](https://github.com/aindaco1/pool/blob/main/shared/dust-wave-platform/packages/tax-core/README.md).
-Canonical pledge tax details retain estimate, coverage and source-version metadata.
-Existing confirmed pledges and settlement behavior are unchanged.
+See [Platform Tax Core](https://github.com/aindaco1/dust-wave-platform/blob/4d3100258a24089e4e8dbdf305b84403099371ef/packages/tax-core/README.md)
+for source licenses and exclusions. Existing confirmed pledges and settlement
+behavior are unchanged.
 
 `POST /address/check` uses country, ZIP, state and city only, is private/no-store,
 origin-checked and rate-limited. Known ZIP/state conflicts block canonical quotes
@@ -284,11 +313,18 @@ addresses receive no new consistency restriction. No customer data is retained
 by this lookup. The reference files are bundled into the Worker and excluded
 from the static site.
 
-Refresh candidates in Platform with its weekly review workflow or
-`node scripts/update-open-us-tax.mjs --output=/absolute/candidate.json` from
-Pool. This wrapper requires an explicit output. Review source provenance,
-coverage and effective dates; test Platform and both consumers before advancing
-their immutable pins. Roll back the consumer adapter and pin together. No feed
-refresh, merge or deployment occurs automatically at checkout.
+## Refresh and review
+
+Platform checks agency files Mondays at 09:17 UTC and on manual
+dispatch. The read-only job uploads validated changes for review. For a
+local candidate, follow the [Python setup and data review guide](https://github.com/aindaco1/dust-wave-platform/blob/4d3100258a24089e4e8dbdf305b84403099371ef/packages/tax-core/refresh/README.md),
+then run `npm run tax:update -- --output=/absolute/candidate.json`.
+The command leaves the bundled data and submodule pin untouched.
+
+Review dates, coverage and rate changes before releasing Platform. Advance
+each app's exact pin and version expectations, run the tax tests and
+`npm run test:premerge`, then follow its Worker release process.
+Revert the pin and expectations together for rollback. Expired data still
+uses the labeled regional fallback.
 
 Tax estimate metadata (`estimated`, `coverage`, `dataVersion`, and `sourceUpdatedAt`) survives the Worker response and storage sanitizer. Public quote regressions cover both local ZIP references and the state-only fallback.

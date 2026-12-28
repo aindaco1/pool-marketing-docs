@@ -55,6 +55,12 @@ translations; retain inline code, links, and quantities from the source. Recheck
 an entry when its English source changes. About and Terms continue to use Pool's
 curated Spanish page sources.
 
+A full sync writes the release tag from Pool’s `package.json` to
+`_data/pool.json`. The homepage, development instructions and reference
+index read that tag in both languages. Check that it matches the release
+you selected. Keep the calculator’s planning assumptions separate from
+checkout rates.
+
 After importing, review the site-owned FAQ and section indexes, the homepage
 fallback text in `_layouts/homepage.html`, and both `_data/i18n` catalogs. The
 importer does not update these surfaces. Keep payment timing, estimate labels,

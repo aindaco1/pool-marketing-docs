@@ -9,14 +9,14 @@ lang: es
 
 ## Última actualización
 
-21 de diciembre de 2026
+27 de diciembre de 2026
 
 ## Obtener el código de la versión
 
 Clona la versión con las revisiones correspondientes de Dust Wave Platform y Jekyll Template.
 
 ```bash
-git clone --branch v1.3.1 \
+git clone --branch {{ site.data.pool.release }} \
   --recurse-submodules \
   https://github.com/aindaco1/pool.git
 cd pool
@@ -28,7 +28,7 @@ Sigue la [guía de configuración del entorno de desarrollo](/es/docs/developmen
 
 1. [README de la plataforma](/es/docs/development/platform-readme/) para una breve introducción y una guía de inicio rápido.
 2. [Contribuyendo](/es/docs/development/contributing/) para dependencias, configuración local, flujo de trabajo de contribución y convenciones de implementación.
-3. [Arquitectura](/es/docs/development/architecture/) para responsabilidades, componentes compartidos de Platform, almacenamiento, ciclo de vida de campañas y aportes, y mapa del código.
+3. [Mapa del sistema](/es/docs/development/architecture/#mapa-del-sistema) para seguir una campaña desde la edición guardada hasta el pago y la liquidación.
 4. [Modelo de contenido de campaña](/es/docs/development/content-model/) para campos, niveles, medios, entradas de diario y decisiones de campaña.
 5. [API del Worker](/es/docs/reference/worker-api/) para consultar los contratos de cada ruta y ejemplos de solicitudes y respuestas.
 6. [Implementación](/es/docs/operations/deployment/) para configuración inicial, credenciales y páginas separadas y flujos de lanzamiento de Worker.
@@ -63,7 +63,7 @@ Esta sección es la base de operaciones adecuada cuando abre su primer PR, asign
 |Procesar un saldo corregido en la página Gestionar aporte|[Recuperación de pagos](/es/docs/operations/payment-processor/#recuperar-uno-de-dos-aportes-fallidos)|
 |Configurar las imágenes para compartir campañas y verificar las vistas previas en redes sociales|[SEO](/es/docs/operations/seo/#implementación-actual)|
 |Mantenga el proceso de pago editable y ayudas de preparación compartidas|[Procesador de pagos: Pago en línea editable](/es/docs/operations/payment-processor/#pago-integrado-editable-y-funciones-compartidas)|
-|Revisar la coherencia postal, la cobertura fiscal parcial y las actualizaciones de datos compartidos.|[Calculadora de impuestos](/es/docs/operations/tax-calculator/)|
+|Averiguar por qué se usa una estimación regional para un código postal|[Cómo interpretar una estimación de impuestos](/es/docs/operations/tax-calculator/#cómo-interpretar-una-estimación-de-impuestos)|
 |Configure instantáneas cifradas y verifique los archivos de recuperación|[Copia de seguridad, restauración y recuperación](/es/docs/operations/backup-restore/)|
 |Configurar destinatarios de informes, cancelaciones y reintentos programados|[Correo electrónico: Informes del corredor de campaña](/es/docs/operations/email-system/#informes-para-responsables-de-campaña)|
 |Ejecute la evaluación del mensaje de apoyo de asesoramiento|[Prueba: Asesor Jev Pilot](/es/docs/operations/testing/#piloto-orientativo-de-jev)|

@@ -10,7 +10,20 @@ lang: es
 
 ## Última actualización
 
-21 de diciembre de 2026
+27 de diciembre de 2026
+
+## 1.4.0 — 2026-12-27
+
+### Aportes y pago
+
+- Al confirmar o gestionar un aporte se pueden estimar los impuestos locales de ciertos códigos postales en 19 estados de EE. UU. Si los datos caducan o el código postal abarca tasas incompatibles, se muestra una estimación regional con un aviso de que podrían faltar impuestos locales.
+- Actualizar los datos no altera los importes confirmados ni el progreso de las campañas. El Worker incluye los datos revisados en cada versión, por lo que consultar un código postal en esos datos no requiere otra solicitud de red.
+- Los menús desplegables de las campañas, el carrito y el panel usan el mismo indicador.
+
+### Mantenimiento de una copia del proyecto
+
+- Las guías siguen el recorrido de una campaña desde la edición guardada hasta la página publicada y el de un aporte desde la confirmación hasta la liquidación. También explican cómo verificar por separado el sitio y el Worker.
+- Los ajustes de acceso se mantienen en privado. Revisa la [lista de comprobación de la actualización](https://github.com/aindaco1/pool/blob/main/docs/release-evidence/v1.4.0.md) antes de desplegar tu copia del proyecto.
 
 ## 1.3.1 — 2026-12-21
 

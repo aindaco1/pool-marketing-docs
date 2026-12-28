@@ -64,11 +64,7 @@ Worker smoke, Podman mutable-pledge smoke, and 178 browser tests (three existing
 fixture-dependent skips). Secret, template, syntax, and build-artifact checks
 also passed. Browser fixtures do not establish live provider acceptance.
 
-Temporary Pool test services have stopped; only the docs preview remains on
-port 4184. The isolated checkout, source-page preview, patch, audit output, and
-phase logs were moved to the recoverable local archive:
-
-`/Users/aindaco1/.Trash/pool-docs-review-20261119-v_uz2jq9`
+Temporary test services stopped after validation. The checkout and test records were archived privately.
 
 No production payment or live email send was performed during validation.
 Publication uses the normal main-branch Pages workflows; no Worker deployment
